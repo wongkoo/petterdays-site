@@ -270,7 +270,7 @@
     return "zh-Hans";
   }
   function routeToken(location) {
-    const match = location.pathname.match(/^\/2\/e\/([A-Za-z0-9_-]+)$/);
+    const match = location.pathname.match(/^\/[23]\/e\/([A-Za-z0-9_-]+)$/);
     if (match) return match[1];
     const route = new URL(location.href).searchParams.get("route") || "";
     const queryMatch = route.match(/^e\/([A-Za-z0-9_-]+)$/);

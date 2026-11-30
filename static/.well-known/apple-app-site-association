@@ -13,9 +13,18 @@
           {
             "/": "/2/*",
             "comment": "Version 2 NFC preset references. Contents stay in the household library."
+          },
+          {
+            "/": "/3/e"
+          },
+          {
+            "/": "/3/e/*"
           }
         ]
       }
     ]
+  },
+  "appclips": {
+    "apps": ["546HJ5BCYA.com.wongkoo.petterdays.Clip"]
   }
 }

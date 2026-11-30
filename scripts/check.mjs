@@ -275,15 +275,17 @@ const [associationDetail] = associationDetails;
 if (associationDetail.appIDs?.length !== 1 || associationDetail.appIDs[0] !== "546HJ5BCYA.com.wongkoo.petterdays") {
   throw new Error("AASA App ID does not match the signed Petter Days identity");
 }
-if (JSON.stringify(associationDetail.components?.map((item) => item["/"])) !== JSON.stringify(["/1/*", "/2/*"])) {
-  throw new Error("AASA must expose only the published version 1 and NFC preset version 2 routes");
+if (JSON.stringify(associationDetail.components?.map((item) => item["/"])) !== JSON.stringify(["/1/*", "/2/*", "/3/e", "/3/e/*"])) {
+  throw new Error("AASA must expose the published routes and the version 3 NFC entry");
 }
-assert.equal(association.appclips, undefined, "The NFC record domain must not advertise an App Clip");
+assert.deepEqual(association.appclips, { apps: [`546HJ5BCYA.${product.appClipBundleIdentifier}`] });
 const redirects = await readFile(new URL("_redirects", root), "utf8");
 if (!redirects.split("\n").some((line) => line.trim() === "/1/* /link/?route=:splat 200")) {
   throw new Error("Universal Link fallback rewrite is missing");
 }
 if (!redirects.includes("/2/* /link/?route=:splat 200")) throw new Error("NFC preset fallback rewrite is missing");
+assert.ok(redirects.split("\n").includes("/3/e /link/ 200"), "App Clip invocation URL needs a browser fallback");
+assert.ok(redirects.split("\n").includes("/3/e/* /link/?route=e/:splat 200"), "Version 3 tags need the NFC preset fallback");
 await readFile(new URL("assets/language.js", root));
 await readFile(new URL("assets/nfc-wire.js", root));
 const languageScript = await readFile(new URL("assets/language.js", root), "utf8");
@@ -408,7 +410,7 @@ renderingFixtures.push(
   ["UEQBAwEgZbsrH_gryrWurvwBEwEBAwUBAwYBAwgIf_________8Ymboy", ["中等", "未知", "未知", "未知", "未知", "未知", "9223372036854775807"]],
 );
 for (const [token, expectedValues] of renderingFixtures) {
-  for (const path of [`/2/e/${token}`, `/link/?route=e/${token}`]) {
+  for (const path of [`/2/e/${token}`, `/3/e/${token}`, `/link/?route=e/${token}`]) {
     const rendered = renderNFCFallback(path);
     assert.deepEqual(rendered.values, expectedValues, "NFC details must preserve user text and translate only built-in options");
     assert.equal(rendered.prefillHidden, false);
@@ -422,6 +424,7 @@ const tagWithoutPrefill = renderNFCFallback("/2/e/UEQBAAUgZbsrH_gXAhnX");
 assert.ok(tagWithoutPrefill.record && !tagWithoutPrefill.detailsHidden && tagWithoutPrefill.prefillHidden && !tagWithoutPrefill.detailsOpen,
   "A tag without prefill still needs a closed disclosure for its record type and mode");
 assert.ok(renderNFCFallback("/1/r/a").noticeHidden, "A legacy link must still offer the two actions without a decode error");
+assert.ok(renderNFCFallback("/3/e").noticeHidden, "The App Clip invocation URL has no preset to decode");
 const unreadableTag = renderNFCFallback(`/2/e/${corrupted}`);
 assert.ok(unreadableTag.detailsHidden && !unreadableTag.noticeHidden, "An unreadable encoded tag should only show a brief status");
 
