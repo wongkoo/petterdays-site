@@ -1,3 +1,4 @@
+import { stickerGuides, stickerPouchImage } from "./sticker-guide.mjs";
 import { storeLink, downloadQR } from "./download-render.mjs";
 
 export const escape = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -20,7 +21,7 @@ const icon = (name) => `<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" 
 const screenPath = (locale, name) => `/assets/home/${locale}/${name}.png`;
 const phone = (locale, name, alt, extra = "", eager = false) => `<div class="device phone ${extra}"><img src="${screenPath(locale, name)}" width="660" height="1434" alt="${escape(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 
-export function productHome(locale, h) {
+export function productHome(locale, h, stickerPath) {
   const download = `<a class="store-button" href="${storeLink("home")}">${escape(h.download)} <span aria-hidden="true">↗</span></a>`;
   const screenshot = `${h.screenshot} · `;
   const types = ["water", "food", "weight", "care", "pill", "custom"].map((name, i) => `<div class="type-bubble type-${name}">${icon(name)}<span>${escape(h.records.types[i])}</span></div>`).join("");
@@ -52,7 +53,7 @@ export function productHome(locale, h) {
       <div class="ip-tabs" role="tablist" data-screenshot-tabs aria-label="${escape(h.showcase.label)}">${heroTabs}</div>
       <p class="ip-caption" aria-live="polite">${heroCaptions}</p>
     </section>
-    <nav class="story-nav" aria-label="${escape(h.showcase.nav)}"><a href="#features">${escape(h.records.label)}</a><a href="#care">${escape(h.care.label)}</a><a href="#supplies">${escape(h.supplies.label)}</a><a href="#nfc">NFC</a></nav>
+    <nav class="story-nav" aria-label="${escape(h.showcase.nav)}"><a href="#features">${escape(h.records.label)}</a><a href="#care">${escape(h.care.label)}</a><a href="#supplies">${escape(h.supplies.label)}</a><a href="#nfc">NFC</a><a href="#stickers">${escape(stickerGuides[locale].label)}</a></nav>
     <section class="records-section product-section" id="features" aria-labelledby="records-title">
       <div class="records-copy"><p class="product-kicker">${escape(h.records.label)}</p><h2 id="records-title">${lines(h.records.title)}</h2><div class="record-tabs" role="tablist" data-screenshot-tabs aria-label="${escape(h.records.label)}">${tabs}</div><div class="type-cloud" aria-hidden="true">${types}</div></div>
       <div class="record-stage">${panels}</div>
@@ -62,6 +63,7 @@ export function productHome(locale, h) {
       <section id="supplies" class="life-card supplies-card" aria-labelledby="supplies-title"><div class="card-heading"><p class="product-kicker">${escape(h.supplies.label)}</p><h2 id="supplies-title">${lines(h.supplies.title)}</h2><p>${escape(h.supplies.intro)}</p></div><div class="supplies-visual">${phone(locale, "04-warehouse", screenshot + h.supplies.label)}<div class="supply-labels" aria-hidden="true">${h.supplies.tags.map((tag) => `<span>${escape(tag)}</span>`).join("")}</div></div></section>
     </div>
     <section class="nfc-section product-section" id="nfc" aria-labelledby="nfc-title"><div class="nfc-copy"><p class="product-kicker">${escape(h.nfc.label)}</p><h2 id="nfc-title">${lines(h.nfc.title)}</h2><p>${escape(h.nfc.intro)}</p><small>${escape(h.nfc.note)}</small></div><figure class="nfc-art"><img src="/assets/home/${locale}/nfc.svg" width="1320" height="1550" alt="${escape(h.nfc.illustration + ' · ' + h.nfc.label)}" loading="lazy" decoding="async"><figcaption>${escape(h.nfc.illustration)}</figcaption></figure></section>
+    <aside id="stickers" class="home-sticker-guide product-section"><img src="${stickerPouchImage(locale)}" width="640" height="800" loading="lazy" decoding="async" alt=""><div><h2>${escape(stickerGuides[locale].title)}</h2><a class="explore-link" href="${stickerPath}">${escape(stickerGuides[locale].label)} <span aria-hidden="true">→</span></a></div></aside>
     <section class="devices-story product-section" aria-labelledby="devices-title"><div><p class="product-kicker">iPhone &amp; iPad</p><h2 id="devices-title">${lines(h.showcase.devices)}</h2><p>${escape(h.devices)}</p></div><figure><img src="${screenPath(locale, "ipad-today")}" alt="${escape(screenshot + "iPad")}" width="900" height="1200" loading="lazy" decoding="async"><figcaption>${escape(screenshot + "iPad")}</figcaption></figure></section>
     <section class="ownership-section product-section" aria-labelledby="ownership-title"><h2 id="ownership-title">${lines(h.ownership.title)}</h2><ul>${ownership}</ul></section>
     <section class="product-closing"><img class="closing-characters" src="/assets/home/ip/diary.png" data-asset-id="diary" width="1400" height="860" alt="${escape(h.showcase.diary)}" loading="lazy" decoding="async"><h2>${escape(h.closing)}</h2><p>${escape(h.platforms)}</p><div class="download-options"><div data-download-end>${download}</div>${downloadQR(locale, "home")}</div></section>`;

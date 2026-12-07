@@ -3,6 +3,7 @@ import { optimizeAssets } from "./optimize-assets.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homeContent } from "./home-content.mjs";
+import { stickerPage, stickerGuideDate, stickerShelfImage, stickerPouchImage } from "./sticker-guide.mjs";
 import { productHome, escape } from "./home-render.mjs";
 import { product as productIdentity, appClipURL, appStoreURL } from "./product.mjs";
 import { guideContent, guidePages, guideLocales, guideUpdatedDate } from "./guides.mjs";
@@ -18,7 +19,7 @@ const out = join(root, "dist");
 const origin = siteOrigin;
 const effectiveDate = "2026-08-19";
 const updatedDate = "2026-10-23";
-const homeUpdatedDate = "2026-11-04";
+const homeUpdatedDate = stickerGuideDate;
 const privacyUpdatedDate = "2026-11-04";
 const issueURL = "https://github.com/wongkoo/petterdays-site/issues/new/choose";
 const supportEmail = "petterdays.app@gmail.com";
@@ -531,13 +532,15 @@ function document(locale, page, title, description, content, product = false) {
   const schema = structuredData(locale, page, title, description);
   const marketing = product || guidePages.includes(page);
   const affiliate = marketing ? `, affiliate-data=${escape(new URL(campaignURL(page)).search.slice(1))}` : "";
+  const socialImage = page === stickerPage ? stickerPouchImage(locale) : productIdentity.icon;
+  const socialAlt = page === stickerPage ? guideContent[locale].pages[page].sections.find((section) => section.id === "share").imageAlt : "Petter Days";
   const discovery = `<meta name="robots" content="index, follow, max-image-preview:large"><link rel="alternate" type="text/markdown" href="${canonical}index.md"><link rel="alternate" type="text/plain" title="llms.txt" href="${origin}/llms.txt">`;
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFDFA"><title>${escape(title)} · Petter Days</title><meta name="description" content="${escape(description)}">${discovery}<meta name="apple-itunes-app" content="app-id=${productIdentity.appStoreAppleID}${affiliate}"><meta property="og:title" content="${escape(title)} · Petter Days"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}${productIdentity.icon}"><meta property="og:image:alt" content="Petter Days"><meta name="twitter:card" content="summary">${schema}<link rel="canonical" href="${canonical}">${alternates}<link rel="alternate" hreflang="x-default" href="${absolutePath("zh-Hans", page)}"><link rel="icon" type="image/png" sizes="32x32" href="${productIdentity.favicon}"><link rel="apple-touch-icon" sizes="180x180" href="${productIdentity.touchIcon}"><link rel="preload" href="/assets/fonts/rounded-${fontSuffix}.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/language.js"></script><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/rounded.css">${product ? '<link rel="stylesheet" href="/assets/home.css"><script src="/assets/home.js" defer></script>' : ''}${marketing ? '<link rel="stylesheet" href="/assets/download.css"><script src="/assets/download.js" defer></script>' : ''}</head><body class="site-page${product ? ' product-page' : ''}${marketing ? ' has-download' : ''}">${header(locale, page, marketing)}<main id="content">${content}</main>${footer(locale, product)}${marketing ? downloadBar(locale, page) : ""}</body></html>`;
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFDFA"><title>${escape(title)} · Petter Days</title><meta name="description" content="${escape(description)}">${discovery}<meta name="apple-itunes-app" content="app-id=${productIdentity.appStoreAppleID}${affiliate}"><meta property="og:title" content="${escape(title)} · Petter Days"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}${socialImage}"><meta property="og:image:alt" content="${escape(socialAlt)}"><meta name="twitter:card" content="summary">${schema}<link rel="canonical" href="${canonical}">${alternates}<link rel="alternate" hreflang="x-default" href="${absolutePath("zh-Hans", page)}"><link rel="icon" type="image/png" sizes="32x32" href="${productIdentity.favicon}"><link rel="apple-touch-icon" sizes="180x180" href="${productIdentity.touchIcon}"><link rel="preload" href="/assets/fonts/rounded-${fontSuffix}.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/language.js"></script><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/rounded.css">${product ? '<link rel="stylesheet" href="/assets/home.css"><script src="/assets/home.js" defer></script>' : ''}${marketing ? '<link rel="stylesheet" href="/assets/download.css"><script src="/assets/download.js" defer></script>' : ''}</head><body class="site-page${product ? ' product-page' : ''}${marketing ? ' has-download' : ''}">${header(locale, page, marketing)}<main id="content">${content}</main>${footer(locale, product)}${marketing ? downloadBar(locale, page) : ""}</body></html>`;
 }
 
 function home(locale) {
   const h = homeContent[locale];
-  return document(locale, "home", h.title, h.description, productHome(locale, h), true);
+  return document(locale, "home", h.title, h.description, productHome(locale, h, pathFor(locale, stickerPage)), true);
 }
 
 function legalPage(locale, page) {
@@ -564,13 +567,19 @@ function guidePage(locale, page) {
     return document(locale, page, data.searchTitle, data.intro, content).replace('</head>', '<link rel="stylesheet" href="/assets/guide.css"></head>');
   }
   const list = (items, tag) => items ? `<${tag}>${items.map((item) => `<li>${escape(item)}</li>`).join("")}</${tag}>` : "";
-  const sections = data.sections.map((s) => `<section id="${s.id}"><h2>${escape(s.title)}</h2>${(s.paragraphs || []).map((p) => `<p>${escape(p)}</p>`).join("")}${list(s.steps, "ol")}${list(s.bullets, "ul")}${s.link ? `<p><a href="${pathFor(locale, s.link[1])}">${escape(s.link[0])} →</a></p>` : ""}${s.pathLink ? `<p><a href="${s.pathLink[1]}">${escape(s.pathLink[0])} →</a></p>` : ""}</section>`).join("");
+  const sections = data.sections.map((s) => {
+    const image = s.imageAlt && (s.id === "sort" ? stickerShelfImage(locale) : stickerPouchImage(locale));
+    const body = `<h2>${escape(s.title)}</h2>${(s.paragraphs || []).map((p) => `<p>${escape(p)}</p>`).join("")}${list(s.steps, "ol")}${list(s.bullets, "ul")}${s.link ? `<p><a href="${pathFor(locale, s.link[1])}">${escape(s.link[0])} →</a></p>` : ""}${s.pathLink ? `<p><a href="${s.pathLink[1]}">${escape(s.pathLink[0])} →</a></p>` : ""}`;
+    if (!image) return `<section id="${s.id}">${body}</section>`;
+    return `<section class="sticker-guide-step" id="${s.id}"><div>${body}</div><figure><img src="${image}" ${s.id === "sort" ? 'width="660" height="1434"' : 'width="640" height="800"'} alt="${escape(s.imageAlt)}" loading="lazy" decoding="async"><figcaption>${escape(s.caption)}</figcaption></figure></section>`;
+  }).join("");
   const faq = data.faq ? `<section id="faq"><h2>${escape(copy.faq)}</h2>${data.faq.map(([q, a]) => `<details class="guide-faq"><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join("")}</section>` : "";
   const overview = page === "guide";
-  const related = guidePages.filter((key) => key !== page && key !== "guide/our-story").map((key) => `<a class="support-card" href="${pathFor(locale, key)}"><strong>${escape(key === "guide" ? copy.label : key === "guide/nfc" ? copy.relatedNFC : copy.relatedRecords)} →</strong></a>`).join("");
+  const related = guidePages.filter((key) => key !== page && key !== "guide/our-story").map((key) => `<a class="support-card" href="${pathFor(locale, key)}"><strong>${escape(key === "guide" ? copy.label : key === "guide/nfc" ? copy.relatedNFC : key === stickerPage ? copy.pages[key].label : copy.relatedRecords)} →</strong></a>`).join("");
   const toc = overview ? "" : `<nav class="guide-toc" aria-label="${copy.contents}">${data.sections.map((s) => `<a href="#${s.id}">${escape(s.title)}</a>`).join("")}${data.faq ? `<a href="#faq">${escape(copy.faqShort)}</a>` : ""}</nav>`;
   const heading = locale === "zh-Hans" ? data.title.split("，").map((part, i, parts) => `<span>${escape(part)}${i < parts.length - 1 ? "，" : ""}</span>`).join("") : escape(data.title);
-  const facts = data.facts ? `<ul class="product-facts">${data.facts.map((fact) => `<li>${escape(fact)}</li>`).join("")}</ul>` : `<div class="meta"><span>${copy.updated} <time datetime="${guideUpdatedDate}">${guideUpdatedDate}</time></span></div>`;
+  const modified = page === stickerPage ? stickerGuideDate : guideUpdatedDate;
+  const facts = data.facts ? `<ul class="product-facts">${data.facts.map((fact) => `<li>${escape(fact)}</li>`).join("")}</ul>` : `<div class="meta"><span>${copy.updated} <time datetime="${modified}">${modified}</time></span></div>`;
   const content = `<header class="legal-hero guide-hero" data-download-start><p class="eyebrow"><a href="${pathFor(locale, "guide")}">${escape(overview ? copy.explore : copy.label)}</a></p><h1>${heading}</h1><p>${escape(data.intro)}</p>${facts}${toc}</header><article class="article guide-article${overview ? ' feature-overview' : ''}">${overview ? `<div class="feature-grid">${sections}</div>` : sections}${faq}</article>${downloadCard(locale, page)}<article class="article guide-article"><section class="related-guides"><h2>${escape(overview ? copy.practice : copy.more)}</h2><div class="support-grid">${related}</div></section></article>`;
   return document(locale, page, data.searchTitle, data.intro, content);
 }
@@ -607,7 +616,7 @@ for (const locale of Object.keys(locales)) {
     await writeFile(file, html);
     const canonical = absolutePath(locale, page);
     searchPages.push({ locale, page, canonical, markdown: `${canonical}index.md`, title: html.match(/<title>(.*?)<\/title>/)[1].replaceAll("&amp;", "&"), markdownContent: pageMarkdown(html, canonical, locale) });
-    urls.push({ location: canonical, modified: [searchUpdatedDate, page === "home" ? homeUpdatedDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideUpdatedDate : updatedDate].sort().at(-1) });
+    urls.push({ location: canonical, modified: [searchUpdatedDate, page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideUpdatedDate : updatedDate].sort().at(-1) });
   }
 }
 

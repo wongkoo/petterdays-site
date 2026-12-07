@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { checkAssets } from "./check-assets.mjs";
 import assert from "node:assert/strict";
 import { product, appClipURL, appStoreURL, campaignURL, campaignFor, campaigns } from "./product.mjs";
+import { stickerPage, stickerShelfImage, stickerPouchImage } from "./sticker-guide.mjs";
 import { guideContent, guidePages, guideLocales } from "./guides.mjs";
 import { homeContent } from "./home-content.mjs";
 import { storyContent } from "./story-content.mjs";
@@ -197,7 +198,7 @@ for (const [, href] of llms.matchAll(/\]\((https:\/\/petterdays\.app\/[^)]+)\)/g
 }
 for (const locale of guideLocales) {
   const prefix = locale === "zh-Hans" ? "" : `${locale}/`;
-  for (const page of ["guide", "guide/pet-care-records", "guide/nfc"]) {
+  for (const page of ["guide", "guide/pet-care-records", "guide/nfc", stickerPage]) {
     const markdown = await readFile(new URL(`${prefix}${page}/index.md`, root), "utf8");
     assert.ok(fullText.includes(markdown), `${locale}/${page} missing from full product text`);
   }
@@ -214,7 +215,12 @@ for (const locale of guideLocales) {
       assert.ok(menu.includes(`href="/${targetPrefix}${page}/?lang=${targetLocale}"`), `${locale}/${page} cannot switch to ${targetLocale}`);
     }
     const main = html.match(/<main id="content">(.*?)<\/main>/s)[1];
+    if (page === stickerPage) {
+      assert.ok(main.includes(stickerShelfImage(locale)) && main.includes(stickerPouchImage(locale)));
+      assert.ok(llms.includes(`${siteOrigin}/${prefix}${page}/index.md`));
+    }
     if (page === "guide") {
+      assert.ok(main.includes(`href="/${prefix}${stickerPage}/"`));
       assert.ok(guideVisualContent[locale]);
       assert.equal(guideVisualContent[locale].sections.length, 6);
       assert.ok(main.includes('data-asset-id="care-plan"'), `${locale} overview misses care artwork`);
@@ -237,6 +243,7 @@ for (const locale of guideLocales) {
     }
   }
   const home = await readFile(new URL(`${prefix}index.html`, root), "utf8");
+  assert.ok(home.includes(`href="/${prefix}${stickerPage}/"`));
   const navigation = home.match(/<div class="nav-links site-tabs">(.*?)<\/div>/s)[1];
   assert.ok(navigation.includes(`href="/${prefix}guide/"`), `${locale} product navigation must stay in its language`);
   assert.ok(navigation.includes(`href="/${prefix}guide/our-story/"`), `${locale} story needs a top-level navigation entry`);

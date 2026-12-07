@@ -46,6 +46,56 @@
       "sha256": "5a70fe096279fa9d674e85eb2a64fb8101e7a4e24bc909ad540f3edf4f6288dc",
       "source": "design-assets/assets/03-scenes/story-off-duty.png",
       "sourceManifest": "design-assets/references/developer-story-team-20261023/manifest.json"
+    },
+    "sticker-shelf-zh-Hans": {
+      "url": "/assets/guide/stickers/zh-Hans.webp",
+      "sha256": "2b8ecfe167c7b9f3381c7b99f817ccbe2711c043066a66a6ea97d8f830aa23c5",
+      "source": "app-store/releases/1.7.1/r01/sources/raw-screenshots/phone/zh-Hans/stickers.png"
+    },
+    "sticker-shelf-zh-Hant": {
+      "url": "/assets/guide/stickers/zh-Hant.webp",
+      "sha256": "8d591a4cbce765e2482a4e52a04c93e9211abbfe2fb2b5dabf6207f0e97ecc37",
+      "source": "app-store/releases/1.7.1/r01/sources/raw-screenshots/phone/zh-Hant/stickers.png"
+    },
+    "sticker-shelf-en": {
+      "url": "/assets/guide/stickers/en.webp",
+      "sha256": "d202f460439980fa4cbbbdffcbbb1455187b670190ce96495fc5726c95c02332",
+      "source": "app-store/releases/1.7.1/r01/sources/raw-screenshots/phone/en-US/stickers.png"
+    },
+    "sticker-shelf-ja": {
+      "url": "/assets/guide/stickers/ja.webp",
+      "sha256": "c2fd3d5b7de9b358929a6ad3d006c2ab5681d6b4339887457d99ef624bf2b765",
+      "source": "app-store/releases/1.7.1/r01/sources/raw-screenshots/phone/ja/stickers.png"
+    },
+    "sticker-shelf-ko": {
+      "url": "/assets/guide/stickers/ko.webp",
+      "sha256": "20ef3e6e7f026dc6b9fab979b98eaf2fbc90a209e58d7d60552b7742607f1a9c",
+      "source": "app-store/releases/1.7.1/r01/sources/raw-screenshots/phone/ko/stickers.png"
+    },
+    "sticker-pouch-en": {
+      "url": "/assets/guide/stickers/pouch-en.webp",
+      "sha256": "365c91cf221508b8357263cfb598e845e3a8b5a540008e0005d79e41d4c77cd5",
+      "source": "projects/website-sticker-guide-20261207/pouch-en.png"
+    },
+    "sticker-pouch-zh-Hans": {
+      "url": "/assets/guide/stickers/pouch-zh-Hans.webp",
+      "sha256": "e7666daf90bad5e1199b2b73d7aa3c608d468a99923f697721789187fffc0f6e",
+      "source": "projects/website-sticker-guide-20261207/pouch-zh-Hans.png"
+    },
+    "sticker-pouch-zh-Hant": {
+      "url": "/assets/guide/stickers/pouch-zh-Hant.webp",
+      "sha256": "c0ddcee8e64845945bf8f2fd2ec9bb223920a73487a7fb6646caa052ac021b26",
+      "source": "projects/website-sticker-guide-20261207/pouch-zh-Hant.png"
+    },
+    "sticker-pouch-ja": {
+      "url": "/assets/guide/stickers/pouch-ja.webp",
+      "sha256": "9df158cbccb8255b3c03ad89aecf56baae4cce271ac6621bc2015c6d5a410acb",
+      "source": "projects/website-sticker-guide-20261207/pouch-ja.png"
+    },
+    "sticker-pouch-ko": {
+      "url": "/assets/guide/stickers/pouch-ko.webp",
+      "sha256": "8a7ff4705ab69f41867888bb93df605f8a7b62ea61a85128addd3920d06af7d5",
+      "source": "projects/website-sticker-guide-20261207/pouch-ko.png"
     }
   },
   "characters": {

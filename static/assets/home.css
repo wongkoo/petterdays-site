@@ -205,6 +205,10 @@
 .ip-caption { margin: 13px 0 0; color: var(--secondary); font: 400 12px/1.6 -apple-system, sans-serif; }
 .story-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 26px; margin: 12px auto 0; padding: 8px 20px 24px; font-size: 12px; color: var(--secondary); }
 .story-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; }
+.home-sticker-guide { display: flex; align-items: center; justify-content: center; gap: clamp(14px, 4vw, 42px); padding: 24px; background: var(--card); border: 1px solid var(--separator); border-radius: 22px; }
+.home-sticker-guide img { display: block; width: clamp(75px, 16vw, 132px); height: auto; }
+.home-sticker-guide h2 { margin: 0 0 8px; font-size: clamp(20px, 3.5vw, 34px); line-height: 1.25; }
+.home-sticker-guide .explore-link { min-height: 44px; }
 .story-nav a:hover { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 5px; }
 .devices-story { padding: 85px 55px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 65px; border-bottom: 1px solid var(--separator); }
 .devices-story h2 { font-size: 45px; }

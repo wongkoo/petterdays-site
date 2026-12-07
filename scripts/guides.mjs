@@ -1,4 +1,5 @@
 import { guideTranslations } from "./guide-translations.mjs";
+import { stickerGuides, stickerPage } from "./sticker-guide.mjs";
 import { storyContent } from "./story-content.mjs";
 
 // Public product facts and practical examples; no private pet data or invented results.
@@ -373,6 +374,7 @@ export const guideContent = {
 
 for (const [locale, story] of Object.entries(storyContent)) {
   guideContent[locale].pages["guide/our-story"] = story.page;
+  guideContent[locale].pages[stickerPage] = stickerGuides[locale];
 }
 export const guidePages = Object.keys(guideContent.en.pages);
 export const guideLocales = ["zh-Hans", "zh-Hant", "en", "ja", "ko"];
