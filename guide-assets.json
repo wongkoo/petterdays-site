@@ -96,6 +96,16 @@
       "url": "/assets/guide/stickers/pouch-ko.webp",
       "sha256": "8a7ff4705ab69f41867888bb93df605f8a7b62ea61a85128addd3920d06af7d5",
       "source": "projects/website-sticker-guide-20261207/pouch-ko.png"
+    },
+    "cat-sitting-v3": {
+      "url": "/assets/guide/cat-sitting-v3.svg",
+      "sha256": "733f84d3f15aff8246e065284505819609a0f86fecbea515d225f8cfb5421b96",
+      "source": "nas:library/assets/01-cats/cat-sitting-v3.svg"
+    },
+    "dog-sitting": {
+      "url": "/assets/guide/dog-sitting.svg",
+      "sha256": "be67ba49f722a2438021f00d8324accf87bbed02853a33ad4d7686791ecd7e40",
+      "source": "nas:library/assets/02-dogs/dog-sitting.svg"
     }
   },
   "characters": {

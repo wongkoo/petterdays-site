@@ -43,10 +43,24 @@ export function developerStory(locale, pathFor) {
     const size = id.startsWith("story-") ? 'width="1536" height="1024"' : 'width="1448" height="1086"';
     return `<figure class="story-art" data-story-art="${id}"><img src="/assets/guide/${id}.webp" ${size} alt="${escape(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><figcaption>${escape(caption)}</figcaption></figure>`;
   };
-  const chapters = s.sections.map((section, index) => `<section class="story-scene ${section.art ? 'story-illustrated' : 'story-text-only'}${index % 2 ? ' story-art-left' : ''}" id="${section.id}" aria-labelledby="${section.id}-title"><header class="story-scene-heading"><p class="tour-kicker">${String(index + 1).padStart(2, "0")}</p><h2 id="${section.id}-title">${escape(section.title)}</h2></header>${section.art ? artwork(section.art) : ''}<div class="story-prose">${paragraphs(section.paragraphs)}</div></section>`).join("");
+  const paragraph = (value) => {
+    const line = s.speakers && value.match(/^(George|Biscuit): (.+)$/);
+    if (!line) return `<p>${escape(value)}</p>`;
+    const [, speaker, text] = line;
+    const image = speaker === "George" ? "cat-sitting-v3" : "dog-sitting";
+    return `<p class="story-line" data-speaker="${speaker}"><span class="story-speaker"><span class="story-avatar"><img src="/assets/guide/${image}.svg" width="1254" height="1254" alt="" loading="lazy"></span>${escape(s.speakers[speaker])}</span> <span class="story-bubble">${escape(text)}</span></p>`;
+  };
+  const chapters = s.sections.map((section, index) => {
+    const art = section.art ? artwork(section.art) : "";
+    const layout = s.speakers ? "story-comic" : section.art ? "story-illustrated" : "story-text-only";
+    const heading = `<header class="story-scene-heading"><p class="tour-kicker">${String(index + 1).padStart(2, "0")}</p><h2 id="${section.id}-title">${escape(section.title)}</h2></header>`;
+    const prose = `<div class="story-prose">${section.paragraphs.map(paragraph).join("")}</div>`;
+    const content = s.speakers ? prose + art : art + prose;
+    return `<section class="story-scene ${layout}${!s.speakers && index % 2 ? ' story-art-left' : ''}" id="${section.id}" aria-labelledby="${section.id}-title">${heading}${content}</section>`;
+  }).join("");
   return `<article class="developer-story story-team">
     <header class="story-team-hero tour-width" data-download-start><p class="tour-kicker">${escape(s.eyebrow)}</p><h1>${lines(s.title)}</h1><p class="story-subtitle">${escape(s.intro)}</p><p class="story-byline">George &amp; Biscuit</p>${artwork("story-midnight-build", true)}</header>
     <div class="story-scenes tour-width">${chapters}</div>
-    <footer class="story-team-ending story-reading"><blockquote>${escape(s.quote)}</blockquote><p class="story-postscript">${escape(s.afterword)}</p><div class="story-authors" aria-hidden="true">${character("cat")}${character("dog")}</div><p class="story-byline">George &amp; Biscuit</p><p class="story-roles">${escape(s.roles)}</p>${arrowLink(pathFor(locale, "guide"), s.back)}</footer>
+    <footer class="story-team-ending story-reading">${s.request ? `<p class="story-request">${escape(s.request)}</p>` : ""}<blockquote>${escape(s.quote)}</blockquote><p class="story-postscript">${escape(s.afterword)}</p><div class="story-authors" aria-hidden="true">${character("cat")}${character("dog")}</div><p class="story-byline">George &amp; Biscuit</p><p class="story-roles">${escape(s.roles)}</p>${arrowLink(pathFor(locale, "guide"), s.back)}</footer>
   </article>${downloadCard(locale, "guide/our-story")}`;
 }

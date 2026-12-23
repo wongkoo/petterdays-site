@@ -564,7 +564,9 @@ function guidePage(locale, page) {
   const data = copy.pages[page];
   if (page === "guide" || page === "guide/our-story") {
     const content = page === "guide" ? productGuide(locale, copy, homeContent[locale], pathFor) : developerStory(locale, pathFor);
-    return document(locale, page, data.searchTitle, data.intro, content).replace('</head>', '<link rel="stylesheet" href="/assets/guide.css"></head>');
+    const dialogueCSS = page === "guide/our-story" && storyContent[locale].speakers
+      ? '<link rel="stylesheet" href="/assets/story-dialogue.css">' : "";
+    return document(locale, page, data.searchTitle, data.intro, content).replace('</head>', `<link rel="stylesheet" href="/assets/guide.css">${dialogueCSS}</head>`);
   }
   const list = (items, tag) => items ? `<${tag}>${items.map((item) => `<li>${escape(item)}</li>`).join("")}</${tag}>` : "";
   const sections = data.sections.map((s) => {
@@ -616,7 +618,8 @@ for (const locale of Object.keys(locales)) {
     await writeFile(file, html);
     const canonical = absolutePath(locale, page);
     searchPages.push({ locale, page, canonical, markdown: `${canonical}index.md`, title: html.match(/<title>(.*?)<\/title>/)[1].replaceAll("&amp;", "&"), markdownContent: pageMarkdown(html, canonical, locale) });
-    urls.push({ location: canonical, modified: [searchUpdatedDate, page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideUpdatedDate : updatedDate].sort().at(-1) });
+    const guideDate = page === "guide/our-story" ? storyContent[locale].updated ?? guideUpdatedDate : guideUpdatedDate;
+    urls.push({ location: canonical, modified: [searchUpdatedDate, page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideDate : updatedDate].sort().at(-1) });
   }
 }
 

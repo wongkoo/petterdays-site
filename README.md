@@ -46,6 +46,8 @@ npm run preview
 
 开发者故事位于各语言的 `/guide/our-story/`，从全站顶部独立入口和页尾进入；产品功能正文与相关教程不再混入故事预告或工作照片，文案集中在 `scripts/story-content.mjs`。采用用户确认的「猫狗联合开发 App，给主人使用」正文，由乔治 George 以第一人称讲述，与饼干 Biscuit 共同署名 `George & Biscuit`。七个短章节配六张插画，页面按用户要求不展示虚构叙事提示；创作属性和图像来源保留在素材库回执，不改变真实开发者的结构化身份信息。
 
+简中故事与 App 使用相同的段落标记。`George: ` 和 `Biscuit: ` 开头的段落显示为带头像的左右对白，其他段落按正文排版。除封面外，插画放在对应章节末尾。简中故事单独加载 `static/assets/story-dialogue.css`。
+
 两张既有工作插画及四张趣味场景插画来自 `design-assets/` 的 `developer-story` 场景，既有素材 ID 为 `cat-at-work`、`dog-at-work`；新增场景为 `story-midnight-build`、`story-bath-debate`、`story-snack-mystery`、`story-off-duty`。原始 PNG、原图参照及生成提示词留在素材库，官网只发布优化后的 WebP。`guide-assets.json` 记录网站资源来源与 SHA-256；构建检查核验图片哈希、五语路由、截图语言、故事署名及插画完整性。
 
 所有正式页面共用 `styles.css` 的浅色画布和导航尺寸、字体、图标，不在 `home.css` 单独覆盖导航。预留滚动条空间并预加载当前语言字体，减少页面切换时的水平位移和字体重排。

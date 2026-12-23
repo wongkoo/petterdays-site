@@ -236,6 +236,19 @@ for (const locale of guideLocales) {
       assert.ok(main.includes("George &amp; Biscuit"), `${locale} story misses the approved signature`);
       for (const id of Object.keys(storyContent[locale].art)) assert.ok(main.includes(`data-story-art="${id}"`), `${locale} story misses ${id} illustration`);
       assert.ok(!main.includes('class="story-disclosure"'), `${locale} story still renders the removed disclaimer`);
+      assert.equal(html.includes("/assets/story-dialogue.css"), locale === "zh-Hans", `${locale} story has the wrong dialogue layout`);
+      if (locale === "zh-Hans") {
+        assert.equal(main.match(/data-speaker="George"/g)?.length, 9);
+        assert.equal(main.match(/data-speaker="Biscuit"/g)?.length, 12);
+        assert.doesNotMatch(main, /(?:George|Biscuit): /);
+        for (const chapter of storyContent[locale].sections) {
+          if (!chapter.art) continue;
+          const start = main.indexOf(`id="${chapter.id}"`);
+          const scene = main.slice(start, main.indexOf("</section>", start));
+          assert.match(scene, /class="story-prose".*data-story-art=/s, `${chapter.id} must end with its illustration`);
+        }
+        assert.match(main, /data-story-art="story-off-duty".*class="story-request".*<blockquote>/s);
+      }
     }
     for (const [, href] of main.matchAll(/href="(\/[^"#?]*)"/g)) {
       assert.ok(href.startsWith(`/${prefix}`), `${locale}/${page} links outside its language: ${href}`);
