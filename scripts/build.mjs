@@ -42,7 +42,7 @@ const locales = {
     privacy: {
       "eyebrow": "隐私政策",
       "title": "你的记录，首先属于你。",
-      "intro": "本政策说明 Petter Days 的本机处理、可选 iCloud 家庭共享、设备权限、NFC 标签、匿名使用统计与崩溃诊断、主动反馈，以及备份和删除方式。",
+      "intro": "本政策说明 Petter Days 的宠物资料处理、设备权限、匿名使用统计、崩溃诊断、主动反馈，以及备份和删除方式。",
       "sections": [
         [
           "1. 适用范围与账号",
@@ -86,30 +86,27 @@ const locales = {
           ]
         ],
         [
-          "6. NFC 标签、快捷指令与系统搜索",
+          "6. NFC 标签与系统功能",
           [
             "标签可包含记录类型、宠物识别信息，以及你选择写入的预填值；预填值可能包含健康信息。标签内容不是加密数据，其他设备可以读取和复制。标签不含账号凭证或共享权限，也不会授权他人访问你的资料库。",
             "快捷配置保存在家庭资料库，可随已启用的 iCloud 同步并进入完整备份。标签核验信息、打开次数和最近打开时间只保存在本设备，不进入 iCloud 或完整备份，也不用于开发者分析；次数不等同于已保存记录数。永久删除家庭时清理对应设备统计。",
             "在浏览器打开标签链接时，网站托管及 CDN 服务会接触完整链接，其中可能包含标签预填值。回退页面在本机解析，不为解析额外发送数据请求；健康详情需主动展开，成功解析后从地址栏移除载荷。请仅在可信设备上打开和展示标签详情。",
-            "Siri 与快捷指令：主动调用时，App 会向系统提供必要的宠物名称与识别信息、操作参数和执行结果。语音识别、Siri 和快捷指令按 Apple 服务规则处理数据，App 不自动向开发者服务器发送宠物资料或健康记录。",
-            "系统搜索（Spotlight）：仅在本机建立当前资料库的宠物名称及常用快捷记录入口索引，不包含头像、备注、体重数值或健康记录正文，不随备份或同步，也不上传开发者服务器。"
+            "使用 Siri、快捷指令或系统搜索时，App 仅在设备本地提供必要的宠物名称与快捷记录入口，不向开发者发送宠物资料或健康记录；相关系统功能按 Apple 规则处理。"
           ]
         ],
         [
-          "7. 匿名使用统计与崩溃诊断",
+          "7. 匿名统计与崩溃诊断",
           [
-            "仅正式版主 App（不含桌面小组件与轻 App）会向开发者自有服务器（托管于中国上海阿里云）发送匿名使用统计及 Apple 原生 MetricKit 崩溃、卡顿和慢启动诊断，用于改进产品体验与排查稳定性问题。",
-            "该通道使用仅保存在本机 Keychain 的随机设备标识，不跨设备同步，不采集 IDFA 或 IDFV，不关联个人身份，也不用于跨 App 或跨网站追踪。上报内容包含基础运行环境（App 版本、系统版本、设备型号、语言地区与订阅状态）、匿名页面浏览与功能交互事件、每日汇总的配置与数量概览（如宠物种类数、记录分类数、照护计划、用品与小组件数量等纯计数，不含宠物名、健康数值、备注、照片或附件内容），以及 MetricKit 崩溃堆栈与性能诊断。",
-            "原始事件明细保留 60 天，崩溃诊断文件保留 90 天，汇总统计长期保留用于版本趋势分析。",
-            "当前 App 不含第三方分析、广告 SDK 或跨 App/网站追踪。Apple 按其自身政策处理 StoreKit、CloudKit、MapKit 地图等系统服务数据。"
+            "为改进体验并排查崩溃或卡顿，Petter Days 会向开发者自有服务器发送匿名的使用统计与崩溃、性能诊断信息。",
+            "这些信息仅使用随机生成的本机设备标识，不关联你的个人身份，不跨设备同步，也不用于广告或跨 App／网站追踪；仅涵盖基础使用情况、设备与版本环境、订阅状态及基础数量汇总，不包含宠物名称、健康数值、备注、照片或附件内容。",
+            "当前 App 不含第三方分析或广告 SDK。Apple 按其自身政策处理 StoreKit、CloudKit、MapKit 地图等系统服务数据。"
           ]
         ],
         [
-          "8. 主动反馈与诊断日志",
+          "8. 主动反馈与诊断信息",
           [
-            "App 在本机保留最多 7 天、上限 16 MB 的运行诊断日志，记录操作阶段、耗时、结果、错误分类及必要的贴纸排查标识，不含宠物记录、照片内容、账号凭据、邀请链接或精确位置，也不进入 iCloud 同步或资料备份。",
-            "当你在 App 内主动提交「反馈问题或建议」时，填写的问题描述、选填联系方式（微信号或邮箱）、基础设备与版本信息，以及默认勾选但提交前可手动关闭的最近 7 天诊断日志，会通过加密连接发送至开发者托管于中国上海阿里云的反馈接收服务，仅用于排查问题和回复反馈。反馈数据与匿名设备标识严格隔离，不会互相串联。处理完成后删除，未处理的反馈包最长保留 30 天。",
-            "你也可以不提交线上表单，改用邮件联系或手动导出排查文件自行发送。"
+            "当你在 App 内主动提交反馈或联系支持时，我们会收到你填写的问题描述、选填的联系方式，以及你选择附带的近期运行诊断信息与基础设备版本信息，仅用于排查问题和回复你。",
+            "运行诊断信息不包含宠物记录、照片内容、账号凭据或精确位置，也不会与上述匿名设备标识关联；提交前你可以选择不附带诊断信息，或改用邮件联系。反馈内容在处理完成后及时删除，不用于广告或追踪。"
           ]
         ],
         [
@@ -160,7 +157,7 @@ const locales = {
     privacy: {
       "eyebrow": "私隱政策",
       "title": "你的記錄，首先屬於你。",
-      "intro": "本政策說明 Petter Days 的本機處理、選用的 iCloud 家庭共享、裝置權限、NFC 標籤、匿名使用統計與崩潰診斷、主動回饋，以及備份和刪除方式。",
+      "intro": "本政策說明 Petter Days 的寵物資料處理、裝置權限、匿名使用統計、崩潰診斷、主動回饋，以及備份和刪除方式。",
       "sections": [
         [
           "1. 適用範圍與帳戶",
@@ -204,30 +201,27 @@ const locales = {
           ]
         ],
         [
-          "6. NFC 標籤、捷徑與系統搜尋",
+          "6. NFC 標籤與系統功能",
           [
             "標籤可包含記錄類型、寵物識別資訊，以及你選擇寫入的預填值；預填值可能包含健康資訊。標籤內容並未加密，其他裝置可以讀取及複製。標籤不含帳戶憑證或共享權限，也不授權他人存取你的資料庫。",
             "快捷設定儲存在家庭資料庫，可隨已啟用的 iCloud 同步並納入完整備份。標籤驗證資訊、開啟次數及最近開啟時間只儲存在本裝置，不納入 iCloud 或完整備份，也不用於開發者分析；次數不等於已儲存的記錄數。永久刪除家庭時，亦會清理對應裝置統計。",
             "以瀏覽器開啟標籤連結時，網站託管及 CDN 服務會接觸完整連結，其中可能含有標籤預填值。備援頁面在本機解析，不會為解析額外傳送資料請求；健康詳情須主動展開，成功解析後會從網址列移除載荷。請只在可信任的裝置上開啟及展示標籤詳情。",
-            "Siri 與捷徑：主動呼叫時，App 會向系統提供必要的寵物名稱與識別資訊、操作參數及執行結果。語音識別、Siri 與捷徑依 Apple 服務規則處理資料，App 不會自動向開發者伺服器傳送寵物資料或健康記錄。",
-            "系統搜尋（Spotlight）：僅在本機建立目前資料庫的寵物名稱及常用快捷記錄入口索引，不包含頭像、備註、體重數值或健康記錄正文，不會隨備份或同步，也不會上傳至開發者伺服器。"
+            "使用 Siri、捷徑或系統搜尋時，App 僅在裝置本機提供必要的寵物名稱與快捷記錄入口，不會向開發者傳送寵物資料或健康記錄；相關系統功能依 Apple 規則處理。"
           ]
         ],
         [
-          "7. 匿名使用統計與崩潰診斷",
+          "7. 匿名統計與崩潰診斷",
           [
-            "僅正式版主 App（不含桌面小工具與輕 App）會向開發者自有伺服器（託管於中國上海阿里雲）傳送匿名使用統計及 Apple 原生 MetricKit 崩潰、卡頓與慢啟動診斷，用於改進產品體驗及排查穩定性問題。",
-            "此通道使用僅儲存在本機 Keychain 的隨機裝置識別碼，不跨裝置同步，不採集 IDFA 或 IDFV，不關聯個人身分，也不用於跨 App 或跨網站追蹤。上報內容包含基礎執行環境（App 版本、系統版本、裝置型號、語言地區及訂閱狀態）、匿名頁面瀏覽與功能互動事件、每日彙總的設定與數量概覽（如寵物種類數、記錄分類數、照護計劃、用品及小工具數量等純計數，不含寵物名、健康數值、備註、照片或附件內容），以及 MetricKit 崩潰堆疊與效能診斷。",
-            "原始事件明細保留 60 天，崩潰診斷檔案保留 90 天，彙總統計長期保留用於版本趨勢分析。",
-            "目前 App 不包含第三方分析、廣告 SDK 或跨 App／網站追蹤。Apple 依自身政策處理 StoreKit、CloudKit、MapKit 地圖等系統服務資料。"
+            "為改進體驗並排查崩潰或卡頓，Petter Days 會向開發者自有伺服器傳送匿名的使用統計與崩潰、效能診斷資訊。",
+            "這些資訊僅使用隨機產生的本機裝置識別碼，不關聯你的個人身分，不跨裝置同步，也不用於廣告或跨 App／網站追蹤；僅涵蓋基礎使用情況、裝置與版本環境、訂閱狀態及基礎數量彙總，不包含寵物名稱、健康數值、備註、照片或附件內容。",
+            "目前 App 不包含第三方分析或廣告 SDK。Apple 依自身政策處理 StoreKit、CloudKit、MapKit 地圖等系統服務資料。"
           ]
         ],
         [
-          "8. 主動回饋與診斷日誌",
+          "8. 主動回饋與診斷資訊",
           [
-            "App 在本機保留最多 7 天、上限 16 MB 的執行診斷日誌，記錄操作階段、耗時、結果、錯誤分類及必要的貼紙排查識別碼，不含寵物記錄、照片內容、帳戶憑證、邀請連結或精確位置，也不納入 iCloud 同步或資料備份。",
-            "當你在 App 內主動提交「回饋問題或建議」時，填寫的問題描述、選填聯絡方式（微信號或電郵）、基礎裝置與版本資訊，以及預設勾選但提交前可手動關閉的最近 7 天診斷日誌，會透過加密連線傳送至開發者託管於中國上海阿里雲的回饋接收服務，僅用於排查問題及回覆回饋。回饋資料與匿名裝置識別碼嚴格隔離，不會互相串聯。處理完成後刪除，未處理的回饋包最長保留 30 天。",
-            "你亦可選擇不提交線上表單，改以電郵聯絡或手動匯出排查檔案自行傳送。"
+            "當你在 App 內主動提交回饋或聯絡支援時，我們會收到你填寫的問題描述、選填的聯絡方式，以及你選擇附帶的近期執行診斷資訊與基礎裝置版本資訊，僅用於排查問題及回覆你。",
+            "執行診斷資訊不包含寵物記錄、照片內容、帳戶憑證或精確位置，也不會與上述匿名裝置識別碼關聯；提交前你可以選擇不附帶診斷資訊，或改以電郵聯絡。回饋內容在處理完成後及時刪除，不用於廣告或追蹤。"
           ]
         ],
         [
@@ -252,7 +246,7 @@ const locales = {
     privacy: {
       "eyebrow": "Privacy Policy",
       "title": "Your records belong to you first.",
-      "intro": "This policy explains on-device processing, optional iCloud household sharing, device permissions, NFC tags, anonymous usage analytics and crash diagnostics, voluntary feedback, backups, and deletion in Petter Days.",
+      "intro": "This policy explains how Petter Days handles pet data, device permissions, anonymous usage analytics, crash diagnostics, voluntary feedback, backups, and deletion.",
       "sections": [
         [
           "1. Scope and accounts",
@@ -296,30 +290,27 @@ const locales = {
           ]
         ],
         [
-          "6. NFC tags, Shortcuts, and system search",
+          "6. NFC tags and system features",
           [
             "Tags can contain a record type, pet identification information, and prefilled values you choose to write. Those values may include health information. Tag contents are not encrypted and can be read or copied by other devices. A tag contains no account credentials or sharing permissions and does not give others access to your library.",
             "Shortcut configurations are stored in the household library and can be included in enabled iCloud sync and complete backups. Tag verification information, open counts, and last-opened times stay on this device, outside iCloud and complete backups, and are not used for developer analytics. Open counts do not represent saved records. Permanently deleting a household also clears its device statistics.",
             "Opening a tag link in a browser sends the complete link to the website’s hosting and CDN services, potentially including its prefilled values. The fallback page decodes it on device without additional data requests. Health details appear only when you choose to reveal them, and the payload is removed from the address bar after successful decoding. Open and reveal tag details only on a trusted device.",
-            "Siri and Shortcuts: when you invoke an action, the App provides the necessary pet name and identifier, parameters, and result to the system. Voice recognition, Siri, and Shortcuts process data under Apple’s policies; the App does not automatically send pet records or health information to the developer’s servers.",
-            "System search (Spotlight): the App maintains an on-device index of pet names and quick-record shortcuts for the current library. The index excludes avatars, notes, weight values, and health record contents, is not synced or backed up, and is not uploaded to developer servers."
+            "When you use Siri, Shortcuts, or system search, the App provides only the necessary pet names and quick-record shortcuts locally on your device and does not send pet data or health records to the developer. Those system features are governed by Apple’s policies."
           ]
         ],
         [
-          "7. Anonymous usage analytics and crash diagnostics",
+          "7. Anonymous analytics and crash diagnostics",
           [
-            "Only release builds of the main App (excluding widgets and the App Clip) send anonymous usage analytics and native Apple MetricKit crash, hang, and slow-launch diagnostics to the developer’s own server hosted on Alibaba Cloud in Shanghai, China, to improve product quality and diagnose stability issues.",
-            "This channel uses a random device identifier stored solely in your device’s Keychain. It does not sync across devices, does not collect IDFA or IDFV, is not linked to your personal identity, and is not used for cross-app or cross-site tracking. Payloads include basic runtime context (App version, OS version, device model, language/region, and subscription status), anonymous screen-view and interaction events, daily aggregate configuration and count summaries (pure counts such as pets by species, records by category, care plans, supplies, and widgets—never pet names, health values, notes, photos, or attachment contents), and MetricKit crash stacks and performance diagnostics.",
-            "Raw event details are retained for 60 days, crash diagnostic files for 90 days, and aggregate statistics are kept long term for version trend analysis.",
-            "The current App includes no third-party analytics, advertising SDKs, or cross-app/site tracking. Apple processes StoreKit, CloudKit, MapKit maps, and other system-service data under its own policies."
+            "To improve the experience and investigate crashes or freezes, Petter Days sends anonymous usage statistics and crash and performance diagnostics to the developer’s own server.",
+            "This uses only a randomly generated on-device identifier that is not linked to your identity, does not sync across devices, and is not used for advertising or cross-app/site tracking. It covers only basic usage, device and version context, subscription status, and aggregate counts—never pet names, health values, notes, photos, or attachment contents.",
+            "The current App includes no third-party analytics or advertising SDKs. Apple processes StoreKit, CloudKit, MapKit maps, and other system-service data under its own policies."
           ]
         ],
         [
-          "8. Voluntary feedback and diagnostic logs",
+          "8. Voluntary feedback and diagnostic info",
           [
-            "The App keeps up to 7 days (max 16 MB) of local runtime diagnostic logs containing operation stages, durations, outcomes, error categories, and necessary sticker troubleshooting identifiers. Logs exclude pet records, photo contents, account credentials, invitation links, and precise location, and are never synced to iCloud or included in backups.",
-            "When you voluntarily submit feedback in the App, your message, optional contact info (WeChat ID or email), basic device and version info, and the recent 7-day diagnostic log (enabled by default and toggleable off before submitting) are sent over an encrypted connection to the developer’s feedback service hosted on Alibaba Cloud in Shanghai, China, solely to investigate issues and reply to you. Feedback data is strictly isolated from the anonymous device identifier and is never linked to it. Processed packages are deleted after handling; unhandled packages are retained for up to 30 days.",
-            "You can also skip the in-app form and reach out by email or by manually exporting a diagnostic file."
+            "When you submit feedback or contact support in the App, we receive your message, optional contact details, and—if you choose to include it—recent runtime diagnostic info along with basic device and version details, used solely to investigate the issue and reply to you.",
+            "Diagnostic info excludes pet records, photo contents, account credentials, and precise location, and is never linked to the anonymous device identifier above. You can opt out of attaching diagnostics before submitting, or reach out by email instead. Feedback is deleted promptly after handling and is never used for advertising or tracking."
           ]
         ],
         [
@@ -344,7 +335,7 @@ const locales = {
     privacy: {
       "eyebrow": "プライバシーポリシー",
       "title": "記録の持ち主は、まずあなたです。",
-      "intro": "Petter Days の端末内処理、任意の iCloud による家族との共有、端末の権限、NFC タグ、匿名の利用統計とクラッシュ診断、任意のフィードバック、バックアップと削除について説明します。",
+      "intro": "Petter Days におけるペット情報の扱い、端末の権限、匿名の利用統計、クラッシュ診断、任意のフィードバック、バックアップと削除について説明します。",
       "sections": [
         [
           "1. 対象とアカウント",
@@ -388,30 +379,27 @@ const locales = {
           ]
         ],
         [
-          "6. NFC タグ、ショートカット、システム検索",
+          "6. NFC タグとシステム機能",
           [
             "タグには記録の種類、ペットの識別情報、利用者が書き込みを選んだ入力済みの値が含まれる場合があります。値には健康情報が含まれることがあります。タグの内容は暗号化されず、ほかの端末でも読み取りや複製が可能です。アカウントの認証情報や共有権限は含まれず、タグによって他者がライブラリにアクセスできるようになることはありません。",
             "ショートカット設定は家庭のライブラリに保存され、有効にした iCloud 同期や完全バックアップの対象となります。タグの確認情報、開いた回数、最後に開いた日時はこの端末だけに保存し、iCloud や完全バックアップには含めず、開発者の分析にも使用しません。開いた回数は保存した記録数ではありません。家庭を完全に削除すると、その端末内の利用状況も削除します。",
             "タグのリンクをブラウザで開くと、入力済みの値を含む可能性のある完全なリンクが、ウェブサイトのホスティング・CDN サービスに送信されます。案内ページは追加のデータ通信をせず端末内で解析します。健康情報の詳細は利用者が選んだ場合だけ表示し、解析が成功するとアドレスバーからデータ部分を除きます。タグの詳細は信頼できる端末でのみ開いてください。",
-            "Siri とショートカット：利用者が操作を呼び出すと、必要なペット名や識別情報、操作のパラメータ、実行結果をシステムへ渡します。音声認識、Siri、ショートカットは Apple の方針に従ってデータを処理し、App がペット情報や健康記録を開発者のサーバーへ自動送信することはありません。",
-            "システム検索（Spotlight）：現在のライブラリのペット名とよく使う記録ショートカットだけを端末内に索引付けします。アバター、メモ、体重の数値、健康記録の本文は含まれず、バックアップ・同期・開発者サーバーへの送信は行いません。"
+            "Siri、ショートカット、システム検索を利用する際、App は必要なペット名とクイック記録の入口のみを端末内で提供し、ペット情報や健康記録を開発者へ送信しません。これらのシステム機能には Apple のルールが適用されます。"
           ]
         ],
         [
-          "7. 匿名の利用統計とクラッシュ診断",
+          "7. 匿名統計とクラッシュ診断",
           [
-            "リリース版のメイン App のみ（ウィジェットと App Clip を除く）が、製品体験の改善と安定性の調査のため、開発者が中国上海の Alibaba Cloud 上で運用する独自サーバーへ匿名の利用統計および Apple 純正の MetricKit によるクラッシュ・ハング・起動遅延診断を送信します。",
-            "この経路では端末の Keychain 内にのみ保存されるランダムな端末識別子を使用します。他の端末と同期されず、IDFA・IDFV の取得や個人情報の紐付けは行わず、他の App やサイトをまたぐ追跡にも使用しません。送信内容は、基本的な動作環境（App バージョン、OS バージョン、機種、言語・地域、購読状態）、匿名の画面閲覧・操作イベント、日次の設定・件数サマリー（ペットの種類数、記録カテゴリ数、ケアプラン、用品、ウィジェットなどの純粋な件数のみで、ペット名、健康値、メモ、写真、添付内容は含みません）、および MetricKit のクラッシュスタック・性能診断です。",
-            "個別のイベント明細は 60 日間、クラッシュ診断ファイルは 90 日間保持し、集計済みの統計はバージョンの傾向把握のため長期保持します。",
-            "現在の App には第三者による分析、広告 SDK、App やサイトをまたぐ追跡はありません。Apple は StoreKit、CloudKit、MapKit の地図などのシステムサービスのデータを自社の方針に従って処理します。"
+            "体験の改善とクラッシュやフリーズの調査のため、Petter Days は匿名の利用統計とクラッシュ・性能診断情報を開発者の独自サーバーへ送信します。",
+            "これには端末内でランダムに生成される識別子のみを使用し、個人との紐付けや他端末との同期は行わず、広告や App／サイトをまたぐ追跡にも使いません。送信対象は基本的な利用状況、端末・バージョン環境、購読状態、および基本的な件数集計のみで、ペット名、健康値、メモ、写真、添付内容は含みません。",
+            "現在の App には第三者による分析や広告 SDK は含まれません。Apple は StoreKit、CloudKit、MapKit の地図などのシステムサービスのデータを自社の方針に従って処理します。"
           ]
         ],
         [
-          "8. 任意のフィードバックと診断ログ",
+          "8. 任意のフィードバックと診断情報",
           [
-            "App は操作の段階、所要時間、結果、エラー分類、必要なステッカー調査用識別子を含む実行診断ログを最大 7 日間（上限 16 MB）端末内に保存します。ペットの記録、写真の内容、アカウント認証情報、招待リンク、正確な位置情報は含まれず、iCloud 同期やバックアップの対象にもなりません。",
-            "App 内から任意でフィードバックを送信すると、入力した内容、任意の連絡先（WeChat ID またはメール）、基本的な端末・バージョン情報、および初期設定でオン（送信前にオフへ変更可能）の直近 7 日間の診断ログが、暗号化通信で中国上海の Alibaba Cloud 上にある開発者のフィードバック受信サービスへ送信されます。これは不具合調査と返信のみに利用し、匿名の端末識別子とは厳格に分離して紐付けません。対応完了後に削除し、未対応のものは最長 30 日間保持します。",
-            "オンラインフォームを使わず、メールや手動で書き出した診断ファイルでご連絡いただくこともできます。"
+            "App 内からフィードバックやサポート連絡を送信すると、入力内容、任意の連絡先、および添付を選んだ場合は直近の動作診断情報と基本的な端末・バージョン情報を受け取ります。これらは不具合調査と返信のみに使用します。",
+            "診断情報にはペットの記録、写真の内容、アカウント認証情報、正確な位置情報は含まれず、上記の匿名識別子とも紐付けません。送信前に添付を外すことや、メールで連絡することもできます。フィードバック内容は対応完了後に速やかに削除し、広告や追跡には使用しません。"
           ]
         ],
         [
@@ -436,7 +424,7 @@ const locales = {
     privacy: {
       "eyebrow": "개인정보 처리방침",
       "title": "기록의 주인은 사용자입니다.",
-      "intro": "Petter Days의 기기 내 처리, 선택적 iCloud 가족 공유, 기기 권한, NFC 태그, 익명 사용 통계 및 충돌 진단, 자발적 피드백, 백업과 삭제 방식을 설명합니다.",
+      "intro": "Petter Days의 반려동물 데이터 처리, 기기 권한, 익명 사용 통계, 충돌 진단, 자발적 피드백, 백업 및 삭제 방식을 설명합니다.",
       "sections": [
         [
           "1. 적용 범위와 계정",
@@ -480,30 +468,27 @@ const locales = {
           ]
         ],
         [
-          "6. NFC 태그, 단축어 및 시스템 검색",
+          "6. NFC 태그 및 시스템 기능",
           [
             "태그에는 기록 종류, 반려동물 식별 정보와 사용자가 쓰기로 선택한 미리 입력된 값이 포함될 수 있습니다. 이 값에는 건강 정보가 포함될 수 있습니다. 태그 내용은 암호화되지 않아 다른 기기에서 읽거나 복사할 수 있습니다. 계정 인증 정보나 공유 권한은 포함하지 않으며, 태그가 다른 사람에게 자료 접근 권한을 부여하지 않습니다.",
             "바로가기 설정은 가족 자료에 저장되며 활성화한 iCloud 동기화와 전체 백업에 포함될 수 있습니다. 태그 확인 정보, 연 횟수와 마지막으로 연 시간은 이 기기에만 저장되고 iCloud나 전체 백업에는 포함되지 않으며 개발자 분석에도 사용하지 않습니다. 연 횟수는 저장한 기록 수를 뜻하지 않습니다. 가족 자료를 영구 삭제하면 해당 기기 통계도 정리합니다.",
             "태그 링크를 브라우저에서 열면 미리 입력된 값이 포함될 수 있는 전체 링크가 웹사이트 호스팅 및 CDN 서비스에 전달됩니다. 안내 페이지는 추가 데이터 요청 없이 기기에서 해석합니다. 건강 정보의 상세 내용은 사용자가 펼칠 때만 표시하고, 해석에 성공하면 주소창에서 해당 데이터를 제거합니다. 태그 상세 내용은 신뢰할 수 있는 기기에서만 열어 보세요.",
-            "Siri 및 단축어: 사용자가 동작을 실행하면 필요한 반려동물 이름과 식별 정보, 동작 매개변수, 실행 결과를 시스템에 전달합니다. 음성 인식, Siri 및 단축어는 Apple의 정책에 따라 데이터를 처리하며, App이 반려동물 정보나 건강 기록을 개발자 서버로 자동 전송하지 않습니다.",
-            "시스템 검색(Spotlight): 현재 자료 보관함의 반려동물 이름과 빠른 기록 바로가기만 기기 내에 색인합니다. 아바타, 메모, 체중 수치, 건강 기록 본문은 포함되지 않으며, 백업·동기화하거나 개발자 서버로 업로드하지 않습니다."
+            "Siri, 단축어 또는 시스템 검색을 사용할 때 App은 필요한 반려동물 이름과 빠른 기록 진입점만 기기에서 제공하며, 반려동물 정보나 건강 기록을 개발자에게 전송하지 않습니다. 관련 시스템 기능은 Apple의 정책을 따릅니다."
           ]
         ],
         [
-          "7. 익명 사용 통계 및 충돌 진단",
+          "7. 익명 통계 및 충돌 진단",
           [
-            "정식 출시 버전의 메인 App만(위젯 및 App Clip 제외) 제품 경험 개선과 안정성 문제 파악을 위해 중국 상하이 Alibaba Cloud에 호스팅된 개발자 자체 서버로 익명 사용 통계와 Apple 기본 MetricKit 충돌·멈춤·느린 실행 진단을 전송합니다.",
-            "이 경로는 기기 Keychain에만 저장되는 무작위 기기 식별자를 사용합니다. 다른 기기와 동기화되지 않고 IDFA나 IDFV를 수집하지 않으며, 개인 신원과 연결하거나 앱·사이트 간 추적에 사용하지 않습니다. 전송 내용에는 기본 실행 환경(App 버전, OS 버전, 기기 모델, 언어·지역, 구독 상태), 익명 화면 조회 및 기능 상호작용 이벤트, 일일 요약 설정·개수(반려동물 종별 수, 기록 분류 수, 돌봄 계획, 용품, 위젯 등 순수 개수만 포함하며 이름, 건강 수치, 메모, 사진, 첨부 내용은 제외), MetricKit 충돌 스택 및 성능 진단이 포함됩니다.",
-            "세부 이벤트 로그는 60일, 충돌 진단 파일은 90일간 보관하며, 집계된 통계는 버전별 추세 분석을 위해 장기 보관합니다.",
-            "현재 App에는 제3자 분석, 광고 SDK 또는 앱·사이트 간 추적 기능이 없습니다. Apple은 StoreKit, CloudKit, MapKit 지도 등 시스템 서비스 데이터를 자체 정책에 따라 처리합니다."
+            "사용 경험 개선과 충돌 또는 멈춤 현상 파악을 위해 Petter Days는 익명 사용 통계와 충돌·성능 진단 정보를 개발자 자체 서버로 전송합니다.",
+            "이는 기기에서 무작위로 생성된 식별자만 사용하며 개인 신원과 연결하거나 다른 기기와 동기화하지 않고, 광고나 앱·사이트 간 추적에도 사용하지 않습니다. 기본 사용 현황, 기기 및 버전 환경, 구독 상태와 기본 개수 집계만 포함하며, 반려동물 이름, 건강 수치, 메모, 사진, 첨부 내용은 포함하지 않습니다.",
+            "현재 App에는 제3자 분석이나 광고 SDK가 없습니다. Apple은 StoreKit, CloudKit, MapKit 지도 등 시스템 서비스 데이터를 자체 정책에 따라 처리합니다."
           ]
         ],
         [
-          "8. 자발적 피드백 및 진단 로그",
+          "8. 자발적 피드백 및 진단 정보",
           [
-            "App은 작업 단계, 소요 시간, 결과, 오류 분류 및 필요한 스티커 확인용 식별자를 포함한 실행 진단 로그를 최대 7일(최대 16MB) 동안 기기에 보관합니다. 반려동물 기록, 사진 내용, 계정 인증 정보, 초대 링크, 정확한 위치는 포함되지 않으며 iCloud 동기화나 백업에도 포함되지 않습니다.",
-            "App 내에서 자발적으로 피드백을 제출하면 입력한 내용, 선택 연락처(WeChat ID 또는 이메일), 기본 기기·버전 정보, 그리고 기본 선택되어 있으나 제출 전 끌 수 있는 최근 7일 진단 로그가 암호화된 연결을 통해 중국 상하이 Alibaba Cloud에 호스팅된 개발자 피드백 수신 서비스로 전송됩니다. 이는 문제 해결과 회신에만 사용하며, 익명 기기 식별자와 엄격히 분리되어 서로 연결하지 않습니다. 처리 완료 후 삭제하며, 미처리 피드백은 최대 30일간 보관합니다.",
-            "온라인 양식을 이용하지 않고 이메일이나 직접 내보낸 진단 파일로 문의할 수도 있습니다."
+            "App 내에서 피드백을 보내거나 지원을 요청하면 입력한 내용, 선택 연락처, 그리고 첨부를 선택한 경우 최근 실행 진단 정보와 기본 기기·버전 정보를 수신하며, 이는 문제 해결과 회신에만 사용합니다.",
+            "진단 정보에는 반려동물 기록, 사진 내용, 계정 인증 정보나 정확한 위치가 포함되지 않으며 위의 익명 식별자와도 연결되지 않습니다. 제출 전 진단 정보 첨부를 해제하거나 이메일로 문의할 수 있습니다. 피드백 내용은 처리 완료 후 신속히 삭제하며 광고나 추적에 사용하지 않습니다."
           ]
         ],
         [
