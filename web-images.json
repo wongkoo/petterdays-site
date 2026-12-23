@@ -3,10 +3,10 @@
   "assets": {
     "/assets/home/en/01-today.png": {
       "url": "/assets/home/en/01-today.webp",
-      "sourceSHA256": "0c2a0a0a763701dae1052207fd6d7b096609f21d748ad1cff83618fd2a9a846e",
-      "sha256": "7742409f6b93b897f0c494c588a234e2790de62bab7749553dde56dc55c4b8e7",
-      "sourceBytes": 278306,
-      "bytes": 187114,
+      "sourceSHA256": "2b166d273bcefd6d640e3aaafb746360fd913aa7154c2fabfaaf2aec7616ff10",
+      "sha256": "a111fa42ee14c37cc79b4d561169e648ae480c6e731ba659513026382f0c9ccb",
+      "sourceBytes": 272708,
+      "bytes": 178900,
       "width": 660,
       "height": 1434
     },
@@ -39,10 +39,10 @@
     },
     "/assets/home/en/ipad-today.png": {
       "url": "/assets/home/en/ipad-today.webp",
-      "sourceSHA256": "d397ef3ff6b8a8ff443994ec74930cb99cedbf992227b26727e233538f93a93f",
-      "sha256": "73cbd5d6fa7ff116e91d6e8b11ad200b580663a37835e273d5dd0b1396e3040e",
-      "sourceBytes": 254416,
-      "bytes": 165886,
+      "sourceSHA256": "57a8909adb19df31d9bf51cc561eb68c691c8b07bc38358a7fd964ac599e2b74",
+      "sha256": "a2e115912470c5955071041e530e59007de6cc2f54cfe0f14cc4f9963556083e",
+      "sourceBytes": 283690,
+      "bytes": 196546,
       "width": 900,
       "height": 1200
     },
