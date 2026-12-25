@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { townPaths } from "../town/paths.mjs";
 import { optimizeAssets } from "./optimize-assets.mjs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +9,7 @@ import { productHome, escape } from "./home-render.mjs";
 import { product as productIdentity, appClipURL, appStoreURL } from "./product.mjs";
 import { guideContent, guidePages, guideLocales, guideUpdatedDate } from "./guides.mjs";
 import { supportContent } from "./support-content.mjs";
-import { productGuide, developerStory } from "./guide-render.mjs";
+import { productGuide, developerStory, illustrationDate } from "./guide-render.mjs";
 import { downloadCopy, storeLink, downloadBar, downloadCard } from "./download-render.mjs";
 import { campaignURL } from "./product.mjs";
 import { storyContent } from "./story-content.mjs";
@@ -19,8 +20,9 @@ const out = join(root, "dist");
 const origin = siteOrigin;
 const effectiveDate = "2026-08-19";
 const updatedDate = "2026-10-23";
-const homeUpdatedDate = stickerGuideDate;
-const privacyUpdatedDate = "2026-12-23";
+const homeUpdatedDate = "2026-12-25";
+const privacyUpdatedDate = "2026-12-25";
+const townUpdatedDate = "2026-12-25";
 const issueURL = "https://github.com/wongkoo/petterdays-site/issues/new/choose";
 const supportEmail = "petterdays.app@gmail.com";
 const supportURL = `mailto:${supportEmail}`;
@@ -112,7 +114,7 @@ const locales = {
         [
           "9. 网站统计、儿童、更新与联系",
           [
-            "本网站的公开内容页面使用 Cloudflare Web Analytics，统计访问量、页面浏览、访问来源及页面加载性能。该服务不使用 Cookie，也不跨网站追踪个人。NFC 链接回退页和错误页不运行访问统计。网站不提供广告、在线表单或第三方字体服务。第一方脚本根据浏览器语言选择首页，仅在你主动切换语言时将偏好保存在浏览器本地。下载链接包含页面来源标记，供 Apple 汇总衡量官网带来的商店访问与下载；本网站不为此保存访客标识。NFC 网页处理方式见第 6 节。",
+            "本网站的公开内容页面使用 Cloudflare Web Analytics，统计访问量、页面浏览、访问来源及页面加载性能。该服务不使用 Cookie，也不跨网站追踪个人。NFC 链接回退页和错误页不运行访问统计。网站不提供广告或第三方字体服务。宠物小镇不运行访问统计。照片、名字、年龄和尺寸留在本机，分享图片前请检查画面内容。分享链接可能包含报价、成绩或案号。宠物法庭在两个站点共用案号、预设案由和匿名票数，立案 24 小时后失效。浏览器在本地记住投票选择，用来提醒你已经投过票。第一方脚本根据浏览器语言选择首页，仅在你主动切换语言时将偏好保存在浏览器本地。下载链接包含页面来源标记，供 Apple 汇总衡量官网带来的商店访问与下载；本网站不为此保存访客标识。NFC 网页处理方式见第 6 节。",
             "Petter Days 面向宠物照护，不主动收集年龄或身份证明。功能或数据处理方式变化时，我们会更新本政策及页面日期。",
             `隐私或支持问题请发邮件至 <a href="${supportURL}">${supportEmail}</a>。一般问题也可通过 <a href="${issueURL}">GitHub Issues</a> 提交；该渠道公开，请勿发布病历、联系方式、备份、精确位置或其他私人资料。`
           ]
@@ -227,7 +229,7 @@ const locales = {
         [
           "9. 網站統計、兒童、更新與聯絡",
           [
-            "本網站的公開內容頁面使用 Cloudflare Web Analytics，統計造訪次數、頁面瀏覽、流量來源及頁面載入效能。此服務不使用 Cookie，也不跨網站追蹤個人。NFC 連結備援頁面和錯誤頁面不執行流量統計。網站不提供廣告、線上表單或第三方字型服務。第一方腳本按瀏覽器語言選擇首頁，只有當你主動切換語言時，才將偏好儲存在瀏覽器本機。下載連結包含頁面來源標記，供 Apple 彙總衡量官網帶來的商店瀏覽與下載；本網站不為此儲存訪客識別碼。NFC 網頁的處理方式見第 6 節。",
+            "本網站的公開內容頁面使用 Cloudflare Web Analytics，統計造訪次數、頁面瀏覽、流量來源及頁面載入效能。此服務不使用 Cookie，也不跨網站追蹤個人。NFC 連結備援頁面和錯誤頁面不執行流量統計。網站不提供廣告或第三方字型服務。寵物小鎮不執行流量統計。照片、名字、年齡和尺寸只在本機處理，分享前請檢查圖片。分享連結可能包含報價、成績或案號。寵物法庭在兩站共用案號、預設案由與匿名票數，立案 24 小時後失效。瀏覽器在本機記住投票選擇，以提醒你已投票。第一方腳本按瀏覽器語言選擇首頁，只有當你主動切換語言時，才將偏好儲存在瀏覽器本機。下載連結包含頁面來源標記，供 Apple 彙總衡量官網帶來的商店瀏覽與下載；本網站不為此儲存訪客識別碼。NFC 網頁的處理方式見第 6 節。",
             "Petter Days 用於寵物照護，不主動收集年齡或身分證明。功能或資料處理方式變更時，我們會更新本政策及頁面日期。",
             `私隱或支援問題請電郵至 <a href="${supportURL}">${supportEmail}</a>。一般問題亦可透過 <a href="${issueURL}">GitHub Issues</a> 提交；該渠道公開，請勿發佈病歷、聯絡方式、備份、精確位置或其他私人資料。`
           ]
@@ -316,7 +318,7 @@ const locales = {
         [
           "9. Website analytics, children, updates, and contact",
           [
-            "Public content pages on this website use Cloudflare Web Analytics to measure visits, page views, traffic sources, and page loading performance. The service does not use cookies or track individuals across websites. Analytics does not run on NFC link fallback pages or error pages. This website has no ads, web forms, or third-party font services. A first-party script selects the home page using your browser language and saves a language preference locally in your browser only when you explicitly change languages. Download links include page-source campaign tags so Apple can report aggregate App Store visits and downloads from this website. This website does not store visitor identifiers for this purpose. NFC page handling is described in Section 6.",
+            "Public content pages on this website use Cloudflare Web Analytics to measure visits, page views, traffic sources, and page loading performance. The service does not use cookies or track individuals across websites. Analytics does not run on NFC link fallback pages or error pages. This website has no ads or third-party font services. Pet Town runs without analytics. Photos, names, ages and measurements are processed locally. Review images before sharing. Links may include prices, scores or a case ID. Both sites share Pet Court case IDs, preset scenarios and anonymous vote counts. Cases expire after 24 hours. Your browser remembers your choice locally to remind you that you have voted. A first-party script selects the home page using your browser language and saves a language preference locally in your browser only when you explicitly change languages. Download links include page-source campaign tags so Apple can report aggregate App Store visits and downloads from this website. This website does not store visitor identifiers for this purpose. NFC page handling is described in Section 6.",
             "Petter Days is designed for pet care and does not actively collect age or identity documents. We will update this policy and its dates when features or data handling change.",
             `For privacy or support questions, email <a href="${supportURL}">${supportEmail}</a>. You can also report general issues through <a href="${issueURL}">GitHub Issues</a>. That channel is public: do not post medical records, contact details, backups, precise locations, or other private information.`
           ]
@@ -405,7 +407,7 @@ const locales = {
         [
           "9. ウェブサイトの解析、子ども、更新、お問い合わせ",
           [
-            "このサイトの公開コンテンツページでは、Cloudflare Web Analytics を使って訪問数、ページの閲覧数、流入元、ページの読み込み速度を把握しています。このサービスは Cookie を使用せず、サイトをまたいで個人を追跡しません。NFC リンクの案内ページとエラーページではアクセス解析を行いません。広告、入力フォーム、第三者のフォントサービスは使用していません。自サイトのスクリプトがブラウザの言語に合わせてホームページを選び、利用者が言語を切り替えた場合だけ、その設定をブラウザ内に保存します。ダウンロードリンクには流入元ページを示すキャンペーンタグが含まれ、Apple がサイト経由の App Store 閲覧数やダウンロード数を集計します。この目的で当サイトが訪問者の識別子を保存することはありません。NFC ページの扱いは第 6 項のとおりです。",
+            "このサイトの公開コンテンツページでは、Cloudflare Web Analytics を使って訪問数、ページの閲覧数、流入元、ページの読み込み速度を把握しています。このサービスは Cookie を使用せず、サイトをまたいで個人を追跡しません。NFC リンクの案内ページとエラーページではアクセス解析を行いません。広告や外部フォントサービスは使用しません。ペットタウンではアクセス解析を行いません。写真、名前、年齢、採寸結果は端末内で処理します。共有前に画像をご確認ください。リンクには価格、得点、事件番号が含まれる場合があります。ペット裁判所では両サイトで事件番号、定型の事件内容、匿名の得票数を共有し、事件は24時間後に期限切れになります。投票済みと表示するために選択をブラウザに保存します。自サイトのスクリプトがブラウザの言語に合わせてホームページを選び、利用者が言語を切り替えた場合だけ、その設定をブラウザ内に保存します。ダウンロードリンクには流入元ページを示すキャンペーンタグが含まれ、Apple がサイト経由の App Store 閲覧数やダウンロード数を集計します。この目的で当サイトが訪問者の識別子を保存することはありません。NFC ページの扱いは第 6 項のとおりです。",
             "Petter Days はペットのケアを目的としており、年齢や身分証明書を積極的に収集しません。機能やデータの扱いが変わる場合は、本ポリシーと日付を更新します。",
             `プライバシーや使い方については、<a href="${supportURL}">${supportEmail}</a> へメールでお問い合わせください。一般的な不具合は <a href="${issueURL}">GitHub Issues</a> でも報告できます。公開の窓口ですので、診療記録、連絡先、バックアップ、正確な位置情報などの個人情報は投稿しないでください。`
           ]
@@ -494,7 +496,7 @@ const locales = {
         [
           "9. 웹사이트 통계, 아동, 변경과 문의",
           [
-            "이 웹사이트의 공개 콘텐츠 페이지에서는 Cloudflare Web Analytics로 방문 수, 페이지 조회 수, 유입 경로와 페이지 로딩 성능을 파악합니다. 이 서비스는 쿠키를 사용하거나 여러 웹사이트에 걸쳐 개인을 추적하지 않습니다. NFC 링크 안내 페이지와 오류 페이지에서는 방문 통계를 수집하지 않습니다. 광고, 온라인 입력 양식이나 제3자 글꼴 서비스도 사용하지 않습니다. 자체 스크립트가 브라우저 언어에 맞춰 첫 페이지를 선택하며, 사용자가 언어를 직접 바꿀 때만 그 설정을 브라우저에 저장합니다. 다운로드 링크에는 페이지 출처를 나타내는 캠페인 태그가 포함되어 Apple이 웹사이트를 통한 App Store 방문과 다운로드를 집계합니다. 이 목적으로 웹사이트에 방문자 식별자를 저장하지 않습니다. NFC 페이지의 처리 방식은 제6항을 참고하세요.",
+            "이 웹사이트의 공개 콘텐츠 페이지에서는 Cloudflare Web Analytics로 방문 수, 페이지 조회 수, 유입 경로와 페이지 로딩 성능을 파악합니다. 이 서비스는 쿠키를 사용하거나 여러 웹사이트에 걸쳐 개인을 추적하지 않습니다. NFC 링크 안내 페이지와 오류 페이지에서는 방문 통계를 수집하지 않습니다. 광고나 타사 글꼴 서비스를 사용하지 않습니다. 반려동물 마을에서는 방문 통계를 수집하지 않습니다. 사진, 이름, 나이, 치수는 기기에서만 처리합니다. 공유 전에 이미지를 확인하세요. 링크에는 가격, 점수 또는 사건 번호가 포함될 수 있습니다. 두 사이트의 반려동물 법정은 사건 번호, 미리 정해진 사건 유형, 익명 투표 수를 공유하며 사건은 24시간 후 만료됩니다. 투표 여부를 알리기 위해 선택을 브라우저에 저장합니다. 자체 스크립트가 브라우저 언어에 맞춰 첫 페이지를 선택하며, 사용자가 언어를 직접 바꿀 때만 그 설정을 브라우저에 저장합니다. 다운로드 링크에는 페이지 출처를 나타내는 캠페인 태그가 포함되어 Apple이 웹사이트를 통한 App Store 방문과 다운로드를 집계합니다. 이 목적으로 웹사이트에 방문자 식별자를 저장하지 않습니다. NFC 페이지의 처리 방식은 제6항을 참고하세요.",
             "Petter Days는 반려동물 돌봄을 위한 App이며 나이나 신분증을 적극적으로 수집하지 않습니다. 기능이나 데이터 처리 방식이 바뀌면 이 방침과 날짜를 업데이트합니다.",
             `개인정보 또는 이용 관련 문의는 <a href="${supportURL}">${supportEmail}</a>으로 이메일을 보내 주세요. 일반적인 문제는 <a href="${issueURL}">GitHub Issues</a>에서도 신고할 수 있습니다. 공개 채널이므로 진료 기록, 연락처, 백업, 정확한 위치 등 개인정보는 게시하지 마세요.`
           ]
@@ -674,12 +676,14 @@ for (const locale of Object.keys(locales)) {
     const canonical = absolutePath(locale, page);
     searchPages.push({ locale, page, canonical, markdown: `${canonical}index.md`, title: html.match(/<title>(.*?)<\/title>/)[1].replaceAll("&amp;", "&"), markdownContent: pageMarkdown(html, canonical, locale) });
     const guideDate = page === "guide/our-story" ? storyContent[locale].updated ?? guideUpdatedDate : guideUpdatedDate;
-    urls.push({ location: canonical, modified: [searchUpdatedDate, page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideDate : updatedDate].sort().at(-1) });
+    const artDate = ["home", "guide", "guide/our-story"].includes(page) ? illustrationDate : "";
+    urls.push({ location: canonical, modified: [searchUpdatedDate, artDate, page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideDate : updatedDate].sort().at(-1) });
   }
 }
 
 await writeSearchContent(out, searchPages, appStoreURL);
 
+for (const path of townPaths) urls.push({location: new URL(path, siteOrigin).href, modified: townUpdatedDate});
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(({ location, modified }) => `  <url><loc>${location}</loc><lastmod>${modified}</lastmod></url>`).join("\n")}\n</urlset>\n`;
 await writeFile(join(out, "sitemap.xml"), sitemap);
 
@@ -689,6 +693,8 @@ const fallbackPrivacy = `<meta http-equiv="Content-Security-Policy" content="scr
 await writeFile(join(out, "404.html"), notFound.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">').replace(/<link rel="alternate" type="[^>]+>/g, "").replace(/<script type="application\/ld\+json">[^<]*<\/script>/, "").replace('<meta charset="utf-8">', `<meta charset="utf-8">${fallbackPrivacy}`));
 
 await optimizeAssets(out);
+// Town's shared asset tree is independent of the brand site's /assets/ manifest.
+await cp(join(root, "town/public"), join(out, "town"), {recursive: true});
 const generated = await readFile(join(out, "index.html"), "utf8");
 if (!generated.includes('class="site-page product-page has-download"') || !generated.includes('id="features"')) throw new Error("Home generation failed");
-console.log(`Built ${urls.length} localized pages in ${out}`);
+console.log(`Built ${searchPages.length} localized pages and ${townPaths.length} town pages in ${out}`);

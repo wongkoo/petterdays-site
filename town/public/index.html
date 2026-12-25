@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'">
+  <link rel="canonical" href="https://petterdays.app/town/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Petter Days · 宠物小镇和养宠记录 App</title>
+  <meta name="description" content="给毛孩子找份工作、算算你们哪年同岁、量三围，再去宠物法庭当一回陪审员。认识乔治和饼干做的 Petter Days 养宠记录 App。">
+  <link rel="icon" href="/town/assets/favicon.png">
+  <link rel="preload" href="/town/assets/rounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/town/assets/base.css">
+  <link rel="stylesheet" href="/town/assets/home.css">
+  <script defer src="/town/assets/links.js"></script>
+  <script src="/town/assets/base.js" defer></script>
+  <script src="/town/assets/home.js" defer></script>
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+<main class="wrap discover">
+  <svg width="0" height="0" aria-hidden="true" class="pd-symbols">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h16m-6.5-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="paw" viewBox="0 0 36 33" fill="currentColor">
+        <ellipse cx="5" cy="14.7" rx="4" ry="5" transform="rotate(-25 5 15)"/>
+        <ellipse cx="12" cy="6.5" rx="4" ry="5.5" transform="rotate(-11 12 6)"/>
+        <ellipse cx="23" cy="6.5" rx="4" ry="5.5" transform="rotate(12 23 7)"/>
+        <ellipse cx="31" cy="14.7" rx="4" ry="5" transform="rotate(23 31 15)"/>
+        <path d="M8 22C13 15 14 14 18 14s6 2 10 8c5 7 0 12-6 9q-4-2-8 0C8 34 3 29 8 22Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <section class="lead" aria-labelledby="lead-title">
+    <div class="lead-photo">
+      <img class="lead-art" src="/town/assets/editorial/night.webp" width="1536" height="1024" alt="乔治还在电脑前写代码，饼干已经枕着键盘睡着了" fetchpriority="high">
+    </div>
+    <div class="lead-copy">
+      <p class="lead-kicker"><svg width="20" height="18" aria-hidden="true"><use href="#paw"/></svg> 深夜开发部招新啦</p>
+      <h1 id="lead-title">你家毛孩子，<br>适合干<span>什么工作<svg viewBox="0 0 240 19" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12Q102 -2 235 11Q243 12 234 16Q92 10 9 18Q-4 18 4 12" fill="#ff9559"/></svg></span>？</h1>
+      <p class="lead-note">领工牌，值夜班，赚第一笔罐头工资。</p>
+      <a class="btn" href="/town/join/">带它去面试 <svg width="21" height="21" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section class="shelf" aria-labelledby="shelf-title">
+    <h2 id="shelf-title">逛逛宠物小镇<svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path d="m4 16 3-10m6 13L23 8m-5 18 9-2" stroke="#fa8951" stroke-width="4" stroke-linecap="round"/></svg></h2>
+    <div class="shelf-row">
+      <a class="tile age" href="/town/age/">
+        <img class="tile-art" src="/town/assets/editorial/age.webp" width="1536" height="1024" loading="lazy" alt="">
+        <div class="tile-copy">
+          <span class="tile-type">时间研究所</span>
+          <h3>我们哪年同岁？</h3>
+          <p>看看它什么时候比你大。</p>
+        </div>
+        <svg class="go" width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a class="tile tailor" href="/town/tailor/">
+        <img class="tile-art" src="/town/assets/editorial/tailor.webp" width="1536" height="1024" loading="lazy" alt="">
+        <div class="tile-copy">
+          <span class="tile-type">皇家裁缝铺</span>
+          <h3>量量毛孩子</h3>
+          <p>量三围，领尺寸卡。</p>
+        </div>
+        <svg class="go" width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a class="tile court" href="/town/court/">
+        <img class="tile-art" src="/town/assets/editorial/court.webp" width="1536" height="1024" loading="lazy" alt="">
+        <div class="tile-copy">
+          <span class="tile-type">宠物法庭</span>
+          <h3>这事儿谁的错？</h3>
+          <p>请朋友来给你们评评理。</p>
+        </div>
+        <svg class="go" width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  </section>
+  <section id="app" class="app-story" aria-labelledby="app-name">
+    <div class="app-copy">
+      <div class="app-identity"><img width="56" height="56" src="/town/assets/mark.png" alt=""><div><h2 id="app-name">Petter Days</h2><p>宠物照护记录 App · iPhone 和 iPad</p></div></div>
+      <h3>乔治和饼干，<br>给人类做了个 App。</h3>
+      <p class="about-app">人类老是记不清，上一顿谁喂了，上次称重是哪天。于是有了 Petter Days。</p>
+      <div class="app-choices" role="group" aria-label="切换 App 实际画面">
+        <button type="button" aria-pressed="true" data-topic="today">日常记录</button>
+        <button type="button" aria-pressed="false" data-topic="custom">自定义</button>
+        <button type="button" aria-pressed="false" data-topic="supplies">用品管理</button>
+      </div>
+      <p class="app-feature" aria-live="polite">按宠物分开记下吃喝、体重和护理，今天做过什么一眼就能看清。</p>
+    </div>
+    <div class="phone-box">
+      <div class="app-phone">
+        <img id="app-view" width="660" height="1434" src="/town/assets/01-today.webp" alt="Petter Days 日常记录实际画面" loading="lazy">
+      </div>
+      <small>App 实际画面 · 示例数据</small>
+    </div>
+    <div class="app-actions">
+      <a id="app-download" class="btn" href="https://apps.apple.com/app/apple-store/id6802897091?pt=117877977&amp;ct=web_town&amp;mt=8">App Store 下载 ↗</a>
+      <a href="https://petterdays.app/guide/">完整功能介绍 <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+  <section class="shelf" aria-labelledby="alley">
+    <h2 id="alley">再去猫咪街走走</h2>
+    <div class="shelf-row alley">
+      <a class="tile coats" href="/town/coats/">
+        <img class="tile-art" src="/town/assets/editorial/coats.webp" width="1536" height="1024" loading="lazy" alt="">
+        <div class="tile-copy">
+          <span class="tile-type">花色图鉴室</span>
+          <h3>猫咪花色图鉴</h3>
+          <p>对照花纹，认认小猫。</p>
+        </div>
+        <svg class="go" width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+      <a class="tile spot" href="/town/spot/">
+        <img class="tile-art" src="/town/assets/editorial/spot.webp" width="1536" height="1024" loading="lazy" alt="">
+        <div class="tile-copy">
+          <span class="tile-type">眼力游乐场</span>
+          <h3>哪只猫不一样？</h3>
+          <p>五关挑战，比比眼力。</p>
+        </div>
+        <svg class="go" width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </div>
+  </section>
+  <aside class="story">
+    <img class="story-pair" src="/town/assets/editorial/sofa.webp" width="1536" height="1024" loading="lazy" alt="">
+    <div><h2>深夜开发部是怎么来的？</h2><p>乔治和饼干忙了一整晚，终于让人类放下了手机。</p></div>
+    <a class="btn secondary" href="https://petterdays.app/guide/our-story/">听它俩讲讲 <svg width="18" height="18" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </aside>
+  <button type="button" class="pd-text-action" data-invite="来 Petter Days 宠物小镇，给毛孩子找份工作。">邀请朋友逛小镇 ↗</button>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

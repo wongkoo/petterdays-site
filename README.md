@@ -20,11 +20,11 @@ npm run preview
 
 首页以实际 App 画面和功能示意介绍记录、自定义类型、照护、用品与 NFC；不展示套餐和价格。五语首页文案在 `scripts/home-content.mjs`，结构在 `scripts/home-render.mjs`，样式在 `static/assets/home.css`。法律内容保留在 `scripts/build.mjs`，支持文案在 `scripts/support-content.mjs`；发布检查在 `scripts/check.mjs`。首页仅使用第一方脚本切换记录画面，支持鼠标、键盘方向键和辅助功能。
 
-首页采用已确认的猫狗 IP 方案：双角色陪伴首屏、三种 App 画面切换、功能章节导航、记录与自定义、照护与用品、NFC、独立 iPad 展示、数据与备份，最后以猫狗写日记收尾。手机端保留双角色、完整导航和语言切换；照护与用品纵向排列，主要按钮点按区域至少 44px。截图沿用现有官网素材，未表示重新采集当前 App 版本。
+首页采用已确认的猫狗 IP 方案：双角色陪伴首屏、三种 App 画面切换、功能章节导航、记录与自定义、照护与用品、NFC、独立 iPad 展示、数据与备份，最后是饼干叼着空碗、乔治核对喂食记录的《第二顿饭》。手机端保留双角色、完整导航和语言切换；照护与用品纵向排列，主要按钮点按区域至少 44px。截图沿用现有官网素材，未表示重新采集当前 App 版本。
 
 `static/assets/home/ip/` 的三张 PNG 是素材库原稿的逐字节副本，来源 ID、仓库路径与 SHA-256 记录在 `ip-assets.json`。更新时先用 `ip_assets.py resolve` 选稿，再复制、更新回执；`npm run check` 核对发布资源哈希。不要直接重绘或仅替换图片而遗漏来源记录。
 
-页面实际加载这些原稿和五语截图的无损 WebP 副本，保留全部尺寸、像素与透明度。`web-images.json` 记录每张源图及副本的 SHA-256 和大小；更新 PNG 后，在仓库根目录运行 `.local/website-asset-tools/bin/python projects/website/scripts/prepare-web-images.py`，逐像素验证后再 build/check。完整截图准备命令也会自动执行这一步；普通构建只读已入库的副本，无需 Python 或 NAS。
+页面实际加载两张坐姿原稿和五语截图的无损 WebP 副本，保留全部尺寸、像素与透明度。旧版写日记插图保留原地址。`web-images.json` 记录每张源图及副本的 SHA-256 和大小；更新 PNG 后，在仓库根目录运行 `.local/website-asset-tools/bin/python projects/website/scripts/prepare-web-images.py`，逐像素验证后再 build/check。完整截图准备命令也会自动执行这一步；普通构建只读已入库的副本，无需 Python 或 NAS。
 
 构建将页面使用的图片、字体、CSS 和 JavaScript 输出到带内容摘要的 `/assets/cache/` 地址，先更新 CSS 内的字体地址再计算 CSS 摘要；HTML 的字体预加载与 CSS 引用使用相同地址。该目录采用一年浏览器缓存，文件改变即换地址；HTML、AASA、NFC 路由与旧资源地址继续沿用原缓存行为。检查程序验证实际引用、摘要、源图对应关系与缓存规则，再执行原有五语内容及安全检查。原始 PNG 和来源回执保留，避免将格式压缩误当作原稿替换。
 
@@ -38,6 +38,28 @@ npm run preview
 
 图标使用 `projects/iOS/project.yml` 指定的正式 AppIcon，不能从旧官网或备用图标复制。`scripts/prepare-brand.py` 导出网站图标、32px favicon 和 180px Apple Touch Icon，并为文件名加入源图摘要，避免旧缓存。页眉、页尾、分享卡片和链接回退页统一引用这些资源。根路径 `app-icon.png` 保留为兼容入口，内容也同步为当前图标。
 
+## 宠物小镇
+
+简中首页把「逛逛宠物小镇」和 App Store 下载并排放在首屏，随后提供招聘、同岁换算和宠物法庭三个入口。其他语言首页保留产品介绍与下载，不展示中文小镇入口。两个站完整提供首页、招聘、同岁换算、量身、法庭、花色图鉴、找猫和比价。只维护此目录的 `town/` 与 `functions/api/jury/`，工作室仓库用 `npm run sync:town` 导入同一份发布快照。两站构建都只把 `town/public/` 发布到 `dist/town/`。八个页面的 canonical 及站点地图归官网，不重复生成五语产品文档。小镇独立使用自己目录的资源、字体和授权文件，圆体由现有字体脚本同步更新。二维码使用本地 qrcode-generator 2.0.4，许可随代码提供。
+
+中文小镇的链接与图片二维码由 `town/public/assets/links.js` 统一生成。两站正常浏览时保持原站，分享时直达 `https://wongkoo.group/town/` 下的对应页。只保留来源和玩法所需的片段，照片、姓名、生日和三围不放入网址。访问小镇时禁止第三方脚本和跨站网络请求。主动点击 App 介绍可在本站看真实示例画面，下载按钮根据来源使用 web_ 或 wk_ 系列标记。微信内点下载才去工作室 `/wx/`，保留白名单内的玩法来源。
+
+同一台机器上验证双站需要 Node 22.13 或更高版本及两个已构建的网站。在本目录运行下列命令。传入工作室 dist 参数可替代默认的相邻仓库路径。
+
+```sh
+npm run build && npm run check && npm run test:town
+(cd ../../../wongkoo-site && npm run sync:town && npm run build && npm run check)
+npm run preview:town
+```
+
+双站预览将 18366 端口作为官网，18367 作为工作室。默认只监听 127.0.0.1，局域网预览可以设置 TOWN_HOST 为本机局域网 IPv4。两个端口共用内存 SQLite，重启清空。普通静态预览不支持立案。
+
+### 首次发布
+
+1. 两个 Cloudflare Pages 项目在生产环境下绑定同一 D1 数据库，变量名 `TOWN_JURY`。对该库执行一次 `town/jury-schema.sql`。预览使用隔离的测试库。没有绑定时接口返回 503。详见 [Pages 绑定说明](https://developers.cloudflare.com/pages/functions/bindings/#d1-databases)。
+2. 根目录的 `functions/api/jury/` 提供立案、查看与计票。`static/_routes.json` 只匹配 `/api/jury` 和它的子路径，NFC、App Clip 与其余静态请求不走函数。案件记录只有随机案号、预设案由、三项票数和到期时间。24 小时后不可用，在下一次有效请求中清理。防重复投票只靠各自站点浏览器本地记录，用于好友娱乐。
+3. 获得发布授权后先发布工作室站，确认分享图对应的页面和法庭接口可用，再按下文流程发布官网。复核两站立案与投票能互通、扫码恢复原挑战、App 下载来源以及既有 AASA 和 NFC 回退。
+
 ## 产品指南与搜索识别
 
 五语产品介绍位于 `/guide/`、`/zh-Hant/guide/`、`/en/guide/`、`/ja/guide/` 和 `/ko/guide/`，以六个图文章节说明能力，包含三张本地化实际 App 截图、照护插画、NFC 图解、数据说明和猫狗角色，再附日常记录、NFC 和宠物贴纸教程入口。结构在 `scripts/guide-render.mjs`，补充文案在 `scripts/guide-visual-content.mjs`，独立样式为 `static/assets/guide.css`；手机端改为纵向阅读。简中、英文文案源为 `scripts/guides.mjs`，繁中、日语、韩语在 `scripts/guide-translations.mjs`；产品介绍、日常记录指南、NFC 指南、宠物贴纸指南和开发者故事均提供五语版本，并生成对应 alternate 链接。支持页内容集中在 `scripts/support-content.mjs`：四个按需展开的问题，加一个邮件入口；不重复产品介绍、法律导航和公开报障提醒。构建时自动加入 sitemap，更新正文时同步维护指南的更新日期。
@@ -48,13 +70,13 @@ npm run preview
 
 简中故事与 App 使用相同的段落标记。`George: ` 和 `Biscuit: ` 开头的段落显示为带头像的左右对白，其他段落按正文排版。除封面外，插画放在对应章节末尾。简中故事单独加载 `static/assets/story-dialogue.css`。
 
-两张既有工作插画及四张趣味场景插画来自 `design-assets/` 的 `developer-story` 场景，既有素材 ID 为 `cat-at-work`、`dog-at-work`；新增场景为 `story-midnight-build`、`story-bath-debate`、`story-snack-mystery`、`story-off-duty`。原始 PNG、原图参照及生成提示词留在素材库，官网只发布优化后的 WebP。`guide-assets.json` 记录网站资源来源与 SHA-256；构建检查核验图片哈希、五语路由、截图语言、故事署名及插画完整性。
+五语首页收尾、产品介绍和开发者故事使用 `static/assets/editorial/` 中的八张 3∶2 插画。开发者故事继续沿用原章节标识，`guide-assets.json` 中的 `editorial.storyArt` 将六个场景与新画稿对应起来。每张图的 `editorial-*` 条目记录来源 PNG 和网站 WebP 的 SHA-256。NAS `projects/website-editorial-20261225/r02/` 保留原画和提示词。简中首页的三张小镇卡片直接取用 `/town/assets/editorial/` 下的图片，跟随小镇快照一起更新。
 
 所有正式页面共用 `styles.css` 的浅色画布和导航尺寸、字体、图标，不在 `home.css` 单独覆盖导航。预留滚动条空间并预加载当前语言字体，减少页面切换时的水平位移和字体重排。
 
 首页和指南包含静态 JSON-LD，关联网站、应用、开发者与 App Store。它仅提供产品事实，不添加未经证实的评分、评论、价格或医疗效果。JSON-LD 是不可执行的数据块，原有严格 CSP 不变。检查程序验证 JSON、品牌身份、站内链接、目录锚点和站点地图。
 
-全部公开页面提供静态 JSON-LD、对应语言的 canonical/hreflang 和 `index.md` 文本副本；非首页包含面包屑。`scripts/search-content.mjs` 从同一份公开 HTML 正文生成 Markdown、`llms.txt` 五语来源目录和 `llms-full.txt` 产品指南全文，避免维护另一套产品描述。角色故事不纳入产品事实全文。文本副本可抓取，但通过响应头 `noindex` 避免与 HTML 重复出现在搜索结果。NFC 载荷路径、回退页和 404 不参与索引；不向公共文本导出用户资料。
+五语产品与帮助页面提供静态 JSON-LD、对应语言的 canonical/hreflang 和 `index.md` 文本副本；非首页包含面包屑。`scripts/search-content.mjs` 从同一份公开 HTML 正文生成 Markdown、`llms.txt` 五语来源目录和 `llms-full.txt` 产品指南全文，避免维护另一套产品描述。角色故事不纳入产品事实全文。文本副本可抓取，但通过响应头 `noindex` 避免与 HTML 重复出现在搜索结果。NFC 载荷路径、回退页和 404 不参与索引；不向公共文本导出用户资料。
 
 新增或修改正文时维护原有内容日期；站点地图取正文日期与 `searchUpdatedDate`（最近一次重要搜索信号更新）较新者，不在每次构建时伪造更新时间。`llms.txt` 是补充发现入口，不代表搜索引擎或模型一定采用；索引、引用和排名仍由平台决定。`www.petterdays.app` 的访问永久跳转到规范域名并保留路径。
 
@@ -114,4 +136,4 @@ GitHub `main` 更新后，仅新 Cloudflare Pages 项目 `petterdays-web` 自动
 
 NFC 回退页和 404 页在所有脚本前设置更严格的页面 CSP（`script-src 'self'; connect-src 'none'`）及 `no-referrer`，阻止自动注入的统计脚本执行，并避免后续导航传递载荷 URL。该限制随回退 HTML 一同应用于 `/1/*`、`/2/*` 和直接 `/link/` 请求。部署验收须确认公开页可加载统计、回退页被 CSP 阻止；不能把 Functions 请求数当作静态官网访问量。
 
-本站无广告、表单后端或第三方字体。第一方语言脚本根据浏览器语言选择初始首页，仅在用户主动切换语言时保存偏好；NFC 回退解析在本机完成，不发送额外数据请求。
+本站无广告或第三方字体。第一方语言脚本根据浏览器语言选择初始首页，仅在用户主动切换语言时保存偏好；NFC 回退解析在本机完成，不发送额外数据请求。

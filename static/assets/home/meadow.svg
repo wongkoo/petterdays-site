@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="520" viewBox="0 0 680 520" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#d9ebe8"/><stop offset=".72" stop-color="#fff1ce"/>
+    </linearGradient>
+    <clipPath id="window"><path d="M31 400C-5 255 87 88 224 74c95-10 139 25 221 4 125-30 208 88 208 210 0 140-92 179-322 179-216 0-285-13-300-67Z"/></clipPath>
+    <g id="sprout" stroke="#6c9c72" stroke-width="4" stroke-linecap="round">
+      <path d="m0 0-5-8m12 8 5-12"/>
+    </g>
+    <g id="daisy" fill="#fffef5">
+      <circle cy="-6" r="4"/><circle cx="6" cy="-1" r="4"/><circle cx="3.6" cy="5" r="4"/><circle cx="-3.6" cy="5" r="4"/><circle cx="-6" cy="-1" r="4"/><circle r="3.5" fill="#f6b44d"/>
+    </g>
+  </defs>
+  <g clip-path="url(#window)">
+    <path fill="url(#sky)" d="M0 0h680v470H0z"/>
+    <circle cx="531" cy="155" r="47" fill="#ffcb72"/>
+    <path fill="#fffaf0" d="M433 196q2-27 33-25c9-38 55-45 69-7 23-4 36 13 36 32zm-369-5q0-24 30-22c9-50 66-44 71-7q35-2 37 29z"/>
+    <path fill="#c4d6b0" d="M8 247q103-64 227 37t228-15q84-67 209-38v211H0Z"/>
+    <path fill="#afc99c" d="M0 326q109-67 178-34t334 10q83-5 168-66v215H0Z"/>
+    <path fill="#89b08a" d="M-15 372C-2 207 32 197 46 314c5 29 34-21 58 47l-34 31zm601-43q41-129 48-48c20-170 55-53 55 46v69h-94Z"/>
+    <path fill="#f6e7c1" d="M436 242q152 5 128 58l-41 37h84c32-54-24-97-171-95Z"/>
+  </g>
+  <path fill="#d6e3b9" d="M11 431c0-51 158-93 347-93 192 0 307 40 307 95 0 57-128 72-308 72C159 505 11 486 11 431Z"/>
+  <path fill="#bad3a0" d="M12 443c15-34 88-44 146-44 240 0 304-56 405-31q157 47 68 96c-57 32-190 41-274 41-116 0-316-5-345-62Z"/>
+  <ellipse cx="344" cy="468" rx="271" ry="24" fill="#59734d" opacity=".2"/>
+  <use href="#sprout" x="26" y="421"/><use href="#sprout" x="147" y="490"/><use href="#sprout" x="391" y="494"/><use href="#sprout" x="604" y="470"/><use href="#sprout" x="643" y="391"/>
+  <use href="#daisy" x="48" y="451"/><use href="#daisy" x="175" y="484"/><use href="#daisy" x="631" y="442"/><use href="#daisy" x="608" y="423"/>
+  <g stroke="#d9924d" stroke-width="5" stroke-linecap="round">
+    <path d="m179 70-17-9m34-9-11-22m32 15-1-13"/>
+  </g>
+  <path d="M476 54c-26-15-25-33-14-34q11-1 15 11c8-17 25-9 19 3q-6 13-20 20Z" fill="#ec8b69" transform="rotate(15 475 40)"/>
+  <path d="M84 130q-9-13-21-8m21 8q1-16 14-20m515 44q2-12 10-14m-10 14q-4-11-13-9" stroke="#8d9e83" stroke-width="3.6" stroke-linecap="round"/>
+</svg>

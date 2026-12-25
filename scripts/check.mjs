@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 import { TextDecoder } from "node:util";
 import { runInNewContext } from "node:vm";
 import { createHash } from "node:crypto";
+import { checkTown } from "../town/check.mjs";
+import { townPaths } from "../town/paths.mjs";
 import { checkAssets } from "./check-assets.mjs";
 import assert from "node:assert/strict";
 import { product, appClipURL, appStoreURL, campaignURL, campaignFor, campaigns } from "./product.mjs";
@@ -46,6 +48,22 @@ for (const [id, asset] of Object.entries(guideAssets.assets)) {
   assert.equal(createHash("sha256").update(bytes).digest("hex"), asset.sha256, `${id} differs from the reviewed guide artwork`);
 }
 assert.equal(guideAssets.jointSignature, "George & Biscuit");
+const {storyArt} = guideAssets.editorial;
+assert.deepEqual(Object.keys(storyArt), guideAssets.storyScenes);
+assert.equal(new Set(Object.values(storyArt)).size, 6);
+function checkEditorial(html, names, page) {
+  const images = [...html.matchAll(/<img\b[^>]*src="(\/assets\/editorial\/[^"]+)"[^>]*>/g)];
+  assert.equal(images.length, names.length, `${page} has the wrong number of editorial illustrations`);
+  for (const [i, name] of names.entries()) {
+    const id = `editorial-${name}`;
+    const asset = guideAssets.assets[id];
+    const [tag, url] = images[i];
+    assert.equal(url, asset.url, `${page} misses ${id}`);
+    assert.ok(tag.includes(`data-asset-id="${id}"`));
+    assert.match(tag, /width="1536" height="1024" alt="[^"]+"/);
+    assert.match(asset.sourceSHA256, /^[0-9a-f]{64}$/);
+  }
+}
 if (!/^[0-9]+$/.test(product.appStoreAppleID) || !/^[0-9a-f]{64}$/.test(product.iconSourceSHA256)) throw new Error("Invalid product identity");
 for (const key of ["icon", "favicon", "touchIcon"]) {
   if (!product[key]?.startsWith("/assets/brand/") || !product[key].includes(product.iconSourceSHA256.slice(0, 12))) throw new Error(`Invalid fingerprinted ${key}`);
@@ -78,7 +96,10 @@ async function htmlFiles(dir) {
 const verificationFile = "google044d9f950647aca5.html";
 assert.equal((await readFile(new URL(verificationFile, root), "utf8")).trim(), `google-site-verification: ${verificationFile}`);
 assert.equal((await readFile(new URL("BingSiteAuth.xml", root), "utf8")).replace(/\s+/g, ""), '<?xmlversion="1.0"?><users><user>8CEE0ECD144F66DCF1F89365EA2CD96F</user></users>');
-const files = (await htmlFiles(rootPath)).filter((file) => file !== join(rootPath, verificationFile));
+await checkTown(root, "petterdays.app");
+const files = (await htmlFiles(rootPath)).filter((file) =>
+  file !== join(rootPath, verificationFile) && !file.startsWith(join(rootPath, "town") + "/")
+);
 const homeFiles = new Set(["index.html", "zh-Hant/index.html", "en/index.html", "ja/index.html", "ko/index.html"].map((path) => join(rootPath, path)));
 const expectedHTMLCount = 27 + guidePages.length * guideLocales.length;
 if (files.length !== expectedHTMLCount) throw new Error(`Expected ${expectedHTMLCount} HTML files, found ${files.length}`);
@@ -141,12 +162,26 @@ for (const file of files) {
     if (/\bPro\b|\bfree\b|subscription|免费|免費|订阅|訂閱|無料|購読|무료|구독/i.test(html)) throw new Error(`${file} still contains plan marketing`);
     if (/上架准备中|上架準備中|Getting ready for the App Store|公開準備中|출시 준비 중/i.test(html)) throw new Error(`${file} still contains prelaunch copy`);
     if (html.split(`class="store-button" href="${campaignURL("home").replaceAll("&", "&amp;")}"`).length - 1 !== 2) throw new Error(`${file} needs working store destinations in the hero and closing`);
+    const isChineseHome = file === join(rootPath, "index.html");
+    assert.equal(html.includes('class="town-entry" href="/town/"'), isChineseHome);
+    assert.equal(html.includes('class="town-shelf"'), isChineseHome);
+    if (isChineseHome) {
+      for (const [slug, art] of Object.entries({join: "night", age: "age", court: "court"})) {
+        const url = `/town/assets/editorial/${art}.webp`;
+        assert.ok(html.includes(`class="town-card" href="/town/${slug}/"><img src="${url}"`), `Missing town shortcut or illustration for ${slug}`);
+        await readFile(new URL(url.slice(1), root));
+      }
+    }
+    assert.ok(html.includes('class="explore-link" href="#features"'));
+    assert.ok(html.includes("© 2026 ZhenHui Wang"));
     for (const id of ["features", "care", "supplies", "nfc", "devices-title", "hero-panel-0", "hero-panel-1", "hero-panel-2", "record-panel-0", "record-panel-1"]) {
       if (!html.includes(`id="${id}"`)) throw new Error(`${file} misses feature ${id}`);
     }
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, `${file} contains duplicate IDs`);
-    for (const asset of Object.values(ipAssets)) assert.ok(html.includes(`src="${asset.url}"`), `${file} misses companion artwork`);
+    for (const id of ["cat-sitting-v2", "dog-sitting"]) assert.ok(html.includes(`src="${ipAssets[id].url}"`), `${file} misses companion artwork`);
+    assert.ok(!html.includes(ipAssets.diary.url), `${file} still displays the previous closing illustration`);
+    checkEditorial(html, ["meal"], file);
     for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
       await readFile(new URL(match[1].slice(1), root));
     }
@@ -158,12 +193,14 @@ for (const file of files) {
 const siteOrigin = "https://petterdays.app";
 const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
 const indexedURLs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-assert.equal(new Set(indexedURLs).size, expectedHTMLCount - 2);
+assert.equal(new Set(indexedURLs).size, expectedHTMLCount - 2 + townPaths.length);
+for (const path of townPaths) assert.ok(indexedURLs.includes(siteOrigin + path));
 for (const url of indexedURLs) {
   assert.equal(new URL(url).origin, siteOrigin, "Only the new domain belongs in the sitemap");
   const path = new URL(url).pathname;
   const html = await readFile(new URL(`${path.slice(1)}index.html`, root), "utf8");
   assert.equal(html.match(/rel="canonical" href="([^"]+)"/)[1], url);
+  if (townPaths.includes(path)) continue; // Standalone interactive tools have no product guide or Markdown equivalent.
   assert.ok(html.includes(`type="text/markdown" href="${url}index.md"`));
   const locale = html.match(/<html lang="([^"]+)">/)[1];
   const markdown = await readFile(new URL(`${path.slice(1)}index.md`, root), "utf8");
@@ -223,18 +260,23 @@ for (const locale of guideLocales) {
       assert.ok(main.includes(`href="/${prefix}${stickerPage}/"`));
       assert.ok(guideVisualContent[locale]);
       assert.equal(guideVisualContent[locale].sections.length, 6);
-      assert.ok(main.includes('data-asset-id="care-plan"'), `${locale} overview misses care artwork`);
+      checkEditorial(main, ["meal", "care"], `${locale} overview`);
       for (const screen of ["02-record-types", "03-custom-record", "04-warehouse"]) assert.ok(main.includes(`/assets/home/${locale}/${screen}.png`), `${locale} overview misses its localized screen`);
     }
     if (page !== "guide/our-story") {
-      assert.ok(!main.includes("-at-work.webp") && !main.includes("guide/our-story"), `${locale}/${page} mixes the developer story into feature content`);
+      assert.ok(!main.includes("-at-work.webp") && !main.includes("data-story-art=") && !main.includes("guide/our-story"), `${locale}/${page} mixes the developer story into feature content`);
     }
     const navigation = html.match(/<div class="nav-links site-tabs">(.*?)<\/div>/s)[1];
     const active = [...navigation.matchAll(/<a href="([^"]+)" aria-current="(?:page|location)"/g)].map((match) => match[1]);
     assert.deepEqual(active, [`/${prefix}${page === "guide/our-story" ? page : "guide"}/`], `${locale}/${page} highlights the wrong navigation item`);
     if (page === "guide/our-story") {
       assert.ok(main.includes("George &amp; Biscuit"), `${locale} story misses the approved signature`);
-      for (const id of Object.keys(storyContent[locale].art)) assert.ok(main.includes(`data-story-art="${id}"`), `${locale} story misses ${id} illustration`);
+      assert.deepEqual(Object.keys(storyContent[locale].art), guideAssets.storyScenes);
+      checkEditorial(main, Object.values(storyArt), `${locale} story`);
+      for (const [id, art] of Object.entries(storyArt)) {
+        const url = guideAssets.assets[`editorial-${art}`].url;
+        assert.ok(main.includes(`data-story-art="${id}"><img src="${url}"`), `${locale} story misses ${id} illustration`);
+      }
       assert.ok(!main.includes('class="story-disclosure"'), `${locale} story still renders the removed disclaimer`);
       assert.equal(html.includes("/assets/story-dialogue.css"), locale === "zh-Hans", `${locale} story has the wrong dialogue layout`);
       if (locale === "zh-Hans") {

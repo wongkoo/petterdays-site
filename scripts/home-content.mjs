@@ -1,18 +1,20 @@
 // Product storytelling is kept separate from the legal and support disclosures.
 export const homeContent = {
   "zh-Hans": {
-    showcase: {"tabs": ["日常记录", "自由定义", "用品管理"], "hello": ["好好记录，", "好好陪伴。"], "devices": ["每个小日常。", "都有合适的位置。"], "label": "选择 App 画面", "nav": "功能章节", "diary": "猫和狗一起写日记"},
+    companions: ["乔治","饼干"], appLabel: "养宠记录 App",
+    showcase: {"tabs": ["日常记录", "自由定义", "用品管理"], "hello": ["好好记录，", "好好陪伴。"], "devices": ["出门用手机，", "回家摊开在大屏上。"], "label": "选择 App 画面", "nav": "功能章节", "meal": "饼干叼来空碗，乔治指着日记里打过勾的喂食记录"},
     title: "宠物照护记录 App，认真记好每一天", description: "Petter Days 是 iPhone 和 iPad 上的多宠物照护记录 App：记录饮水、饮食、体重、用药与护理，自定义记录，安排照护计划、管理用品，支持离线记录与 NFC 快捷入口。也能把猫狗照片做成贴纸，按宠物收好再分享。",
-    nav: ["特色", "NFC", "支持"], hero: ["它们的每一天。", "都值得好好记。"], intro: "为每只宠物记录饮水、体重与用药，安排照护，管理用品。", explore: "看看它的小日常", devices: "在 iPhone 和 iPad 上，照顾好每个小日常。",
-    records: { label: "日常记录", title: ["小小日常。", "大有可记。"], tabs: ["丰富的记录类型", "自由定义记录"], captions: ["吃喝、健康、护理，一起记。", "字段、选项、单位，按你的习惯来。"], types: ["饮水", "进食", "体重", "护理", "用药", "自定义"] },
-    care: { label: "照护计划", title: ["记得每件事。", "也记得陪伴。"], intro: "一次安排，日复一日的用心。", weekdays: ["一", "二", "三", "四", "五", "六", "日"], rows: ["梳毛", "刷牙", "营养补充"], repeat: "每天", done: "已完成", pending: "待照护" },
-    supplies: { label: "用品管理", title: ["它的小仓库。", "心里有数。"], intro: "库存、临期、采购，一眼看清。", tags: ["库存", "临期", "采购"] },
-    nfc: { label: "NFC 快速记录", title: ["碰一碰。", "快一点记。"], intro: "把记录入口，放在你顺手的地方。", water: "饮水", note: "需支持 NFC 的 iPhone 与可写入的 NFC 标签。", illustration: "功能示意" },
-    ownership: { title: ["陪伴很珍贵。", "记录也一样。"], items: ["离线也能记录", "数据存在本机", "备份，随你带走"] },
+    nav: ["特色", "NFC", "支持"], hero: ["它们的每一天。", "都值得好好记。"], intro: "乔治吃了几顿？饼干哪天洗的澡？\n按宠物记吃喝、体重、用药和护理。", explore: "看看 App 里有什么", devices: "在 iPhone 和 iPad 上，照顾好每个小日常。",
+    records: { label: "日常记录", title: ["从第一口饭，", "记到睡前那趟遛弯。"], tabs: ["丰富的记录类型", "自由定义记录"], captions: ["吃喝、健康、护理，一起记。", "字段、选项、单位，按你的习惯来。"], types: ["饮水", "进食", "体重", "护理", "用药", "自定义"] },
+    care: { label: "照护计划", title: ["今天轮到谁刷牙？"], intro: "按宠物安排重复计划，做完就打个勾。", weekdays: ["一", "二", "三", "四", "五", "六", "日"], rows: ["梳毛", "刷牙", "营养补充"], repeat: "每天", done: "已完成", pending: "待照护" },
+    supplies: { label: "用品管理", title: ["猫粮还剩多少？"], intro: "看库存和保质期，查上次买了多少。", tags: ["库存", "临期", "采购"] },
+    nfc: { label: "NFC 快速记录", title: ["水碗旁，贴个记录入口。"], intro: "用手机碰一碰标签，直接打开饮水记录。", water: "饮水", note: "需支持 NFC 的 iPhone 与可写入的 NFC 标签。", illustration: "功能示意" },
+    ownership: { title: ["日记交给你保管。"], items: ["离线也能记录", "数据存在本机", "备份，随你带走"] },
     closing: "好好记录，好好陪伴。", download: "App Store 下载", platforms: "适用于 iPhone 和 iPad", demo: "画面使用示例数据；部分配图为功能示意。", medical: "用于宠物照护记录，不能替代兽医诊断。", data: "数据管理", skip: "跳至正文", screenshot: "Petter Days 实际 App 画面", pet: "乔治",
   },
   "zh-Hant": {
-    showcase: {"tabs": ["日常紀錄", "自由自訂", "用品管理"], "hello": ["用心記錄，", "用心陪伴。"], "devices": ["每個小日常。", "都有適合的位置。"], "label": "選擇 App 畫面", "nav": "功能章節", "diary": "貓和狗一起寫日記"},
+    companions: ["喬治","餅乾"], appLabel: "寵物照護紀錄 App",
+    showcase: {"tabs": ["日常紀錄", "自由自訂", "用品管理"], "hello": ["用心記錄，", "用心陪伴。"], "devices": ["每個小日常。", "都有適合的位置。"], "label": "選擇 App 畫面", "nav": "功能章節", "meal": "餅乾叼來空碗，喬治指著日記裡已打勾的餵食紀錄"},
     title: "iPhone 與 iPad 寵物照護紀錄 App", description: "Petter Days 為每隻毛孩記下飲水、飲食、體重、用藥與照護，支援自訂紀錄、照護計畫、用品管理、離線紀錄與 NFC 快捷入口，適用於 iPhone 與 iPad。也能把貓狗照片做成貼紙，依寵物整理再分享。",
     nav: ["特色", "NFC", "支援"], hero: ["牠們的每一天。", "都值得用心記下。"], intro: "為每隻寵物記錄飲水、體重與用藥，安排照護，管理用品。", explore: "看看牠的小日常", devices: "在 iPhone 和 iPad 上，照顧好每個小日常。",
     records: { label: "日常紀錄", title: ["小小日常。", "大有可記。"], tabs: ["豐富的紀錄類型", "自由自訂紀錄"], captions: ["飲食、健康、日常照護，一起記。", "欄位、選項、單位，照你的習慣來。"], types: ["飲水", "進食", "體重", "照護", "用藥", "自訂"] },
@@ -23,7 +25,8 @@ export const homeContent = {
     closing: "用心記錄，用心陪伴。", download: "在 App Store 下載", platforms: "適用於 iPhone 和 iPad", demo: "畫面使用示例資料；部分配圖為功能示意。", medical: "用於寵物照護紀錄，不能取代獸醫診斷。", data: "資料管理", skip: "跳至正文", screenshot: "Petter Days 實際 App 畫面", pet: "乔治",
   },
   "en": {
-    showcase: {"tabs": ["Daily care", "Your way", "Supplies"], "hello": ["Good records.", "Better days."], "devices": ["Little moments.", "Room for them all."], "label": "Choose an app screen", "nav": "Explore features", "diary": "A cat and dog keeping a journal together"},
+    companions: ["George","Biscuit"], appLabel: "Pet care journal",
+    showcase: {"tabs": ["Daily care", "Your way", "Supplies"], "hello": ["Good records.", "Better days."], "devices": ["Little moments.", "Room for them all."], "label": "Choose an app screen", "nav": "Explore features", "meal": "Biscuit brings an empty bowl. George points to the meal already checked off in the journal."},
     title: "Pet care journal for iPhone and iPad", description: "Keep each pet’s water, meals, weight, medication and grooming records in Petter Days. Create custom records, plan care and manage supplies, with offline records and NFC shortcuts. Turn pet photos into stickers, collect them by pet and share a pouch.",
     nav: ["Features", "NFC", "Support"], hero: ["Their little days.", "Worth remembering."], intro: "Track each pet’s water, weight and medication, plan their care, and manage supplies.", explore: "Take a closer look", devices: "A little care, on iPhone and iPad.",
     records: { label: "Everyday records", title: ["Little moments.", "Lots to record."], tabs: ["More ways to record", "Make it your own"], captions: ["Meals, health, grooming. All together.", "Your fields. Your options. Your way."], types: ["Water", "Meals", "Weight", "Grooming", "Medication", "Custom"] },
@@ -34,7 +37,8 @@ export const homeContent = {
     closing: "Good records. Better days together.", download: "Download on the App Store", platforms: "For iPhone and iPad", demo: "Screens show sample data. Some visuals illustrate features.", medical: "A pet care journal. Not a substitute for veterinary diagnosis.", data: "Data choices", skip: "Skip to content", screenshot: "Actual Petter Days app screen", pet: "乔治",
   },
   "ja": {
-    showcase: {"tabs": ["日々の記録", "カスタマイズ", "用品管理"], "hello": ["日々を記録。", "いつも一緒に。"], "devices": ["小さな日常に。", "ぴったりの画面で。"], "label": "App の画面を選ぶ", "nav": "機能のご紹介", "diary": "一緒に日記を書く猫と犬"},
+    companions: ["George","Biscuit"], appLabel: "ペットのお世話記録アプリ",
+    showcase: {"tabs": ["日々の記録", "カスタマイズ", "用品管理"], "hello": ["日々を記録。", "いつも一緒に。"], "devices": ["小さな日常に。", "ぴったりの画面で。"], "label": "App の画面を選ぶ", "nav": "機能のご紹介", "meal": "空のお皿をくわえた Biscuit に、George が日記のごはんの欄についたチェックを見せている"},
     title: "iPhone・iPad 向けペットのお世話記録アプリ", description: "Petter Days はペットごとの飲水、食事、体重、投薬、お手入れを記録する iPhone・iPad アプリ。記録項目のカスタマイズ、ケアの予定、用品管理、オフライン記録、NFC ショートカットに対応。ペットの写真をステッカーにして、ペット別に整理したり共有したりできます。",
     nav: ["特長", "NFC", "サポート"], hero: ["いつもの毎日を。", "大切な記録に。"], intro: "ペットごとの飲水・体重・投薬を記録し、ケアの予定や用品を管理。", explore: "できることを見る", devices: "iPhone と iPad で、毎日の小さなケアを。",
     records: { label: "日々の記録", title: ["小さな日常。", "記録はたっぷり。"], tabs: ["いろいろな記録", "自分らしくカスタマイズ"], captions: ["食事も、健康も、お手入れも。", "項目、選択肢、単位を、いつものやり方に。"], types: ["水分", "食事", "体重", "お手入れ", "投薬", "カスタム"] },
@@ -45,7 +49,8 @@ export const homeContent = {
     closing: "記録とともに、もっといい毎日へ。", download: "App Store でダウンロード", platforms: "iPhone と iPad に対応", demo: "画面はサンプルデータです。一部の図は機能イメージです。", medical: "ペットケアの記録ツールです。獣医師の診断に代わるものではありません。", data: "データ管理", skip: "本文へ移動", screenshot: "Petter Days の実際の App 画面", pet: "乔治",
   },
   "ko": {
-    showcase: {"tabs": ["일상 기록", "내 방식대로", "용품 관리"], "hello": ["다정한 기록.", "함께하는 하루."], "devices": ["작은 일상도.", "알맞은 화면에서."], "label": "앱 화면 선택", "nav": "주요 기능 살펴보기", "diary": "함께 일기를 쓰는 고양이와 강아지"},
+    companions: ["George","Biscuit"], appLabel: "반려동물 돌봄 기록 앱",
+    showcase: {"tabs": ["일상 기록", "내 방식대로", "용품 관리"], "hello": ["다정한 기록.", "함께하는 하루."], "devices": ["작은 일상도.", "알맞은 화면에서."], "label": "앱 화면 선택", "nav": "주요 기능 살펴보기", "meal": "Biscuit이 빈 밥그릇을 물고 오자 George가 일지에 이미 체크한 식사 기록을 가리켜요."},
     title: "iPhone과 iPad를 위한 반려동물 돌봄 기록 앱", description: "Petter Days에서 반려동물별 음수, 식사, 체중, 투약과 돌봄을 기록하세요. 맞춤 기록, 돌봄 계획, 용품 관리, 오프라인 기록과 NFC 바로가기를 iPhone과 iPad에서 이용할 수 있습니다. 반려동물 사진으로 스티커를 만들어 동물별로 모으고 공유할 수도 있어요.",
     nav: ["주요 기능", "NFC", "지원"], hero: ["소중한 하루하루.", "다정하게 기록해요."], intro: "반려동물별 음수량·체중·투약을 기록하고, 돌봄 일정과 용품을 관리하세요.", explore: "어떤 기능이 있나요?", devices: "iPhone과 iPad에서 이어지는 작은 돌봄.",
     records: { label: "일상 기록", title: ["작은 일상에도.", "기록할 건 많죠."], tabs: ["다양한 기록 종류", "내 방식대로 기록"], captions: ["식사, 건강, 털 관리까지 한곳에.", "항목, 선택지, 단위를 원하는 대로."], types: ["수분", "식사", "체중", "털 관리", "투약", "사용자 지정"] },

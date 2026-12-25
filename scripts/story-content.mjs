@@ -6,19 +6,19 @@ export const storyContent = {
     title: ["我们给人类", "开发了一个 App。"], intro: "主要是怕他累坏。",
     roles: "Petter Days 联合开发喵与联合开发汪", meta: "乔治和饼干决定给主人开发一个 App。从深夜写代码到零食库存调查，两位毛茸茸开发者的工作实录。",
     quote: "让人类少忙一会儿，多摸我们一会儿。", afterword: "第二条是饼干偷偷加的：“再来一碗。”",
-    updated: "2026-12-23",
+    updated: "2026-12-25",
     speakers: { George: "乔治", Biscuit: "饼干" },
     request: "当晚，我们给下一次更新写下了第一条需求：",
     art: {
-      "story-midnight-build": ["乔治在电脑前写代码，饼干认真舔着另一块键盘，窗外已经入夜", "深夜开发部成立。键盘损耗暂未计入成本。"],
-      "cat-at-work": ["乔治在电脑前琢磨记录和界面细节", "产品经理正在思考。请勿移动这只猫。"],
-      "story-bath-debate": ["乔治对着电脑解释计划，饼干把装着小黄鸭的浴盆推远", "关于洗澡，本次会议未达成一致。"],
-      "story-snack-mystery": ["乔治检查库存，饼干面前摆着三个空零食袋，嘴边还有碎屑", "代码检查了三遍。零食检查了三袋。"],
+      "story-midnight-build": ["月亮升起来了，乔治还在写代码，饼干已经枕着键盘睡着了", "深夜开发部成立。键盘损耗暂未计入成本。"],
+      "cat-at-work": ["乔治托着下巴想事情，尾巴搭在键盘上", "产品经理正在思考。请勿移动这只猫。"],
+      "story-bath-debate": ["乔治坐在电脑旁，饼干使劲把装满泡泡和小黄鸭的浴盆往外推", "关于洗澡，本次会议未达成一致。"],
+      "story-snack-mystery": ["乔治用放大镜查看三个空袋子旁的零食屑，饼干嘴边还粘着几粒", "代码检查了三遍。零食检查了三袋。"],
       "dog-at-work": ["饼干在水碗旁用手机测试 NFC 标签", "第二十七圈。第五次饮水。真实场景测试。"],
-      "story-off-duty": ["主人放下手机，乔治和饼干依偎在身边等着被摸摸", "交付完成。现在领取报酬。"],
+      "story-off-duty": ["手机放在一旁，主人在沙发上给乔治和饼干摸摸头", "交付完成。现在领取报酬。"],
     },
     sections: [
-      section("first-note", "这个人类，需要一点技术支持。", `我是乔治，一只猫。旁边那位正在舔键盘的是饼干，一只狗。
+      section("first-note", "这个人类，需要一点技术支持。", `我是乔治，一只猫。旁边那位枕着键盘睡着的是饼干，一只狗。
 
 先说明一下：键盘不是他弄坏的。
 
@@ -153,15 +153,15 @@ George: 所以，现在轮到我们了。
     roles: "Petter Days 聯合開發喵與聯合開發汪", meta: "喬治和餅乾決定替主人開發一個 App。從深夜寫程式到零食庫存調查，兩位毛茸茸開發者的工作實錄。",
     quote: "讓人類少忙一會兒，多摸我們一會兒。", afterword: "第二條是餅乾偷偷加的：「再來一碗。」",
     art: {
-      "story-midnight-build": ["喬治在電腦前寫程式，餅乾認真舔著另一塊鍵盤，窗外已經入夜", "深夜開發部成立。鍵盤損耗暫未計入成本。"],
-      "cat-at-work": ["喬治在電腦前琢磨紀錄與介面的細節", "產品經理正在思考。請勿移動這隻貓。"],
-      "story-bath-debate": ["喬治對著電腦解釋計畫，餅乾把裝著小黃鴨的澡盆推遠", "關於洗澡，本次會議未達成共識。"],
-      "story-snack-mystery": ["喬治檢查庫存，餅乾面前有三個空零食袋，嘴邊還沾著碎屑", "程式檢查了三遍。零食檢查了三袋。"],
+      "story-midnight-build": ["月亮升起來了，喬治還在寫程式，餅乾已經枕著鍵盤睡著了", "深夜開發部成立。鍵盤損耗暫未計入成本。"],
+      "cat-at-work": ["喬治托著下巴想事情，尾巴搭在鍵盤上", "產品經理正在思考。請勿移動這隻貓。"],
+      "story-bath-debate": ["喬治坐在電腦旁，餅乾使勁把裝滿泡泡和小黃鴨的澡盆往外推", "關於洗澡，本次會議未達成共識。"],
+      "story-snack-mystery": ["喬治用放大鏡查看三個空袋子旁的零食屑，餅乾嘴邊還黏著幾粒", "程式檢查了三遍。零食檢查了三袋。"],
       "dog-at-work": ["餅乾在水碗旁用手機測試 NFC 標籤", "第二十七圈。第五次喝水。真實情境測試。"],
-      "story-off-duty": ["主人放下手機，喬治和餅乾依偎在身邊等著被摸摸", "交付完成。現在領取報酬。"],
+      "story-off-duty": ["手機放在一旁，主人在沙發上摸摸喬治和餅乾的頭", "交付完成。現在領取報酬。"],
     },
     sections: [
-      section("first-note", "這個人類，需要一點技術支援。", `我是喬治，一隻貓。旁邊那位正在舔鍵盤的是餅乾，一隻狗。
+      section("first-note", "這個人類，需要一點技術支援。", `我是喬治，一隻貓。旁邊那位枕著鍵盤睡著的是餅乾，一隻狗。
 
 先說明一下：鍵盤不是他弄壞的。
 
@@ -298,15 +298,15 @@ George: 所以，现在轮到我们了。
     roles: "Petter Days · Co-developurr & Co-developaw", meta: "George and Biscuit build an app for their human. A story of late-night coding, suspicious snack shortages and getting paid in head scratches.",
     quote: "Less busy human. More head scratches.", afterword: "Biscuit quietly added a second request: “Another bowl, please.”",
     art: {
-      "story-midnight-build": ["George codes at a laptop while Biscuit earnestly licks a second keyboard after dark", "The night shift is open. Replacement keyboards are not yet in the budget."],
-      "cat-at-work": ["George at a laptop, thinking through records and interface details", "Product manager thinking. Do not move the cat."],
-      "story-bath-debate": ["George points at a laptop while Biscuit pushes a small tub and rubber duck away", "The bath meeting ended without agreement."],
-      "story-snack-mystery": ["George checks the inventory while Biscuit sits beside three empty snack bags with crumbs on his face", "Three code reviews. Three bags of snacks reviewed."],
+      "story-midnight-build": ["George codes by moonlight while Biscuit sleeps with his head on the keyboard", "The night shift is open. Replacement keyboards are not yet in the budget."],
+      "cat-at-work": ["George rests his chin on a paw, his tail draped over the keyboard", "Product manager thinking. Do not move the cat."],
+      "story-bath-debate": ["George sits by the laptop as Biscuit pushes away a tub full of bubbles and a rubber duck", "The bath meeting ended without agreement."],
+      "story-snack-mystery": ["George examines crumbs near three empty bags with a magnifying glass. A few crumbs cling to Biscuit’s mouth.", "Three code reviews. Three bags of snacks reviewed."],
       "dog-at-work": ["Biscuit tests a phone and NFC tag beside the water bowl", "Lap 27. Drink number five. Real-world testing."],
-      "story-off-duty": ["Their human puts the phone down and pets George and Biscuit on the sofa", "App delivered. Payment now due in pats."],
+      "story-off-duty": ["With the phone set aside, their human pets George and Biscuit on the sofa", "App delivered. Payment now due in pats."],
     },
     sections: [
-      section("first-note", "Our human needed technical support.", `I’m George. A cat. The colleague licking the keyboard is Biscuit. A dog.
+      section("first-note", "Our human needed technical support.", `I’m George. A cat. The colleague asleep on the keyboard is Biscuit. A dog.
 
 For the record, he didn’t break this keyboard.
 
@@ -443,15 +443,15 @@ That night, we wrote the first request for our next update:`, "story-off-duty"),
     roles: "Petter Days · 共同開発にゃん＆共同開発わん", meta: "猫の George と犬の Biscuit が、飼い主のために App を開発。深夜のコーディング、おやつ在庫の謎、そしてなでなでの報酬まで。",
     quote: "人間の忙しい時間を減らして、なでてもらう時間を増やす。", afterword: "Biscuit がこっそり、二つ目も追加しました。「おかわり。」",
     art: {
-      "story-midnight-build": ["夜の部屋で George がパソコンに向かい、Biscuit は別のキーボードを真剣になめている", "深夜開発部、始動。交換用キーボードの予算は未定。"],
-      "cat-at-work": ["パソコンの前で記録と画面の細部を考える George", "プロダクト担当、考え中。この猫を動かさないでください。"],
-      "story-bath-debate": ["George がパソコンで予定を説明し、Biscuit がアヒルのおもちゃ入りのたらいを遠ざけている", "お風呂の件は、合意に至りませんでした。"],
-      "story-snack-mystery": ["George が在庫を調べる横で、口に食べかすをつけた Biscuit が三つの空袋に囲まれている", "コードは三回確認。おやつは三袋確認。"],
+      "story-midnight-build": ["月明かりの下、George がコードを書き、Biscuit はキーボードを枕に眠っている", "深夜開発部、始動。交換用キーボードの予算は未定。"],
+      "cat-at-work": ["頬づえをついて考え込む George のしっぽがキーボードに乗っている", "プロダクト担当、考え中。この猫を動かさないでください。"],
+      "story-bath-debate": ["パソコンの前に座る George の横で、Biscuit が泡とアヒルのおもちゃの入ったたらいを押し返している", "お風呂の件は、合意に至りませんでした。"],
+      "story-snack-mystery": ["三つの空き袋のそばで、George が虫眼鏡で食べかすを調べている。Biscuit の口元にも同じ食べかすがついている", "コードは三回確認。おやつは三袋確認。"],
       "dog-at-work": ["水の器のそばでスマートフォンと NFC タグを試す Biscuit", "二十七周目。給水五回目。実環境テストです。"],
-      "story-off-duty": ["スマートフォンを置いた飼い主に、ソファで George と Biscuit が寄り添っている", "納品完了。報酬を受け取ります。"],
+      "story-off-duty": ["ソファで飼い主に頭をなでてもらう George と Biscuit。スマートフォンは脇に置かれている", "納品完了。報酬を受け取ります。"],
     },
     sections: [
-      section("first-note", "この人間には、技術サポートが必要だ。", `私は George。猫です。隣でキーボードをなめているのは Biscuit。犬です。
+      section("first-note", "この人間には、技術サポートが必要だ。", `私は George。猫です。隣でキーボードを枕に寝ているのは Biscuit。犬です。
 
 先に言っておきます。このキーボードを壊したのは、彼ではありません。
 
@@ -588,15 +588,15 @@ Biscuit は考えて、このプロダクトの方向性はとても正しいと
     roles: "Petter Days · 공동 개발냥 & 공동 개발멍", meta: "George와 Biscuit이 보호자를 위해 앱을 만들어요. 한밤의 코딩, 사라지는 간식 재고, 쓰다듬기로 받는 보수까지. 두 개발자의 이야기예요.",
     quote: "사람이 덜 바쁘고, 우리를 더 오래 쓰다듬게 하기.", afterword: "Biscuit이 몰래 두 번째 요청을 추가했어요. “한 그릇 더.”",
     art: {
-      "story-midnight-build": ["밤늦게 George는 노트북으로 코딩하고 Biscuit은 옆에서 다른 키보드를 진지하게 핥는 모습", "심야 개발팀 출범. 키보드 교체 비용은 아직 예산에 없어요."],
-      "cat-at-work": ["노트북 앞에서 기록과 화면의 세부 사항을 고민하는 George", "기획 담당자 생각 중. 고양이를 옮기지 마세요."],
-      "story-bath-debate": ["George가 노트북의 계획을 설명하는 동안 Biscuit이 오리 장난감이 든 작은 욕조를 밀어내는 모습", "목욕에 관한 회의는 합의 없이 끝났어요."],
-      "story-snack-mystery": ["George가 재고를 살피고, 입에 부스러기가 묻은 Biscuit 앞에는 빈 간식 봉지 세 개가 있는 모습", "코드는 세 번 확인. 간식은 세 봉지 확인."],
+      "story-midnight-build": ["달빛 아래 George는 코딩을 하고 Biscuit은 키보드를 베고 잠든 모습", "심야 개발팀 출범. 키보드 교체 비용은 아직 예산에 없어요."],
+      "cat-at-work": ["턱을 괴고 생각에 잠긴 George의 꼬리가 키보드 위에 놓여 있어요.", "기획 담당자 생각 중. 고양이를 옮기지 마세요."],
+      "story-bath-debate": ["George가 노트북 앞에 앉아 있는 동안 Biscuit은 거품과 오리 장난감이 든 욕조를 밀어내요.", "목욕에 관한 회의는 합의 없이 끝났어요."],
+      "story-snack-mystery": ["George가 돋보기로 빈 봉지 세 개 옆에 떨어진 부스러기를 살펴봐요. Biscuit의 입가에도 몇 개가 묻어 있어요.", "코드는 세 번 확인. 간식은 세 봉지 확인."],
       "dog-at-work": ["물그릇 옆에서 휴대폰과 NFC 태그를 시험하는 Biscuit", "스물일곱 바퀴째. 물은 다섯 번째. 실사용 테스트예요."],
-      "story-off-duty": ["휴대폰을 내려놓은 보호자 곁에 George와 Biscuit이 기대어 쓰다듬어 달라고 하는 모습", "납품 완료. 이제 보수를 받을 시간이에요."],
+      "story-off-duty": ["휴대폰을 옆에 내려놓은 보호자가 소파에서 George와 Biscuit의 머리를 쓰다듬어요.", "납품 완료. 이제 보수를 받을 시간이에요."],
     },
     sections: [
-      section("first-note", "이 사람에게는 기술 지원이 필요해요.", `나는 George, 고양이예요. 옆에서 키보드를 핥고 있는 친구는 Biscuit, 강아지고요.
+      section("first-note", "이 사람에게는 기술 지원이 필요해요.", `나는 George, 고양이예요. 옆에서 키보드를 베고 자는 친구는 Biscuit, 강아지고요.
 
 먼저 말씀드릴 게 있어요. 이 키보드를 망가뜨린 건 Biscuit이 아니에요.
 

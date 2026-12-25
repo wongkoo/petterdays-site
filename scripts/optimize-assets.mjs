@@ -3,7 +3,8 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
-export const assetReferences = /\/assets\/[\w./-]+\.(?:css|js|woff2|png|webp|svg)\b/g;
+// /town/assets/ belongs to the shared town snapshot and keeps its own URLs.
+export const assetReferences = /(?<!\/town)\/assets\/[\w./-]+\.(?:css|js|woff2|png|webp|svg)\b/g;
 
 // Content addresses make long-lived browser caching safe across deployments.
 // Keep original URLs available for old pages and approved-source verification.
@@ -31,10 +32,8 @@ export async function optimizeAssets(out) {
     return url;
   }
   async function rewrite(text) {
-    for (const source of new Set(text.match(assetReferences) || [])) {
-      text = text.replaceAll(source, await fingerprint(source));
-    }
-    return text;
+    for (const source of new Set(text.match(assetReferences) || [])) await fingerprint(source);
+    return text.replace(assetReferences, (source) => manifest[source] || source);
   }
   async function visit(dir) {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -45,6 +44,8 @@ export async function optimizeAssets(out) {
       }
     }
   }
+  // Preserve the previously issued URL for the transparent diary on cached pages.
+  await fingerprint("/assets/home/ip/diary.png");
   await visit(out);
   await writeFile(join(out, "asset-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 }

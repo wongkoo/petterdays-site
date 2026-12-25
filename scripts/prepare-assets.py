@@ -94,7 +94,10 @@ for locale, store_locale, prefix, face, suffix in locales:
         texts[suffix].extend(reader.parts)
     texts[suffix].append("乔治 NFC 180 ml 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz")
 
-for face, suffix, family_suffix in [(0, "sc", "SC"), (1, "tc", "TC"), (2, "j", "J"), (3, "k", "K")]:
+town = site / "town/public"
+texts["town"] = [p.read_text() for p in town.rglob("*") if p.suffix in [".html", ".css", ".js"] and p.name != "qr.js"]
+texts["town"].append("".join(chr(i) for i in range(32, 127)) + "。？《》“”‘’（）、，！·—～…×￥")
+for face, suffix, family_suffix in [(0, "sc", "SC"), (1, "tc", "TC"), (2, "j", "J"), (3, "k", "K"), (0, "town", "Town")]:
     # One face at a time avoids retaining the large original TTC in memory.
     font = TTCollection(collection, lazy=True).fonts[face]
     font.recalcTimestamp = False
@@ -124,10 +127,10 @@ for face, suffix, family_suffix in [(0, "sc", "SC"), (1, "tc", "TC"), (2, "j", "
         cff.topDictIndex[0].FullName = family + " Bold"
         cff.topDictIndex[0].FamilyName = family
     font.flavor = "woff2"
-    path = font_dir / f"rounded-{suffix}.woff2"
+    path = town / "assets/rounded.woff2" if suffix == "town" else font_dir / f"rounded-{suffix}.woff2"
     font.save(path)
     print(f"{path.relative_to(site)}: {path.stat().st_size:,} bytes")
 shutil.copyfile(app / "projects/iOS/Sources/PetterDaysApp/Resources/Fonts/ResourceHanRounded-OFL.txt", font_dir / "OFL.txt")
-print("Refreshed 4 licensed rounded font subsets." if args.fonts_only else "Refreshed 25 PNG screens, 5 localized NFC illustrations and 4 licensed rounded font subsets.")
+print("Refreshed 5 licensed rounded font subsets." if args.fonts_only else "Refreshed 25 PNG screens, 5 localized NFC illustrations and 5 licensed rounded font subsets.")
 if not args.fonts_only:
     subprocess.run([sys.executable, str(site / "scripts/prepare-web-images.py")], check=True)

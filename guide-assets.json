@@ -106,6 +106,54 @@
       "url": "/assets/guide/dog-sitting.svg",
       "sha256": "be67ba49f722a2438021f00d8324accf87bbed02853a33ad4d7686791ecd7e40",
       "source": "nas:library/assets/02-dogs/dog-sitting.svg"
+    },
+    "editorial-meal": {
+      "url": "/assets/editorial/meal.webp",
+      "sha256": "8e40bc15a41d19d10397ac0cb26c3f159eac83171a45f8207924f3d250f1b7c3",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/meal.png",
+      "sourceSHA256": "d1d6092e3dc29e329943573950384567820055af5ec8860488f01993007cb1d9"
+    },
+    "editorial-care": {
+      "url": "/assets/editorial/care.webp",
+      "sha256": "3cf1be91109258585e0a1ad4d6d1d8406286ec4d61aa5c29e264823c65e2f3f8",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/care.png",
+      "sourceSHA256": "5ab1588ce71d255646f7af7e9eb8315b3146791382db68fbe58249a37ad9189e"
+    },
+    "editorial-night": {
+      "url": "/assets/editorial/night.webp",
+      "sha256": "049d3d23e320b270bab6a7eb2675931970539ebe209f658825d1983c37bb9fad",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/night.png",
+      "sourceSHA256": "11d8868f670ca16926cca3c4056510aada78ac25cf2a6da469c5affa43768612"
+    },
+    "editorial-george": {
+      "url": "/assets/editorial/george.webp",
+      "sha256": "9bb0ff674ac158aa070279a769ff52697cfd913bb65b3e7c1bdb8bba9f67be16",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/george.png",
+      "sourceSHA256": "2741e9fc5a442cf19b5cf771b691b7551a36c835a0aeec4620ebba0b33856003"
+    },
+    "editorial-bath": {
+      "url": "/assets/editorial/bath.webp",
+      "sha256": "94b019d8610b3444e79a2ea74cabfa24aa5b64d3105dcae5df17ae8d6632c9e2",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/bath.png",
+      "sourceSHA256": "f31c164be0f44f654f3087e7743afc6fed6c6e298d5b5ab4591ec305b435491e"
+    },
+    "editorial-snacks": {
+      "url": "/assets/editorial/snacks.webp",
+      "sha256": "1d1912850d269a9cbe9c60bdffe002f75fbe3b6492a52ecc4b53062c3c9dea30",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/snacks.png",
+      "sourceSHA256": "8a1c81d7b692cdc2c677c065555150d4109880a9f4ce09897718954f26d5a51f"
+    },
+    "editorial-biscuit": {
+      "url": "/assets/editorial/biscuit.webp",
+      "sha256": "e11bf5bd766f2202643b466f8dfc88ea99d15b0bdb1e142f2bc134f1b12042ed",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/biscuit.png",
+      "sourceSHA256": "188a17946f221b0fe51de0fe68e94b6297398cf843b546ac32c40c2725944551"
+    },
+    "editorial-sofa": {
+      "url": "/assets/editorial/sofa.webp",
+      "sha256": "70d28df2a98fbfb5727fd69670ecb03f93a96cabe33b1fb622925462c344a5c5",
+      "source": "nas:projects/website-editorial-20261225/r02/masters/sofa.png",
+      "sourceSHA256": "b65978a6ca752ce844ece24d419ba12c605833a175e4014db4d33cde17263d2f"
     }
   },
   "characters": {
@@ -120,5 +168,21 @@
     "story-snack-mystery",
     "dog-at-work",
     "story-off-duty"
-  ]
+  ],
+  "editorial": {
+    "updated": "2026-12-25",
+    "sourceManifest": "nas:projects/website-editorial-20261225/r02/manifest.json",
+    "characters": [
+      "cat-sitting-v3",
+      "dog-sitting"
+    ],
+    "storyArt": {
+      "story-midnight-build": "night",
+      "cat-at-work": "george",
+      "story-bath-debate": "bath",
+      "story-snack-mystery": "snacks",
+      "dog-at-work": "biscuit",
+      "story-off-duty": "sofa"
+    }
+  }
 }

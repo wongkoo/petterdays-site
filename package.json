@@ -6,6 +6,8 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
+    "test:town": "node town/test-jury.mjs",
+    "preview:town": "node scripts/preview-town.mjs",
     "preview": "python3 -m http.server 4173 --directory dist"
   }
 }
