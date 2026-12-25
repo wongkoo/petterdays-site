@@ -133,9 +133,9 @@
     },
     "editorial-bath": {
       "url": "/assets/editorial/bath.webp",
-      "sha256": "94b019d8610b3444e79a2ea74cabfa24aa5b64d3105dcae5df17ae8d6632c9e2",
-      "source": "nas:projects/website-editorial-20261225/r02/masters/bath.png",
-      "sourceSHA256": "f31c164be0f44f654f3087e7743afc6fed6c6e298d5b5ab4591ec305b435491e"
+      "sha256": "45aae29a1129c073632012db52cdd397d1c0b90e331121f7fbb38d95f138d8db",
+      "source": "nas:projects/website-editorial-20261225/r03/masters/bath.png",
+      "sourceSHA256": "13e3375826b4f8993074248559b0cbef45e75cd626a3191ee67f471e230e8804"
     },
     "editorial-snacks": {
       "url": "/assets/editorial/snacks.webp",
@@ -145,15 +145,15 @@
     },
     "editorial-biscuit": {
       "url": "/assets/editorial/biscuit.webp",
-      "sha256": "e11bf5bd766f2202643b466f8dfc88ea99d15b0bdb1e142f2bc134f1b12042ed",
-      "source": "nas:projects/website-editorial-20261225/r02/masters/biscuit.png",
-      "sourceSHA256": "188a17946f221b0fe51de0fe68e94b6297398cf843b546ac32c40c2725944551"
+      "sha256": "2f62ed4b9a1924fdcde293d9cbf7af18a67e05bfc52d798cf194657b5215c810",
+      "source": "nas:projects/website-editorial-20261225/r03/masters/biscuit.png",
+      "sourceSHA256": "7341bb09909c8bc502c3ea59a6dbd277a4445dd185e8dd1e4000ab4fa02dac31"
     },
     "editorial-sofa": {
       "url": "/assets/editorial/sofa.webp",
-      "sha256": "70d28df2a98fbfb5727fd69670ecb03f93a96cabe33b1fb622925462c344a5c5",
-      "source": "nas:projects/website-editorial-20261225/r02/masters/sofa.png",
-      "sourceSHA256": "b65978a6ca752ce844ece24d419ba12c605833a175e4014db4d33cde17263d2f"
+      "sha256": "b42afa761e943b7bd64a1ef4ca95c423ccd37dae04ab8a6fe2b64a6542aad2e7",
+      "source": "nas:projects/website-editorial-20261225/r03/masters/sofa.png",
+      "sourceSHA256": "96c1c694426efb5982947e9d48f2ec0842d116e16705085f6b03a1de97dac744"
     }
   },
   "characters": {
@@ -171,7 +171,7 @@
   ],
   "editorial": {
     "updated": "2026-12-25",
-    "sourceManifest": "nas:projects/website-editorial-20261225/r02/manifest.json",
+    "sourceManifest": "nas:projects/website-editorial-20261225/r03/manifest.json",
     "characters": [
       "cat-sitting-v3",
       "dog-sitting"

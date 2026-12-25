@@ -70,7 +70,7 @@ npm run preview:town
 
 简中故事与 App 使用相同的段落标记。`George: ` 和 `Biscuit: ` 开头的段落显示为带头像的左右对白，其他段落按正文排版。除封面外，插画放在对应章节末尾。简中故事单独加载 `static/assets/story-dialogue.css`。
 
-五语首页收尾、产品介绍和开发者故事使用 `static/assets/editorial/` 中的八张 3∶2 插画。开发者故事继续沿用原章节标识，`guide-assets.json` 中的 `editorial.storyArt` 将六个场景与新画稿对应起来。每张图的 `editorial-*` 条目记录来源 PNG 和网站 WebP 的 SHA-256。NAS `projects/website-editorial-20261225/r02/` 保留原画和提示词。简中首页的三张小镇卡片直接取用 `/town/assets/editorial/` 下的图片，跟随小镇快照一起更新。
+五语首页收尾、产品介绍和开发者故事使用 `static/assets/editorial/` 中的八张 3∶2 插画。开发者故事继续沿用原章节标识，`guide-assets.json` 中的 `editorial.storyArt` 将六个场景与新画稿对应起来。每张图的 `editorial-*` 条目记录来源 PNG 和网站 WebP 的 SHA-256。NAS `projects/website-editorial-20261225/r03/` 保留修正后的全套原画和提示词，上一版仍保存在 `r02/`。简中首页的三张小镇卡片直接取用 `/town/assets/editorial/` 下的图片，跟随小镇快照一起更新。
 
 所有正式页面共用 `styles.css` 的浅色画布和导航尺寸、字体、图标，不在 `home.css` 单独覆盖导航。预留滚动条空间并预加载当前语言字体，减少页面切换时的水平位移和字体重排。
 
