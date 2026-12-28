@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homeContent } from "./home-content.mjs";
 import { stickerPage, stickerGuideDate, stickerShelfImage, stickerPouchImage } from "./sticker-guide.mjs";
+import { choosingPage, choosingGuideDate } from "./choosing-guide.mjs";
 import { productHome, escape } from "./home-render.mjs";
 import { product as productIdentity, appClipURL, appStoreURL } from "./product.mjs";
 import { guideContent, guidePages, guideLocales, guideUpdatedDate } from "./guides.mjs";
@@ -622,7 +623,7 @@ function pageModifiedDate(locale, page) {
   return [
     searchUpdatedDate,
     artDate,
-    page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideDate : updatedDate,
+    page === "home" ? homeUpdatedDate : page === choosingPage ? choosingGuideDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideDate : updatedDate,
   ].sort().at(-1);
 }
 
@@ -745,18 +746,19 @@ function guidePage(locale, page) {
     return document(locale, page, data.searchTitle, data.intro, content).replace('</head>', `<link rel="stylesheet" href="/assets/guide.css">${dialogueCSS}</head>`);
   }
   const list = (items, tag) => items ? `<${tag}>${items.map((item) => `<li>${escape(item)}</li>`).join("")}</${tag}>` : "";
+  const table = (t) => t ? `<div class="guide-table-wrap"><table class="guide-table"><thead><tr>${t.headers.map((h) => `<th scope="col">${escape(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((row) => `<tr><th scope="row">${escape(row[0])}</th>${row.slice(1).map((cell) => `<td>${escape(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   const sections = data.sections.map((s) => {
     const image = s.imageAlt && (s.id === "sort" ? stickerShelfImage(locale) : stickerPouchImage(locale));
-    const body = `<h2>${escape(s.title)}</h2>${(s.paragraphs || []).map((p) => `<p>${escape(p)}</p>`).join("")}${list(s.steps, "ol")}${list(s.bullets, "ul")}${s.link ? `<p><a href="${pathFor(locale, s.link[1])}">${escape(s.link[0])} →</a></p>` : ""}${s.pathLink ? `<p><a href="${s.pathLink[1]}">${escape(s.pathLink[0])} →</a></p>` : ""}`;
+    const body = `<h2>${escape(s.title)}</h2>${(s.paragraphs || []).map((p) => `<p>${escape(p)}</p>`).join("")}${table(s.table)}${list(s.steps, "ol")}${list(s.bullets, "ul")}${s.link ? `<p><a href="${pathFor(locale, s.link[1])}">${escape(s.link[0])} →</a></p>` : ""}${s.pathLink ? `<p><a href="${s.pathLink[1]}">${escape(s.pathLink[0])} →</a></p>` : ""}`;
     if (!image) return `<section id="${s.id}">${body}</section>`;
     return `<section class="sticker-guide-step" id="${s.id}"><div>${body}</div><figure><img src="${image}" ${s.id === "sort" ? 'width="660" height="1434"' : 'width="640" height="800"'} alt="${escape(s.imageAlt)}" loading="lazy" decoding="async"><figcaption>${escape(s.caption)}</figcaption></figure></section>`;
   }).join("");
   const faq = data.faq ? `<section id="faq"><h2>${escape(copy.faq)}</h2>${data.faq.map(([q, a]) => `<details class="guide-faq"><summary>${escape(q)}</summary><p>${escape(a)}</p></details>`).join("")}</section>` : "";
   const overview = page === "guide";
-  const related = guidePages.filter((key) => key !== page && key !== "guide/our-story").map((key) => `<a class="support-card" href="${pathFor(locale, key)}"><strong>${escape(key === "guide" ? copy.label : key === "guide/nfc" ? copy.relatedNFC : key === stickerPage ? copy.pages[key].label : copy.relatedRecords)} →</strong></a>`).join("");
+  const related = guidePages.filter((key) => key !== page && key !== "guide/our-story").map((key) => `<a class="support-card" href="${pathFor(locale, key)}"><strong>${escape(key === "guide" ? copy.label : key === "guide/nfc" ? copy.relatedNFC : key === stickerPage || key === choosingPage ? copy.pages[key].label : copy.relatedRecords)} →</strong></a>`).join("");
   const toc = overview ? "" : `<nav class="guide-toc" aria-label="${copy.contents}">${data.sections.map((s) => `<a href="#${s.id}">${escape(s.title)}</a>`).join("")}${data.faq ? `<a href="#faq">${escape(copy.faqShort)}</a>` : ""}</nav>`;
   const heading = locale === "zh-Hans" ? data.title.split("，").map((part, i, parts) => `<span>${escape(part)}${i < parts.length - 1 ? "，" : ""}</span>`).join("") : escape(data.title);
-  const modified = page === stickerPage ? stickerGuideDate : guideUpdatedDate;
+  const modified = page === choosingPage ? choosingGuideDate : page === stickerPage ? stickerGuideDate : guideUpdatedDate;
   const facts = data.facts ? `<ul class="product-facts">${data.facts.map((fact) => `<li>${escape(fact)}</li>`).join("")}</ul>` : `<div class="meta"><span>${copy.updated} <time datetime="${modified}">${modified}</time></span></div>`;
   const content = `<header class="legal-hero guide-hero" data-download-start><p class="eyebrow"><a href="${pathFor(locale, "guide")}">${escape(overview ? copy.explore : copy.label)}</a></p><h1>${heading}</h1><p>${escape(data.intro)}</p>${facts}${toc}</header><article class="article guide-article${overview ? ' feature-overview' : ''}">${overview ? `<div class="feature-grid">${sections}</div>` : sections}${faq}</article>${downloadCard(locale, page)}<article class="article guide-article"><section class="related-guides"><h2>${escape(overview ? copy.practice : copy.more)}</h2><div class="support-grid">${related}</div></section></article>`;
   return document(locale, page, data.searchTitle, data.intro, content);

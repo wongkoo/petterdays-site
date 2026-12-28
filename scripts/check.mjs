@@ -10,6 +10,7 @@ import { checkAssets } from "./check-assets.mjs";
 import assert from "node:assert/strict";
 import { product, appClipURL, appStoreURL, campaignURL, campaignFor, campaigns } from "./product.mjs";
 import { stickerPage, stickerShelfImage, stickerPouchImage } from "./sticker-guide.mjs";
+import { choosingPage } from "./choosing-guide.mjs";
 import { guideContent, guidePages, guideLocales } from "./guides.mjs";
 import { homeContent } from "./home-content.mjs";
 import { storyContent } from "./story-content.mjs";
@@ -141,11 +142,11 @@ for (const file of files) {
     assert.ok(dev.sameAs?.includes("https://github.com/wongkoo"));
     const page = data["@graph"].find((node) => node["@type"] === "WebPage");
     assert.equal(page.url, html.match(/rel="canonical" href="([^"]+)"/)[1]);
-    if (file.endsWith("/support/index.html") || file.endsWith(`/${stickerPage}/index.html`)) {
+    if (file.endsWith("/support/index.html") || file.endsWith(`/${stickerPage}/index.html`) || file.endsWith(`/${choosingPage}/index.html`)) {
       const faq = data["@graph"].find((node) => node["@type"] === "FAQPage");
       assert.ok(faq && faq.mainEntity.length >= 2, `${file} misses FAQPage schema`);
     }
-    if (file.endsWith("/guide/pet-care-records/index.html") || file.endsWith("/guide/nfc/index.html") || file.endsWith(`/${stickerPage}/index.html`)) {
+    if (file.endsWith("/guide/pet-care-records/index.html") || file.endsWith("/guide/nfc/index.html") || file.endsWith(`/${stickerPage}/index.html`) || file.endsWith(`/${choosingPage}/index.html`)) {
       const howTo = data["@graph"].find((node) => node["@type"] === "HowTo");
       assert.ok(howTo && howTo.step.length >= 3, `${file} misses HowTo schema`);
     }
@@ -253,7 +254,7 @@ for (const [, href] of llms.matchAll(/\]\((https:\/\/petterdays\.app\/[^)]+)\)/g
 }
 for (const locale of guideLocales) {
   const prefix = locale === "zh-Hans" ? "" : `${locale}/`;
-  for (const page of ["guide", "guide/pet-care-records", "guide/nfc", stickerPage]) {
+  for (const page of ["guide", choosingPage, "guide/pet-care-records", "guide/nfc", stickerPage]) {
     const markdown = await readFile(new URL(`${prefix}${page}/index.md`, root), "utf8");
     assert.ok(fullText.includes(markdown), `${locale}/${page} missing from full product text`);
   }
