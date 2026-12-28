@@ -74,7 +74,7 @@ const compatibilityIcon = await readFile(new URL("app-icon.png", root));
 if (createHash("sha256").update(compatibilityIcon).digest("hex") !== product.iconSourceSHA256) throw new Error("Compatibility icon still contains an older brand");
 const required = [
   "index.html", "privacy/index.html", "privacy/choices/index.html", "terms/index.html", "support/index.html",
-  "link/index.html", "zh-Hant/index.html", "en/index.html", "ja/index.html", "ko/index.html", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "_headers", "_redirects", "404.html",
+  "link/index.html", "zh-Hant/index.html", "en/index.html", "ja/index.html", "ko/index.html", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "llms-en.txt", "llms-zh.txt", "_headers", "_redirects", "404.html",
   ".well-known/apple-app-site-association",
 ];
 for (const path of required) {
@@ -134,9 +134,21 @@ for (const file of files) {
     const app = data["@graph"].find((node) => node["@type"] === "MobileApplication");
     assert.equal(app.name, "Petter Days");
     assert.equal(app.downloadUrl, appStoreURL);
+    assert.ok(Array.isArray(app.featureList) && app.featureList.length >= 6, `${file} misses MobileApplication featureList`);
     assert.ok(!app.aggregateRating && !app.review && !app.offers, "Do not invent reviews, ratings or prices");
+    const dev = data["@graph"].find((node) => node["@type"] === "Person");
+    assert.equal(dev.url, "https://wongkoo.group/");
+    assert.ok(dev.sameAs?.includes("https://github.com/wongkoo"));
     const page = data["@graph"].find((node) => node["@type"] === "WebPage");
     assert.equal(page.url, html.match(/rel="canonical" href="([^"]+)"/)[1]);
+    if (file.endsWith("/support/index.html") || file.endsWith(`/${stickerPage}/index.html`)) {
+      const faq = data["@graph"].find((node) => node["@type"] === "FAQPage");
+      assert.ok(faq && faq.mainEntity.length >= 2, `${file} misses FAQPage schema`);
+    }
+    if (file.endsWith("/guide/pet-care-records/index.html") || file.endsWith("/guide/nfc/index.html") || file.endsWith(`/${stickerPage}/index.html`)) {
+      const howTo = data["@graph"].find((node) => node["@type"] === "HowTo");
+      assert.ok(howTo && howTo.step.length >= 3, `${file} misses HowTo schema`);
+    }
   }
   if (homeFiles.has(file) || file.includes("/guide/")) assert.equal(dataBlocks.length, 1, `${file} needs structured product facts`);
   if (/google-analytics|googletagmanager|segment\.com|mixpanel|facebook\.net/i.test(html)) throw new Error(`${file} contains tracking reference`);
@@ -228,7 +240,13 @@ for (const url of indexedURLs) {
 }
 const llms = await readFile(new URL("llms.txt", root), "utf8");
 const fullText = await readFile(new URL("llms-full.txt", root), "utf8");
+const enText = await readFile(new URL("llms-en.txt", root), "utf8");
+const zhText = await readFile(new URL("llms-zh.txt", root), "utf8");
 assert.ok(llms.includes(appStoreURL) && llms.includes("not veterinary diagnosis") && llms.includes("separate Pro subscription"));
+assert.ok(llms.includes(`${siteOrigin}/town/`) && llms.includes(`${siteOrigin}/llms-en.txt`) && llms.includes(`${siteOrigin}/llms-zh.txt`));
+assert.ok(fullText.indexOf("Language: en") < fullText.indexOf("Language: zh-Hans"), "llms-full.txt should put English first");
+assert.ok(enText.includes("Language: en") && !enText.includes("Language: ja"), "llms-en.txt must stay English-only");
+assert.ok(zhText.includes("Language: zh-Hans") && !zhText.includes("Language: en"), "llms-zh.txt must stay Simplified Chinese-only");
 for (const [, href] of llms.matchAll(/\]\((https:\/\/petterdays\.app\/[^)]+)\)/g)) {
   const path = new URL(href).pathname.slice(1);
   await readFile(new URL(path + (path.endsWith("/") ? "index.html" : ""), root));
@@ -303,7 +321,7 @@ for (const locale of guideLocales) {
   assert.ok(navigation.includes(`href="/${prefix}guide/"`), `${locale} product navigation must stay in its language`);
   assert.ok(navigation.includes(`href="/${prefix}guide/our-story/"`), `${locale} story needs a top-level navigation entry`);
 }
-for (const suffix of ["sc", "tc", "j", "k"]) await readFile(new URL(`assets/fonts/rounded-${suffix}.woff2`, root));
+for (const suffix of ["sc", "tc", "en", "j", "k"]) await readFile(new URL(`assets/fonts/rounded-${suffix}.woff2`, root));
 await readFile(new URL("assets/fonts/OFL.txt", root));
 const homeScript = await readFile(new URL("assets/home.js", root), "utf8");
 if (/fetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|localStorage|sessionStorage/.test(homeScript)) throw new Error("Home interaction must not collect data or make network requests");
@@ -378,6 +396,26 @@ for (const [language, savedLanguage, destination] of [["en-US", null, "/en/"], [
     },
   });
   assert.equal(redirectedTo, `${destination}${suffix}`, "Language routing must preserve shared-link parameters and section anchors");
+}
+
+for (const crawlerUA of [
+  "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+  "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)",
+  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot",
+  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot",
+  "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ClaudeBot/1.0; +claudebot@anthropic.com)",
+]) {
+  let redirectedTo;
+  runInNewContext(languageScript, {
+    URL,
+    navigator: { language: "en-US", languages: ["en-US"], userAgent: crawlerUA },
+    window: {
+      location: { href: "https://petterdays.app/", pathname: "/", replace: (path) => { redirectedTo = path; } },
+      localStorage: { getItem: () => null, setItem: () => {} },
+      history: { replaceState: () => {} },
+    },
+  });
+  assert.equal(redirectedTo, undefined, `Crawler ${crawlerUA} must not be redirected away from canonical root`);
 }
 
 const wireScript = await readFile(new URL("assets/nfc-wire.js", root), "utf8");

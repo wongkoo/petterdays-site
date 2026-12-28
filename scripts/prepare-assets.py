@@ -46,7 +46,7 @@ app = args.app_root
 site = app / "projects/website"
 assets = site / "static/assets"
 locales = [("zh-Hans", "zh-Hans", "", 0, "sc"), ("zh-Hant", "zh-Hant", "zh-Hant", 1, "tc"),
-           ("en", "en-US", "en", 0, "sc"), ("ja", "ja", "ja", 2, "j"), ("ko", "ko", "ko", 3, "k")]
+           ("en", "en-US", "en", 0, "en"), ("ja", "ja", "ja", 2, "j"), ("ko", "ko", "ko", 3, "k")]
 if not args.fonts_only:
     if not args.version or not args.revision:
         parser.error('Screenshot refresh requires --version and --revision; never infer latest')
@@ -81,8 +81,8 @@ for locale, store_locale, prefix, face, suffix in locales:
 font_dir = assets / "fonts"
 font_dir.mkdir(exist_ok=True)
 collection = app / "projects/iOS/Sources/PetterDaysApp/Resources/Fonts/PetterDaysRounded-Bold.ttc"
-# Latin text is shared by the Simplified Chinese and English subset.
-texts = {"sc": [], "tc": [], "j": [], "k": []}
+# English gets a dedicated Latin subset so English visitors do not download CJK glyphs.
+texts = {"sc": [], "tc": [], "en": [], "j": [], "k": []}
 for locale, store_locale, prefix, face, suffix in locales:
     pages = [site / "dist" / prefix / p for p in ["index.html", "privacy/index.html", "privacy/choices/index.html", "terms/index.html", "support/index.html"]]
     guide_dir = site / "dist" / prefix / "guide"
@@ -92,12 +92,13 @@ for locale, store_locale, prefix, face, suffix in locales:
         reader = PageText()
         reader.feed(page.read_text())
         texts[suffix].extend(reader.parts)
-    texts[suffix].append("乔治 NFC 180 ml 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz")
+    extra = "NFC 180 ml 0123456789 ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz"
+    texts[suffix].append(extra if suffix == "en" else "乔治 " + extra)
 
 town = site / "town/public"
 texts["town"] = [p.read_text() for p in town.rglob("*") if p.suffix in [".html", ".css", ".js"] and p.name != "qr.js"]
 texts["town"].append("".join(chr(i) for i in range(32, 127)) + "。？《》“”‘’（）、，！·—～…×￥")
-for face, suffix, family_suffix in [(0, "sc", "SC"), (1, "tc", "TC"), (2, "j", "J"), (3, "k", "K"), (0, "town", "Town")]:
+for face, suffix, family_suffix in [(0, "sc", "SC"), (1, "tc", "TC"), (0, "en", "EN"), (2, "j", "J"), (3, "k", "K"), (0, "town", "Town")]:
     # One face at a time avoids retaining the large original TTC in memory.
     font = TTCollection(collection, lazy=True).fonts[face]
     font.recalcTimestamp = False
@@ -131,6 +132,6 @@ for face, suffix, family_suffix in [(0, "sc", "SC"), (1, "tc", "TC"), (2, "j", "
     font.save(path)
     print(f"{path.relative_to(site)}: {path.stat().st_size:,} bytes")
 shutil.copyfile(app / "projects/iOS/Sources/PetterDaysApp/Resources/Fonts/ResourceHanRounded-OFL.txt", font_dir / "OFL.txt")
-print("Refreshed 5 licensed rounded font subsets." if args.fonts_only else "Refreshed 25 PNG screens, 5 localized NFC illustrations and 5 licensed rounded font subsets.")
+print("Refreshed 6 licensed rounded font subsets." if args.fonts_only else "Refreshed 25 PNG screens, 5 localized NFC illustrations and 6 licensed rounded font subsets.")
 if not args.fonts_only:
     subprocess.run([sys.executable, str(site / "scripts/prepare-web-images.py")], check=True)

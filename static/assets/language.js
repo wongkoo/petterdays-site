@@ -19,6 +19,16 @@
 
   if (url.pathname !== "/") return;
 
+  // Never redirect search engines, AI crawlers, link previewers, or headless audits
+  // away from the canonical root page.
+  const ua = typeof navigator.userAgent === "string" ? navigator.userAgent : "";
+  if (
+    navigator.webdriver ||
+    /bot\b|crawl|spider|slurp|mediapartners|adsbot|google-inspectiontool|googleother|bingpreview|duckduckbot|baiduspider|yandex|applebot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|claude-web|perplexitybot|bytespider|ccbot|meta-externalagent|amazonbot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|slackbot|discordbot|telegrambot|headlesschrome|lighthouse/i.test(ua)
+  ) {
+    return;
+  }
+
   let preferredLanguage;
   try { preferredLanguage = window.localStorage.getItem(preferenceKey); } catch {}
 

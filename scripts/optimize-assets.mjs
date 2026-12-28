@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 // /town/assets/ belongs to the shared town snapshot and keeps its own URLs.
-export const assetReferences = /(?<!\/town)\/assets\/[\w./-]+\.(?:css|js|woff2|png|webp|svg)\b/g;
+export const assetReferences = /(?<!\/town)\/assets\/[\w./-]+\.(?:css|js|woff2|png|jpg|webp|svg)\b/g;
 
 // Content addresses make long-lived browser caching safe across deployments.
 // Keep original URLs available for old pages and approved-source verification.

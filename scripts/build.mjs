@@ -560,15 +560,83 @@ function footer(locale, product = false) {
   return `<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="${pathFor(locale, "home")}"><img class="brand-icon" src="${productIdentity.icon}" alt=""><span>Petter Days</span></a><p class="footer-note">${note}<br>© 2026 ZhenHui Wang</p></div><nav class="footer-links" aria-label="${c.nav.support}">${guideLink}<a href="${pathFor(locale, "privacy")}">${c.nav.privacy}</a><a href="${pathFor(locale, "choices")}">${h.data}</a><a href="${pathFor(locale, "terms")}">${c.nav.terms}</a><a href="${pathFor(locale, "support")}">${c.nav.support}</a></nav></div></footer>`;
 }
 
+const developerSiteOrigin = "https://wongkoo.group";
+const developerGitHubURL = "https://github.com/wongkoo";
+
+const appFeatureList = {
+  "zh-Hans": [
+    "多宠物日常记录（饮水、进食、体重、用药与护理）",
+    "自定义记录字段、选项与单位",
+    "重复照护计划与本地提醒",
+    "用品库存、保质期与采购记录",
+    "iPhone NFC 标签快捷记录入口",
+    "宠物照片贴纸与贴纸袋分享",
+    "离线本地存储、完整备份与兽医资料包导出",
+    "可选 iCloud 家庭共享",
+  ],
+  "zh-Hant": [
+    "多寵物日常紀錄（飲水、進食、體重、用藥與護理）",
+    "自訂紀錄欄位、選項與單位",
+    "重複照護計畫與本機提醒",
+    "用品庫存、保存期限與採購紀錄",
+    "iPhone NFC 標籤快捷紀錄入口",
+    "寵物照片貼紙與貼紙袋分享",
+    "離線本機儲存、完整備份與獸醫資料包匯出",
+    "可選 iCloud 家庭共享",
+  ],
+  en: [
+    "Multi-pet daily records for water, meals, weight, medication and grooming",
+    "Custom record fields, options and units",
+    "Recurring care plans and local reminders",
+    "Pet supply inventory, expiry dates and purchase history",
+    "iPhone NFC tag quick-record shortcuts",
+    "Pet photo stickers organized by pet and shared as sticker pouches",
+    "Offline on-device storage, complete backups and veterinary brief export",
+    "Optional iCloud household sharing",
+  ],
+  ja: [
+    "複数ペットの日々の記録（水分、食事、体重、投薬、ケア）",
+    "記録項目・選択肢・単位のカスタマイズ",
+    "繰り返しのケアプランとローカル通知",
+    "ペット用品の在庫・消費期限・購入履歴管理",
+    "iPhone の NFC タグによるクイック記録",
+    "ペット写真ステッカーの作成とパック共有",
+    "オフライン端末保存・完全バックアップ・獣医師向け資料書き出し",
+    "任意の iCloud ファミリー共有",
+  ],
+  ko: [
+    "다반려동물 일상 기록(수분, 식사, 체중, 투약 및 돌봄)",
+    "사용자 지정 기록 항목, 선택지 및 단위",
+    "반복 돌봄 계획과 로컬 알림",
+    "반려동물 용품 재고, 유통기한 및 구매 이력 관리",
+    "iPhone NFC 태그 빠른 기록 바로가기",
+    "반려동물 사진 스티커 제작 및 스티커 팩 공유",
+    "오프라인 기기 저장, 전체 백업 및 수의사 상담용 자료 내보내기",
+    "선택적 iCloud 가족 공유",
+  ],
+};
+
+function pageModifiedDate(locale, page) {
+  const guideDate = page === "guide/our-story" ? storyContent[locale].updated ?? guideUpdatedDate : guideUpdatedDate;
+  const artDate = ["home", "guide", "guide/our-story"].includes(page) ? illustrationDate : "";
+  return [
+    searchUpdatedDate,
+    artDate,
+    page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideDate : updatedDate,
+  ].sort().at(-1);
+}
+
 // Structured data is inert JSON; inline executable scripts remain blocked by CSP.
 function structuredData(locale, page, title, description) {
   const canonical = absolutePath(locale, page);
   const appID = `${origin}/#app`;
+  const modified = pageModifiedDate(locale, page);
+  const screenshots = ["01-today", "02-record-types", "04-warehouse"].map((name) => `${origin}/assets/home/${locale}/${name}.png`);
   const graph = [
     { "@type": "WebSite", "@id": `${origin}/#website`, url: `${origin}/`, name: "Petter Days", inLanguage: Object.keys(locales), publisher: { "@id": `${origin}/#developer` } },
-    { "@type": "Person", "@id": `${origin}/#developer`, name: "ZhenHui Wang" },
-    { "@type": "MobileApplication", "@id": appID, name: "Petter Days", url: absolutePath(locale, "home"), description: homeContent[locale].description, image: `${origin}${productIdentity.icon}`, applicationCategory: "LifestyleApplication", operatingSystem: "iOS 18.0 or later; iPadOS 18.0 or later", downloadUrl: appStoreURL, sameAs: [appStoreURL], author: { "@id": `${origin}/#developer` }, inLanguage: Object.keys(locales) },
-    { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: `${title} · Petter Days`, description, inLanguage: locale, isPartOf: { "@id": `${origin}/#website` }, about: { "@id": appID }, ...(page !== "home" ? { breadcrumb: { "@id": `${canonical}#breadcrumbs` } } : {}) },
+    { "@type": "Person", "@id": `${origin}/#developer`, name: "ZhenHui Wang", url: `${developerSiteOrigin}/`, sameAs: [developerGitHubURL] },
+    { "@type": "MobileApplication", "@id": appID, name: "Petter Days", url: absolutePath(locale, "home"), description: homeContent[locale].description, image: `${origin}${productIdentity.icon}`, screenshot: screenshots, applicationCategory: "LifestyleApplication", operatingSystem: "iOS 18.0 or later; iPadOS 18.0 or later", softwareRequirements: "iOS 18.0 or later, iPadOS 18.0 or later", featureList: appFeatureList[locale], downloadUrl: appStoreURL, sameAs: [appStoreURL], author: { "@id": `${origin}/#developer` }, inLanguage: Object.keys(locales) },
+    { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: `${title} · Petter Days`, description, inLanguage: locale, dateModified: modified, isPartOf: { "@id": `${origin}/#website` }, about: { "@id": appID }, ...(page !== "home" ? { breadcrumb: { "@id": `${canonical}#breadcrumbs` } } : {}) },
   ];
   if (page !== "home") {
     const crumbs = [{ name: locales[locale].nav.home, item: absolutePath(locale, "home") }];
@@ -576,6 +644,51 @@ function structuredData(locale, page, title, description) {
     if (page === "choices") crumbs.push({ name: locales[locale].nav.privacy, item: absolutePath(locale, "privacy") });
     crumbs.push({ name: title, item: canonical });
     graph.push({ "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumbs`, itemListElement: crumbs.map((crumb, index) => ({ "@type": "ListItem", position: index + 1, ...crumb })) });
+  }
+  if (page === "support") {
+    const s = supportContent[locale];
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      inLanguage: locale,
+      mainEntity: s.questions.map(({ title: q, answer: a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    });
+  }
+  if (guidePages.includes(page) && page !== "guide" && page !== "guide/our-story") {
+    const data = guideContent[locale].pages[page];
+    const steps = [];
+    for (const section of data.sections) {
+      if (section.steps?.length) {
+        for (const text of section.steps) steps.push({ "@type": "HowToStep", name: section.title, text });
+      }
+    }
+    if (steps.length) {
+      graph.push({
+        "@type": "HowTo",
+        "@id": `${canonical}#howto`,
+        name: title,
+        description,
+        inLanguage: locale,
+        dateModified: modified,
+        step: steps,
+      });
+    }
+    if (data.faq?.length) {
+      graph.push({
+        "@type": "FAQPage",
+        "@id": `${canonical}#faq`,
+        inLanguage: locale,
+        mainEntity: data.faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      });
+    }
   }
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replaceAll("<", "\\u003c");
   return `<script type="application/ld+json">${json}</script>`;
@@ -585,14 +698,20 @@ function document(locale, page, title, description, content, product = false) {
   const c = locales[locale];
   const canonical = absolutePath(locale, page);
   const alternates = pageLocales(page).map((code) => `<link rel="alternate" hreflang="${code}" href="${absolutePath(code, page)}">`).join("");
-  const fontSuffix = { "zh-Hans": "sc", en: "sc", "zh-Hant": "tc", ja: "j", ko: "k" }[locale];
+  const fontSuffix = { "zh-Hans": "sc", en: "en", "zh-Hant": "tc", ja: "j", ko: "k" }[locale];
   const schema = structuredData(locale, page, title, description);
   const marketing = product || guidePages.includes(page);
   const affiliate = marketing ? `, affiliate-data=${escape(new URL(campaignURL(page)).search.slice(1))}` : "";
-  const socialImage = page === stickerPage ? stickerPouchImage(locale) : productIdentity.icon;
-  const socialAlt = page === stickerPage ? guideContent[locale].pages[page].sections.find((section) => section.id === "share").imageAlt : "Petter Days";
+  const socialImage = page === "guide/our-story"
+    ? "/assets/social/story-cover.jpg"
+    : page === stickerPage
+      ? "/assets/social/stickers-cover.jpg"
+      : "/assets/social/home-cover.jpg";
+  const socialAlt = page === stickerPage
+    ? guideContent[locale].pages[page].sections.find((section) => section.id === "share").imageAlt
+    : `${title} · Petter Days`;
   const discovery = `<meta name="robots" content="index, follow, max-image-preview:large"><link rel="alternate" type="text/markdown" href="${canonical}index.md"><link rel="alternate" type="text/plain" title="llms.txt" href="${origin}/llms.txt">`;
-  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFDFA"><title>${escape(title)} · Petter Days</title><meta name="description" content="${escape(description)}">${discovery}<meta name="apple-itunes-app" content="app-id=${productIdentity.appStoreAppleID}${affiliate}"><meta property="og:title" content="${escape(title)} · Petter Days"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}${socialImage}"><meta property="og:image:alt" content="${escape(socialAlt)}"><meta name="twitter:card" content="summary">${schema}<link rel="canonical" href="${canonical}">${alternates}<link rel="alternate" hreflang="x-default" href="${absolutePath("zh-Hans", page)}"><link rel="icon" type="image/png" sizes="32x32" href="${productIdentity.favicon}"><link rel="apple-touch-icon" sizes="180x180" href="${productIdentity.touchIcon}"><link rel="preload" href="/assets/fonts/rounded-${fontSuffix}.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/language.js"></script><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/rounded.css">${product ? '<link rel="stylesheet" href="/assets/home.css"><script src="/assets/home.js" defer></script>' : ''}${marketing ? '<link rel="stylesheet" href="/assets/download.css"><script src="/assets/download.js" defer></script>' : ''}</head><body class="site-page${product ? ' product-page' : ''}${marketing ? ' has-download' : ''}">${header(locale, page, marketing)}<main id="content">${content}</main>${footer(locale, product)}${marketing ? downloadBar(locale, page) : ""}</body></html>`;
+  return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#FFFDFA"><title>${escape(title)} · Petter Days</title><meta name="description" content="${escape(description)}">${discovery}<meta name="apple-itunes-app" content="app-id=${productIdentity.appStoreAppleID}${affiliate}"><meta property="og:site_name" content="Petter Days"><meta property="og:title" content="${escape(title)} · Petter Days"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${origin}${socialImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(socialAlt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(title)} · Petter Days"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${origin}${socialImage}">${schema}<link rel="canonical" href="${canonical}">${alternates}<link rel="alternate" hreflang="x-default" href="${absolutePath("en", page)}"><link rel="icon" type="image/png" sizes="32x32" href="${productIdentity.favicon}"><link rel="apple-touch-icon" sizes="180x180" href="${productIdentity.touchIcon}"><link rel="preload" href="/assets/fonts/rounded-${fontSuffix}.woff2" as="font" type="font/woff2" crossorigin><script src="/assets/language.js"></script><link rel="stylesheet" href="/assets/styles.css"><link rel="stylesheet" href="/assets/rounded.css">${product ? '<link rel="stylesheet" href="/assets/home.css"><script src="/assets/home.js" defer></script>' : ''}${marketing ? '<link rel="stylesheet" href="/assets/download.css"><script src="/assets/download.js" defer></script>' : ''}</head><body class="site-page${product ? ' product-page' : ''}${marketing ? ' has-download' : ''}">${header(locale, page, marketing)}<main id="content">${content}</main>${footer(locale, product)}${marketing ? downloadBar(locale, page) : ""}</body></html>`;
 }
 
 function home(locale) {
@@ -675,9 +794,7 @@ for (const locale of Object.keys(locales)) {
     await writeFile(file, html);
     const canonical = absolutePath(locale, page);
     searchPages.push({ locale, page, canonical, markdown: `${canonical}index.md`, title: html.match(/<title>(.*?)<\/title>/)[1].replaceAll("&amp;", "&"), markdownContent: pageMarkdown(html, canonical, locale) });
-    const guideDate = page === "guide/our-story" ? storyContent[locale].updated ?? guideUpdatedDate : guideUpdatedDate;
-    const artDate = ["home", "guide", "guide/our-story"].includes(page) ? illustrationDate : "";
-    urls.push({ location: canonical, modified: [searchUpdatedDate, artDate, page === "home" ? homeUpdatedDate : page === stickerPage || page === "guide" ? stickerGuideDate : page === "privacy" ? privacyUpdatedDate : guidePages.includes(page) || page === "support" ? guideDate : updatedDate].sort().at(-1) });
+    urls.push({ location: canonical, modified: pageModifiedDate(locale, page) });
   }
 }
 
