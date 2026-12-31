@@ -102,7 +102,7 @@ const files = (await htmlFiles(rootPath)).filter((file) =>
   file !== join(rootPath, verificationFile) && !file.startsWith(join(rootPath, "town") + "/")
 );
 const homeFiles = new Set(["index.html", "zh-Hant/index.html", "en/index.html", "ja/index.html", "ko/index.html"].map((path) => join(rootPath, path)));
-const expectedHTMLCount = 27 + guidePages.length * guideLocales.length;
+const expectedHTMLCount = 28 + guidePages.length * guideLocales.length;
 if (files.length !== expectedHTMLCount) throw new Error(`Expected ${expectedHTMLCount} HTML files, found ${files.length}`);
 for (const file of files) {
   const html = await readHTML(file);
@@ -113,7 +113,9 @@ for (const file of files) {
   const marketing = homeFiles.has(file) || file.includes("/guide/");
   const expectedScripts = file.endsWith("/link/index.html")
     ? ["/assets/language.js", "/assets/nfc-wire.js"]
-    : homeFiles.has(file) ? ["/assets/language.js", "/assets/home.js", "/assets/download.js"] : marketing ? ["/assets/language.js", "/assets/download.js"] : ["/assets/language.js"];
+    : file.endsWith("/templates/index.html")
+      ? ["/assets/language.js", "/assets/qr.js", "/assets/templates.js"]
+      : homeFiles.has(file) ? ["/assets/language.js", "/assets/home.js", "/assets/download.js"] : marketing ? ["/assets/language.js", "/assets/download.js"] : ["/assets/language.js"];
   if (JSON.stringify(scripts) !== JSON.stringify(expectedScripts)) throw new Error(`${file} contains an unexpected script`);
   if (marketing) {
     const page = homeFiles.has(file) ? "home" : file.endsWith("/guide/index.html") ? "guide" : "guide/content";
@@ -128,7 +130,7 @@ for (const file of files) {
   }
   const dataBlocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)];
   const executableHTML = html.replace(/<script type="application\/ld\+json">[^<]*<\/script>/g, "");
-  if (/<script\b(?![^>]*src="\/assets\/(?:language|nfc-wire|home|download)\.js")[^>]*>/i.test(executableHTML)) throw new Error(`${file} contains inline or third-party executable script`);
+  if (/<script\b(?![^>]*src="\/assets\/(?:language|nfc-wire|home|download|qr|templates)\.js")[^>]*>/i.test(executableHTML)) throw new Error(`${file} contains inline or third-party executable script`);
   for (const [, json] of dataBlocks) {
     const data = JSON.parse(json);
     assert.equal(data["@context"], "https://schema.org");
@@ -213,7 +215,7 @@ for (const url of indexedURLs) {
   const path = new URL(url).pathname;
   const html = await readFile(new URL(`${path.slice(1)}index.html`, root), "utf8");
   assert.equal(html.match(/rel="canonical" href="([^"]+)"/)[1], url);
-  if (townPaths.includes(path)) continue; // Standalone interactive tools have no product guide or Markdown equivalent.
+  if (townPaths.includes(path) || path === "/templates/") continue; // Standalone interactive tools have no product guide or Markdown equivalent.
   assert.ok(html.includes(`type="text/markdown" href="${url}index.md"`));
   const locale = html.match(/<html lang="([^"]+)">/)[1];
   const markdown = await readFile(new URL(`${path.slice(1)}index.md`, root), "utf8");

@@ -15,6 +15,7 @@ import { downloadCopy, storeLink, downloadBar, downloadCard } from "./download-r
 import { campaignURL } from "./product.mjs";
 import { storyContent } from "./story-content.mjs";
 import { siteOrigin, searchUpdatedDate, pageMarkdown, writeSearchContent } from "./search-content.mjs";
+import { renderTemplatesPage, templatesPageContent } from "./templates-page.mjs";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const out = join(root, "dist");
@@ -558,7 +559,8 @@ function footer(locale, product = false) {
   const h = homeContent[locale];
   const note = product ? `${escape(h.demo)}<br>${escape(h.medical)}` : c.common.medical;
   const guideLink = guideContent[locale] ? `<a href="${pathFor(locale, "guide")}">${guideContent[locale].label}</a><a href="${pathFor(locale, "guide/our-story")}">${escape(storyContent[locale].label)}</a>` : "";
-  return `<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="${pathFor(locale, "home")}"><img class="brand-icon" src="${productIdentity.icon}" alt=""><span>Petter Days</span></a><p class="footer-note">${note}<br>© 2026 ZhenHui Wang</p></div><nav class="footer-links" aria-label="${c.nav.support}">${guideLink}<a href="${pathFor(locale, "privacy")}">${c.nav.privacy}</a><a href="${pathFor(locale, "choices")}">${h.data}</a><a href="${pathFor(locale, "terms")}">${c.nav.terms}</a><a href="${pathFor(locale, "support")}">${c.nav.support}</a></nav></div></footer>`;
+  const templatesLink = locale === "zh-Hans" ? `<a href="/templates/">模板工坊</a>` : "";
+  return `<footer class="site-footer"><div class="footer-inner"><div><a class="brand" href="${pathFor(locale, "home")}"><img class="brand-icon" src="${productIdentity.icon}" alt=""><span>Petter Days</span></a><p class="footer-note">${note}<br>© 2026 ZhenHui Wang</p></div><nav class="footer-links" aria-label="${c.nav.support}">${guideLink}${templatesLink}<a href="${pathFor(locale, "privacy")}">${c.nav.privacy}</a><a href="${pathFor(locale, "choices")}">${h.data}</a><a href="${pathFor(locale, "terms")}">${c.nav.terms}</a><a href="${pathFor(locale, "support")}">${c.nav.support}</a></nav></div></footer>`;
 }
 
 const developerSiteOrigin = "https://wongkoo.group";
@@ -801,6 +803,25 @@ for (const locale of Object.keys(locales)) {
 }
 
 await writeSearchContent(out, searchPages, appStoreURL);
+
+const templatesDir = join(out, "templates");
+await mkdir(templatesDir, { recursive: true });
+const templatesHTML = document(
+  "zh-Hans",
+  "home",
+  templatesPageContent.title,
+  templatesPageContent.description,
+  renderTemplatesPage({ appStoreURL, campaignURL })
+)
+  .replace(`<link rel="canonical" href="${siteOrigin}/">`, `<link rel="canonical" href="${siteOrigin}/templates/">`)
+  .replace(' aria-current="page"', "")
+  .replaceAll(`"url":"${siteOrigin}/"`, `"url":"${siteOrigin}/templates/"`)
+  .replace(/<link rel="alternate" hreflang="[^"]+" href="[^"]+">/g, "")
+  .replace(`<link rel="alternate" type="text/markdown" href="${siteOrigin}/index.md">`, "")
+  .replace("</head>", '<link rel="stylesheet" href="/assets/templates.css"></head>')
+  .replace("</body>", '<script src="/assets/qr.js"></script><script type="module" src="/assets/templates.js"></script></body>');
+await writeFile(join(templatesDir, "index.html"), templatesHTML);
+urls.push({ location: `${siteOrigin}/templates/`, modified: templatesPageContent.updatedDate });
 
 for (const path of townPaths) urls.push({location: new URL(path, siteOrigin).href, modified: townUpdatedDate});
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(({ location, modified }) => `  <url><loc>${location}</loc><lastmod>${modified}</lastmod></url>`).join("\n")}\n</urlset>\n`;
