@@ -11,17 +11,6 @@ const TYPE_LABELS = {
   boolean: "开关",
 };
 
-const BADGE_PALETTES = {
-  amber:    { bg: "#FCEFD4", fg: "#C97D16" },
-  peach:    { bg: "#FFE6DC", fg: "#D6653B" },
-  mint:     { bg: "#DFF5E8", fg: "#2F965D" },
-  sky:      { bg: "#DFF1FC", fg: "#2D7FC4" },
-  lavender: { bg: "#EFE5FA", fg: "#7D56C4" },
-  rose:     { bg: "#FDE4EC", fg: "#CA547C" },
-  coral:    { bg: "#FFE8E5", fg: "#CC4B37" },
-  sage:     { bg: "#E2F2EC", fg: "#2E8A78" },
-};
-
 const BUILTIN_ICONS = [
   ["play", "逗猫棒"], ["ball", "玩具球"], ["sun", "晒太阳"],
   ["sleep", "睡觉"], ["timer", "计时"], ["training", "训犬"],
@@ -115,13 +104,9 @@ const CURATED_TEMPLATES = [
 const state = {
   name: "雾化护理",
   group: "care",
-  iconTab: "builtin",
   catFilter: "health",
   builtinSlug: "nebulizer",
-  badgePalette: "amber",
-  badgeText: "雾",
-  customPngBase64: null,
-  customBytes: 0,
+  emoji: "",
   fields: [
     { name: "药物名称", type: "shortText", required: true, unit: "", optionsText: "" },
     { name: "雾化时长", type: "duration", required: true, unit: "", optionsText: "" },
@@ -159,7 +144,7 @@ function postToNativeApp(payload) {
 async function openInExternalApp(payload) {
   const code = await encodeShortCode(payload);
   if (!code) {
-    showToast("含自定义图片，请先点击「下载文件」再导入");
+    showToast("模板内容较长，请先点击「下载文件」再导入");
     return;
   }
   window.location.href = `petterdays://import-template?code=${encodeURIComponent(code)}`;
@@ -211,7 +196,6 @@ function canonicalStringify(value) {
 }
 
 async function encodeShortCode(payload) {
-  if (payload.iconPngBase64) return null;
   if (typeof CompressionStream === "undefined") return null;
   const compact = canonicalStringify(payload);
   const cs = new CompressionStream("deflate-raw");
@@ -223,8 +207,16 @@ async function encodeShortCode(payload) {
   return token.length <= 2000 ? token : null;
 }
 
-function isLikelyEmoji(str) {
-  return /\p{Extended_Pictographic}/u.test(str);
+function extractFirstEmoji(raw) {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  const segments = typeof Intl !== "undefined" && Intl.Segmenter
+    ? Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(trimmed), (s) => s.segment)
+    : Array.from(trimmed);
+  for (const seg of segments) {
+    if (/\p{Extended_Pictographic}/u.test(seg)) return seg;
+  }
+  return "";
 }
 
 function buildPayload() {
@@ -249,14 +241,8 @@ function buildPayload() {
     group: state.group,
     fields,
   };
-  if (state.iconTab === "builtin") {
-    payload.icon = `builtin:${state.builtinSlug}`;
-  } else if (state.iconTab === "badge" && state.badgeText.trim()) {
-    const clean = state.badgeText.trim().slice(0, 2);
-    const kind = isLikelyEmoji(clean) ? "emoji" : "text";
-    payload.icon = `badge:${state.badgePalette}:${kind}:${clean}`;
-  } else if (state.iconTab === "custom" && state.customPngBase64) {
-    payload.iconPngBase64 = state.customPngBase64;
+  if (state.emoji) {
+    payload.icon = `emoji:${state.emoji}`;
   } else {
     payload.icon = `builtin:${state.builtinSlug}`;
   }
@@ -267,22 +253,7 @@ function renderIconElement(container, payload) {
   container.textContent = "";
   container.style.background = "";
   container.style.color = "";
-  if (payload.iconPngBase64) {
-    const img = document.createElement("img");
-    img.src = `data:image/png;base64,${payload.iconPngBase64}`;
-    img.alt = "";
-    container.appendChild(img);
-  } else if (payload.icon && payload.icon.startsWith("badge:")) {
-    const parts = payload.icon.split(":");
-    const pal = BADGE_PALETTES[parts[1]] || BADGE_PALETTES.amber;
-    const val = parts.slice(3).join(":");
-    container.style.background = pal.bg;
-    container.style.color = pal.fg;
-    const span = document.createElement("span");
-    span.className = "tpl-badge-glyph";
-    span.textContent = val;
-    container.appendChild(span);
-  } else if (payload.icon && payload.icon.startsWith("emoji:")) {
+  if (payload.icon && payload.icon.startsWith("emoji:")) {
     container.textContent = payload.icon.slice(6);
   } else if (payload.icon && payload.icon.startsWith("builtin:")) {
     const slug = payload.icon.slice(8);
@@ -324,13 +295,13 @@ function openQRModal(text, title) {
 
 function aiPromptText() {
   const icons = BUILTIN_ICONS.map(([slug, label]) => `- builtin:${slug}（${label}）`).join("\n");
-  return `请帮我设计一个 Petter Days 宠物 App 的自定义记录模板，并严格只输出一个符合以下 JSON 格式的代码块（不要加多余字段，也不要生成 iconPngBase64）：
+  return `请帮我设计一个 Petter Days 宠物 App 的自定义记录模板，并严格只输出一个符合以下 JSON 格式的代码块（不要加多余字段）：
 
 格式说明：
 - format: 固定 "petterdays.template.v1"
 - name: 模板名称（1–40 字）
 - group: 建议分组，仅可选 "daily"（日常）/ "health"（健康）/ "care"（护理）
-- icon: 从下方内置图标中选一个，或用 "badge:amber:text:雾" 这样的柔和徽章（配色可选 amber/peach/mint/sky/lavender/rose/coral/sage），或 "emoji:💊"
+- icon: 从下方内置图标中选一个，或直接写一个 Emoji（例如 "emoji:💊"）
 - fields: 0–20 个字段数组（纯打卡可为空数组 []），每个字段包含：
   - name: 字段名（1–40 字）
   - type: 仅可选 "shortText"（短文本）/ "longText"（多行文本）/ "number"（数值）/ "duration"（时长计时）/ "date"（日期）/ "dateTime"（日期时间）/ "singleChoice"（单选）/ "multipleChoice"（多选）/ "boolean"（开关）
@@ -400,11 +371,10 @@ function renderLibrary() {
     const loadIntoBuilder = () => {
       state.name = tpl.name;
       state.group = tpl.group;
-      state.iconTab = "builtin";
       state.builtinSlug = tpl.icon.replace("builtin:", "");
+      state.emoji = "";
       const matched = document.querySelector(`[data-icon-slug="${state.builtinSlug}"]`);
       if (matched?.dataset.iconCat) state.catFilter = matched.dataset.iconCat;
-      state.customPngBase64 = null;
       state.fields = tpl.fields.map((f) => ({
         name: f.name,
         type: f.type,
@@ -611,82 +581,38 @@ function updatePreview() {
     }
   }
 
-  const hasCustomPng = Boolean(payload.iconPngBase64);
   const btnImportApp = document.getElementById("tpl-import-app");
-  if (btnImportApp) {
-    btnImportApp.disabled = !hasNativeImportBridge() && hasCustomPng;
-  }
-  if (btnCode) btnCode.disabled = hasCustomPng;
-  if (btnQR) btnQR.disabled = hasCustomPng;
+  if (btnImportApp) btnImportApp.disabled = false;
+  if (btnCode) btnCode.disabled = false;
+  if (btnQR) btnQR.disabled = false;
   if (note) {
-    if (hasNativeImportBridge()) {
-      note.textContent = hasCustomPng
-        ? "已选自定义图片，点上方按钮即可导入。"
-        : "点上方按钮即可预览并添加到 Petter Days。";
-    } else {
-      note.textContent = hasCustomPng
-        ? "含自定义图片，建议点击「下载文件」发给好友。"
-        : "支持下载文件、复制口令或扫码分享。";
-    }
+    note.textContent = hasNativeImportBridge()
+      ? "点上方按钮即可预览并添加到 Petter Days。"
+      : "支持下载文件、复制口令或扫码分享。";
   }
 
   if (jsonBox) {
-    const displayObj = hasCustomPng
-      ? { ...payload, iconPngBase64: `<${payload.iconPngBase64.length} chars PNG base64>` }
-      : payload;
-    jsonBox.textContent = JSON.stringify(displayObj, null, 2);
+    jsonBox.textContent = JSON.stringify(payload, null, 2);
   }
 }
 
 function syncBuilderControls() {
   const nameInput = document.getElementById("tpl-name");
   if (nameInput) nameInput.value = state.name;
+  const emojiInput = document.getElementById("tpl-emoji-input");
+  if (emojiInput && emojiInput.value !== state.emoji) emojiInput.value = state.emoji;
   document.querySelectorAll("[data-group]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.group === state.group);
-  });
-  document.querySelectorAll("[data-icon-tab]").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.iconTab === state.iconTab);
-  });
-  document.querySelectorAll("[data-pane]").forEach((pane) => {
-    pane.hidden = pane.dataset.pane !== state.iconTab;
   });
   document.querySelectorAll("[data-cat-filter]").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.catFilter === state.catFilter);
   });
   document.querySelectorAll("[data-icon-slug]").forEach((btn) => {
     btn.hidden = btn.dataset.iconCat !== state.catFilter;
-    btn.classList.toggle("is-selected", btn.dataset.iconSlug === state.builtinSlug);
-  });
-  document.querySelectorAll("[data-badge-palette]").forEach((btn) => {
-    btn.classList.toggle("is-selected", btn.dataset.badgePalette === state.badgePalette);
+    btn.classList.toggle("is-selected", !state.emoji && btn.dataset.iconSlug === state.builtinSlug);
   });
   renderFieldsEditor();
   updatePreview();
-}
-
-async function compressIconTo128Png(file) {
-  const bitmap = await createImageBitmap(file);
-  for (const side of [128, 96]) {
-    const canvas = document.createElement("canvas");
-    canvas.width = side;
-    canvas.height = side;
-    const ctx = canvas.getContext("2d");
-    const scale = Math.max(side / bitmap.width, side / bitmap.height);
-    const w = bitmap.width * scale;
-    const h = bitmap.height * scale;
-    ctx.clearRect(0, 0, side, side);
-    ctx.beginPath();
-    ctx.roundRect(0, 0, side, side, side * 0.25);
-    ctx.clip();
-    ctx.drawImage(bitmap, (side - w) / 2, (side - h) / 2, w, h);
-    const dataUrl = canvas.toDataURL("image/png");
-    const base64 = dataUrl.split(",")[1];
-    const approxBytes = Math.floor((base64.length * 3) / 4);
-    if (approxBytes <= 24 * 1024) {
-      return { base64, bytes: approxBytes, side };
-    }
-  }
-  throw new Error("图片太大，请换用更简洁的小图标");
 }
 
 function wireEvents() {
@@ -702,13 +628,6 @@ function wireEvents() {
     });
   });
 
-  document.querySelectorAll("[data-icon-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.iconTab = btn.dataset.iconTab;
-      syncBuilderControls();
-    });
-  });
-
   document.querySelectorAll("[data-cat-filter]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.catFilter = btn.dataset.catFilter;
@@ -719,52 +638,20 @@ function wireEvents() {
   document.querySelectorAll("[data-icon-slug]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.builtinSlug = btn.dataset.iconSlug;
-      state.iconTab = "builtin";
+      state.emoji = "";
       syncBuilderControls();
     });
   });
 
-  document.querySelectorAll("[data-badge-palette]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.badgePalette = btn.dataset.badgePalette;
-      state.iconTab = "badge";
-      syncBuilderControls();
-    });
-  });
-
-  document.getElementById("tpl-badge-text")?.addEventListener("input", (e) => {
-    state.badgeText = e.target.value;
-    updatePreview();
-  });
-
-  document.getElementById("tpl-icon-file")?.addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const result = await compressIconTo128Png(file);
-      state.customPngBase64 = result.base64;
-      state.customBytes = result.bytes;
-      state.iconTab = "custom";
-      const status = document.getElementById("tpl-custom-status");
-      const thumb = document.getElementById("tpl-custom-thumb");
-      const meta = document.getElementById("tpl-custom-meta");
-      if (thumb) thumb.src = `data:image/png;base64,${result.base64}`;
-      if (meta) meta.textContent = `${result.side}×${result.side} · ${(result.bytes / 1024).toFixed(1)} KB`;
-      if (status) status.hidden = false;
-      updatePreview();
-      showToast("已生成圆角小图标");
-    } catch (err) {
-      showToast(err?.message || "图片处理失败");
+  document.getElementById("tpl-emoji-input")?.addEventListener("input", (e) => {
+    const emoji = extractFirstEmoji(e.target.value);
+    state.emoji = emoji;
+    if (e.target.value.trim() && emoji && e.target.value !== emoji) {
+      e.target.value = emoji;
     }
-  });
-
-  document.getElementById("tpl-custom-clear")?.addEventListener("click", () => {
-    state.customPngBase64 = null;
-    state.customBytes = 0;
-    const status = document.getElementById("tpl-custom-status");
-    if (status) status.hidden = true;
-    const fileInput = document.getElementById("tpl-icon-file");
-    if (fileInput) fileInput.value = "";
+    document.querySelectorAll("[data-icon-slug]").forEach((btn) => {
+      btn.classList.toggle("is-selected", !state.emoji && btn.dataset.iconSlug === state.builtinSlug);
+    });
     updatePreview();
   });
 

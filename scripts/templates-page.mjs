@@ -42,9 +42,9 @@ export const templateIcons = [
 ];
 
 export const templatesPageContent = {
-  updatedDate: "2026-12-31",
+  updatedDate: "2027-01-01",
   title: "自定义记录模板工坊 — Petter Days",
-  description: "挑选精选宠物自定义记录模板，或在线制作带柔和徽章图标、自制彩色徽章或自定义图片的模板，一键发给好友或扫码导入 Petter Days。",
+  description: "挑选精选宠物自定义记录模板，或在线制作带柔和图标或 Emoji 的模板，一键发给好友或扫码导入 Petter Days。",
 };
 
 export function renderTemplatesPage({ appStoreURL, campaignURL }) {
@@ -52,22 +52,6 @@ export function renderTemplatesPage({ appStoreURL, campaignURL }) {
     .map(
       (item) =>
         `<button type="button" class="tpl-icon-btn${item.slug === "nebulizer" ? " is-selected" : ""}" data-icon-slug="${item.slug}" data-icon-cat="${item.cat}" aria-label="${item.label}" title="${item.label}"${item.cat === "health" ? "" : " hidden"}><img src="/assets/template-icons/${item.slug}.svg" width="38" height="38" alt=""></button>`
-    )
-    .join("");
-
-  const paletteSwatches = [
-    ["amber", "暖黄"],
-    ["peach", "桃橘"],
-    ["mint", "薄荷"],
-    ["sky", "晴空"],
-    ["lavender", "丁香"],
-    ["rose", "玫瑰"],
-    ["coral", "珊瑚"],
-    ["sage", "鼠尾草"],
-  ]
-    .map(
-      ([key, label], i) =>
-        `<button type="button" class="tpl-swatch${i === 0 ? " is-selected" : ""}" data-badge-palette="${key}" aria-label="${label}" title="${label}"></button>`
     )
     .join("");
 
@@ -99,7 +83,7 @@ export function renderTemplatesPage({ appStoreURL, campaignURL }) {
   <section class="tpl-section" id="builder">
     <div class="tpl-section-head">
       <h2>模板制作器</h2>
-      <p>全程在本地处理，不会上传任何图片或记录内容。</p>
+      <p>全程在本地处理，不会上传任何记录内容。</p>
     </div>
     <div class="tpl-builder-layout">
       <div class="tpl-panel tpl-form-panel">
@@ -119,13 +103,7 @@ export function renderTemplatesPage({ appStoreURL, campaignURL }) {
 
         <div class="tpl-field-row">
           <span class="tpl-label">模板图标</span>
-          <div class="tpl-seg tpl-icon-tabs" role="tablist" aria-label="图标类型">
-            <button type="button" class="tpl-seg-btn is-active" data-icon-tab="builtin">精选图标</button>
-            <button type="button" class="tpl-seg-btn" data-icon-tab="badge">自制徽章</button>
-            <button type="button" class="tpl-seg-btn" data-icon-tab="custom">自定义图片</button>
-          </div>
-
-          <div class="tpl-icon-pane" data-pane="builtin">
+          <div class="tpl-icon-pane">
             <div class="tpl-cat-pills" role="tablist" aria-label="图标分类">
               <button type="button" class="tpl-cat-pill" data-cat-filter="play">玩耍</button>
               <button type="button" class="tpl-cat-pill" data-cat-filter="food">饮食</button>
@@ -134,27 +112,9 @@ export function renderTemplatesPage({ appStoreURL, campaignURL }) {
             </div>
             <div class="tpl-icon-grid">${iconButtons}</div>
           </div>
-
-          <div class="tpl-icon-pane" data-pane="badge" hidden>
-            <div class="tpl-swatch-row">${paletteSwatches}</div>
-            <div class="tpl-badge-input-row">
-              <input id="tpl-badge-text" class="tpl-input tpl-emoji-input" type="text" maxlength="4" placeholder="输入 1–2 个字或一个 Emoji，如 雾 / 💊" value="雾">
-            </div>
-            <p class="tpl-help">柔和底色搭配任意单字或 Emoji，同样支持复制口令和扫码分享。</p>
-          </div>
-
-          <div class="tpl-icon-pane" data-pane="custom" hidden>
-            <label class="tpl-upload-box" for="tpl-icon-file">
-              <span class="tpl-upload-title">选择图片（PNG / JPG / WebP）</span>
-              <span class="tpl-upload-sub">本地自动裁成圆角图标，不会上传</span>
-              <input id="tpl-icon-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-            </label>
-            <div class="tpl-custom-status" id="tpl-custom-status" hidden>
-              <img id="tpl-custom-thumb" width="44" height="44" alt="">
-              <span id="tpl-custom-meta"></span>
-              <button type="button" class="tpl-link-btn" id="tpl-custom-clear">移除</button>
-            </div>
-            <p class="tpl-help">含自定义图片时，推荐下载文件发给好友，导入后自动同步到家庭与小组件。</p>
+          <div class="tpl-emoji-row">
+            <label class="tpl-emoji-label" for="tpl-emoji-input">或用 Emoji</label>
+            <input id="tpl-emoji-input" class="tpl-input tpl-emoji-input" type="text" maxlength="8" placeholder="如 💊 / 🦎" value="">
           </div>
         </div>
 

@@ -236,10 +236,6 @@
   box-shadow: 0 1px 4px rgba(59, 41, 24, 0.1);
 }
 
-.tpl-icon-tabs {
-  margin-bottom: 10px;
-}
-
 .tpl-cat-pills {
   display: flex;
   flex-wrap: wrap;
@@ -264,42 +260,6 @@
   background: #f5b954;
   border-color: #f5b954;
   color: #2f2112;
-}
-
-.tpl-swatch-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.tpl-swatch {
-  appearance: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: 2px solid transparent;
-  cursor: pointer;
-}
-
-.tpl-swatch.is-selected {
-  border-color: #2f241c;
-  transform: scale(1.08);
-}
-
-.tpl-swatch[data-badge-palette="amber"] { background: #FCEFD4; }
-.tpl-swatch[data-badge-palette="peach"] { background: #FFE6DC; }
-.tpl-swatch[data-badge-palette="mint"] { background: #DFF5E8; }
-.tpl-swatch[data-badge-palette="sky"] { background: #DFF1FC; }
-.tpl-swatch[data-badge-palette="lavender"] { background: #EFE5FA; }
-.tpl-swatch[data-badge-palette="rose"] { background: #FDE4EC; }
-.tpl-swatch[data-badge-palette="coral"] { background: #FFE8E5; }
-.tpl-swatch[data-badge-palette="sage"] { background: #E2F2EC; }
-
-.tpl-badge-glyph {
-  font-weight: 800;
-  font-size: 20px;
-  line-height: 1;
 }
 
 .tpl-icon-grid {
@@ -335,72 +295,23 @@
   border: 1.5px solid #e6a334;
 }
 
-.tpl-emoji-input {
-  max-width: 180px;
-  font-size: 20px;
-}
-
-.tpl-upload-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 18px 12px;
-  border: 1.5px dashed rgba(208, 149, 54, 0.55);
-  border-radius: 14px;
-  background: #fffaf0;
-  cursor: pointer;
-  text-align: center;
-}
-
-.tpl-upload-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #8c5609;
-}
-
-.tpl-upload-sub {
-  font-size: 12px;
-  color: #7b6b5d;
-}
-
-.tpl-custom-status {
+.tpl-emoji-row {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 10px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: #fbf5ea;
-  font-size: 13px;
-  color: #46372c;
+  gap: 12px;
+  margin-top: 12px;
 }
 
-.tpl-custom-status img {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #ffffff;
-  object-fit: contain;
-}
-
-.tpl-link-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: #c23b3b;
-  font: inherit;
+.tpl-emoji-label {
   font-size: 13px;
   font-weight: 600;
-  cursor: pointer;
-  margin-left: auto;
+  color: #6b5c4f;
+  white-space: nowrap;
 }
 
-.tpl-help {
-  margin: 8px 0 0;
-  font-size: 12px;
-  color: #7b6b5d;
-  line-height: 1.5;
+.tpl-emoji-input {
+  max-width: 140px;
+  font-size: 18px;
 }
 
 .tpl-add-btn {
