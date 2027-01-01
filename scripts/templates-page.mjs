@@ -50,9 +50,6 @@ const localizedTemplatesUI = {
     heroLead: "挑一份现成模板直接用，或自己搭配填写项和图标——口令、扫码、文件都能导入 Petter Days。",
     ctaBuild: "自己制作模板",
     ctaDownload: "下载 Petter Days ↗",
-    tabsAria: "快捷切换",
-    tabLibrary: "精选模板",
-    tabBuilder: "自己制作",
     libHeading: "模板库",
     libSub: "点击复制口令、扫码，或下载文件发给好友。",
     builderHeading: "模板制作器",
@@ -96,9 +93,6 @@ const localizedTemplatesUI = {
     heroLead: "選一份現成模板直接使用，或自行搭配填寫項目與圖示——口令、掃碼、檔案都能匯入 Petter Days。",
     ctaBuild: "自己製作模板",
     ctaDownload: "下載 Petter Days ↗",
-    tabsAria: "快速切換",
-    tabLibrary: "精選模板",
-    tabBuilder: "自己製作",
     libHeading: "模板庫",
     libSub: "點擊複製口令、掃碼，或下載檔案傳給好友。",
     builderHeading: "模板製作器",
@@ -142,9 +136,6 @@ const localizedTemplatesUI = {
     heroLead: "Start with a ready-made template or design your own fields and icon—import via code, QR scan, or file.",
     ctaBuild: "Build a template",
     ctaDownload: "Get Petter Days ↗",
-    tabsAria: "Quick switch",
-    tabLibrary: "Curated",
-    tabBuilder: "Build",
     libHeading: "Curated Library",
     libSub: "Copy a share code, show a QR code, or download a file to share with friends.",
     builderHeading: "Template Builder",
@@ -188,9 +179,6 @@ const localizedTemplatesUI = {
     heroLead: "定番テンプレートをそのまま使うか、項目とアイコンを自由に組み合わせてコード・QR・ファイルで取り込めます。",
     ctaBuild: "テンプレートを作る",
     ctaDownload: "Petter Days を入手 ↗",
-    tabsAria: "クイック切替",
-    tabLibrary: "厳選テンプレート",
-    tabBuilder: "自分で作成",
     libHeading: "テンプレート一覧",
     libSub: "コードのコピー、QR 表示、ファイルダウンロードで友だちと共有できます。",
     builderHeading: "テンプレート作成",
@@ -234,9 +222,6 @@ const localizedTemplatesUI = {
     heroLead: "준비된 템플릿을 바로 쓰거나 항목과 아이콘을 직접 조합해 코드·QR·파일로 가져올 수 있어요.",
     ctaBuild: "직접 만들기",
     ctaDownload: "Petter Days 받기 ↗",
-    tabsAria: "빠른 전환",
-    tabLibrary: "추천 템플릿",
-    tabBuilder: "직접 만들기",
     libHeading: "템플릿 라이브러리",
     libSub: "코드 복사, QR 코드, 파일 다운로드로 친구와 쉽게 공유하세요.",
     builderHeading: "템플릿 빌더",
@@ -302,11 +287,6 @@ export function renderTemplatesPage({ locale = "zh-Hans", appStoreURL, campaignU
 </header>
 
 <main class="tpl-shell">
-  <nav class="tpl-inapp-tabs" id="tpl-inapp-tabs" aria-label="${t.tabsAria}" hidden>
-    <a class="tpl-inapp-tab is-active" href="#library">${t.tabLibrary}</a>
-    <a class="tpl-inapp-tab" href="#builder">${t.tabBuilder}</a>
-  </nav>
-
   <section class="tpl-section" id="library">
     <div class="tpl-section-head">
       <h2>${t.libHeading}</h2>

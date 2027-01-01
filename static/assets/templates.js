@@ -75,7 +75,7 @@ const I18N = {
     ],
     tooLongDownload: "模板内容较长，请先点击「下载文件」再导入",
     copyFail: "复制失败，请长按手动复制",
-    inAppSub: "点一下即可预览添加，也能先编辑再用",
+    inAppSub: "点一下即可预览添加，导入后随时可改",
     importToApp: "导入到 App",
     openInApp: "在 App 中导入",
     unnamed: "未命名模板",
@@ -174,7 +174,7 @@ const I18N = {
     ],
     tooLongDownload: "模板內容較長，請先點擊「下載檔案」再匯入",
     copyFail: "複製失敗，請長按手動複製",
-    inAppSub: "點一下即可預覽新增，也能先編輯再用",
+    inAppSub: "點一下即可預覽新增，匯入後隨時可改",
     importToApp: "匯入到 App",
     openInApp: "在 App 中匯入",
     unnamed: "未命名模板",
@@ -273,7 +273,7 @@ const I18N = {
     ],
     tooLongDownload: "Template is too long for a quick link—download the file to import",
     copyFail: "Copy failed—please select and copy manually",
-    inAppSub: "Tap to preview and add, or edit first",
+    inAppSub: "Tap to preview and add — customize anytime after importing",
     importToApp: "Import to App",
     openInApp: "Open in App",
     unnamed: "Untitled Template",
@@ -372,7 +372,7 @@ const I18N = {
     ],
     tooLongDownload: "内容が長いため、先にファイルを保存してから取り込んでください",
     copyFail: "コピーに失敗しました。長押しでコピーしてください",
-    inAppSub: "タップでプレビューして追加、先に編集も可能です",
+    inAppSub: "タップでプレビューして追加、取り込み後もいつでも編集できます",
     importToApp: "アプリに取り込む",
     openInApp: "アプリで開く",
     unnamed: "無題テンプレート",
@@ -471,7 +471,7 @@ const I18N = {
     ],
     tooLongDownload: "내용이 길어 파일로 다운로드한 뒤 가져와 주세요",
     copyFail: "복사에 실패했습니다. 길게 눌러 복사해 주세요",
-    inAppSub: "탭해서 미리 보고 추가하거나 먼저 편집하세요",
+    inAppSub: "탭해서 미리 보고 바로 추가하세요. 가져온 뒤 언제든 수정할 수 있어요",
     importToApp: "앱으로 가져오기",
     openInApp: "앱에서 열기",
     unnamed: "제목 없는 템플릿",
@@ -576,12 +576,12 @@ function initHostMode() {
   const importBtn = document.getElementById("tpl-import-app");
   const downloadBtn = document.getElementById("tpl-download-txt");
   const qrBtn = document.getElementById("tpl-show-qr");
-  const tabs = document.getElementById("tpl-inapp-tabs");
   const libSub = document.getElementById("tpl-library-sub");
+  const builder = document.getElementById("builder");
 
   if (isInAppMode()) {
     document.body.classList.add("tpl-in-app");
-    if (tabs) tabs.hidden = false;
+    if (builder) builder.hidden = true;
     if (libSub) libSub.textContent = T.inAppSub;
     if (importBtn) {
       importBtn.hidden = false;
@@ -793,13 +793,16 @@ function renderLibrary() {
       btnImport.textContent = T.importBtn;
       btnImport.addEventListener("click", () => postToNativeApp(cleanPayload));
 
-      const btnTweak = document.createElement("button");
-      btnTweak.type = "button";
-      btnTweak.className = "tpl-chip-btn";
-      btnTweak.textContent = T.editBtn;
-      btnTweak.addEventListener("click", loadIntoBuilder);
+      actions.append(btnImport);
+    } else if (isInAppMode()) {
+      const btnImport = document.createElement("button");
+      btnImport.type = "button";
+      btnImport.className = "tpl-chip-btn is-primary";
+      btnImport.dataset.importTemplate = tpl.name;
+      btnImport.textContent = T.importBtn;
+      btnImport.addEventListener("click", () => openInExternalApp(cleanPayload));
 
-      actions.append(btnImport, btnTweak);
+      actions.append(btnImport);
     } else {
       if (isLikelyIOSBrowser()) {
         const btnOpenApp = document.createElement("button");
@@ -1086,12 +1089,6 @@ function wireEvents() {
 
   document.getElementById("tpl-copy-ai-prompt")?.addEventListener("click", async () => {
     await copyTextSafely(aiPromptText(), T.copiedPrompt);
-  });
-
-  document.querySelectorAll(".tpl-inapp-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      document.querySelectorAll(".tpl-inapp-tab").forEach((item) => item.classList.toggle("is-active", item === tab));
-    });
   });
 
   document.querySelectorAll("[data-close-modal]").forEach((el) => {
