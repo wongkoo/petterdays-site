@@ -77,22 +77,26 @@ export async function onRequest({ request, env }) {
     // An atomic increment returns its own tally without a read/modify/write race.
     const cleanup = db.prepare('DELETE FROM town_jury_cases WHERE expires_at <= unixepoch()');
     let action;
-    if (!key) {
-      action = db.prepare(`
-        INSERT INTO town_jury_cases (case_key, story, expires_at)
-        VALUES (?, ?, unixepoch() + 86400)
-        RETURNING ${fields}`).bind(newKey(), choice);
-    } else if (post) {
-      action = db.prepare(`
-        UPDATE town_jury_cases
-        SET votes_a = votes_a + ?, votes_b = votes_b + ?, votes_c = votes_c + ?
-        WHERE case_key = ? AND expires_at > unixepoch()
-        RETURNING ${fields}`).bind(+(choice === 0), +(choice === 1), +(choice === 2), key);
-    } else {
+    let result;
+    if (!post) {
       action = db.prepare(`SELECT ${fields} FROM town_jury_cases
         WHERE case_key = ? AND expires_at > unixepoch()`).bind(key);
+      result = await action.all();
+    } else {
+      if (!key) {
+        action = db.prepare(`
+          INSERT INTO town_jury_cases (case_key, story, expires_at)
+          VALUES (?, ?, unixepoch() + 86400)
+          RETURNING ${fields}`).bind(newKey(), choice);
+      } else {
+        action = db.prepare(`
+          UPDATE town_jury_cases
+          SET votes_a = votes_a + ?, votes_b = votes_b + ?, votes_c = votes_c + ?
+          WHERE case_key = ? AND expires_at > unixepoch()
+          RETURNING ${fields}`).bind(+(choice === 0), +(choice === 1), +(choice === 2), key);
+      }
+      [, result] = await db.batch([cleanup, action]);
     }
-    const [, result] = await db.batch([cleanup, action]);
     const row = result.results[0];
     if (!row) return key ? reply(404) : reply(503, { error: 'TOWN_JURY_UNAVAILABLE' });
     return reply(200, {

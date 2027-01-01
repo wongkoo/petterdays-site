@@ -150,6 +150,15 @@ async function openInExternalApp(payload) {
   window.location.href = `petterdays://import-template?code=${encodeURIComponent(code)}`;
 }
 
+async function copyTextSafely(text, successMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(successMsg);
+  } catch {
+    showToast("复制失败，请长按手动复制");
+  }
+}
+
 function initHostMode() {
   const importBtn = document.getElementById("tpl-import-app");
   const downloadBtn = document.getElementById("tpl-download-txt");
@@ -166,8 +175,7 @@ function initHostMode() {
       importBtn.textContent = "导入到 App";
     }
     if (downloadBtn) {
-      downloadBtn.classList.remove("tpl-btn-primary");
-      downloadBtn.classList.add("tpl-btn-soft");
+      downloadBtn.hidden = true;
     }
     if (qrBtn) qrBtn.hidden = true;
   } else if (isLikelyIOSBrowser() && importBtn) {
@@ -420,8 +428,7 @@ function renderLibrary() {
       btnCode.textContent = "复制口令";
       btnCode.addEventListener("click", async () => {
         const code = await encodeShortCode(cleanPayload);
-        await navigator.clipboard.writeText(code || JSON.stringify(cleanPayload, null, 2));
-        showToast(`已复制「${tpl.name}」口令`);
+        await copyTextSafely(code || JSON.stringify(cleanPayload, null, 2), `已复制「${tpl.name}」口令`);
       });
 
       const btnQR = document.createElement("button");
@@ -682,8 +689,7 @@ function wireEvents() {
       showToast("请直接点击「下载文件」发给好友");
       return;
     }
-    await navigator.clipboard.writeText(code);
-    showToast("已复制模板口令");
+    await copyTextSafely(code, "已复制模板口令");
   });
 
   document.getElementById("tpl-show-qr")?.addEventListener("click", async () => {
@@ -697,13 +703,11 @@ function wireEvents() {
   });
 
   document.getElementById("tpl-copy-json")?.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(JSON.stringify(buildPayload(), null, 2));
-    showToast("已复制原始配置");
+    await copyTextSafely(JSON.stringify(buildPayload(), null, 2), "已复制原始配置");
   });
 
   document.getElementById("tpl-copy-ai-prompt")?.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(aiPromptText());
-    showToast("已复制 AI 提示词");
+    await copyTextSafely(aiPromptText(), "已复制 AI 提示词");
   });
 
   document.querySelectorAll(".tpl-inapp-tab").forEach((tab) => {

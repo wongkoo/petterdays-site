@@ -17,7 +17,10 @@ export function createJuryEnv(filename = ':memory:') {
     TOWN_JURY: {
       prepare(sql) {
         const statement = db.prepare(sql);
-        const bind = (...args) => ({ execute: () => ({ results: statement.all(...args) }) });
+        const bind = (...args) => ({
+          execute: () => ({ results: statement.all(...args) }),
+          all: async () => ({ results: statement.all(...args) })
+        });
         return { ...bind(), bind };
       },
       async batch(statements) {
