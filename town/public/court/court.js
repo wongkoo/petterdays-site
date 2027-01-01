@@ -129,7 +129,7 @@
         ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})
       });
       if(response.status===404){if(current===epoch)expired();return}
-      if(response.status===429){if(current===epoch)$('create-warning').textContent='今天的席位都满了，稍后再来开庭吧。';return}
+      if(response.status===429){if(current===epoch){if(!key)$('create-warning').textContent='今天的席位都满了，稍后再来开庭吧。';else $('alert').textContent='操作有点太快啦，请稍后再试。';}return}
       if(!response.ok)throw Error();
       const file=await response.json();
       if(!valid.test(file.key)||(key&&file.key!==key)||!cases[file.story]||!Array.isArray(file.votes)||file.votes.length!==3)throw Error();

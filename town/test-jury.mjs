@@ -112,6 +112,11 @@ async function checkJury() {
     await send(path, { status: 404 });
     const [remaining] = await db.batch([db.prepare('SELECT case_key FROM town_jury_cases')]);
     assert.deepEqual(remaining.results.map(row => row.case_key), [second.key]);
+
+    // Optional Cloudflare rate limiter binding returns 429 cleanly without persisting IPs.
+    const limitedEnv = { ...env, TOWN_JURY_RATE_LIMIT: { limit: async () => ({ success: false }) } };
+    assert.deepEqual(await send(root, { env: limitedEnv, body: { story: 1 }, status: 429 }), { error: 'RATE_LIMITED' });
+    assert.deepEqual(await send(root + '/' + second.key, { env: limitedEnv, body: { vote: 0 }, status: 429 }), { error: 'RATE_LIMITED' });
     console.log('Petter Days jury OK · shared binding, 60 votes, validation, expiration and cleanup');
   } finally {
     env.close();

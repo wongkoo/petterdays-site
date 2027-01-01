@@ -102,7 +102,7 @@ const files = (await htmlFiles(rootPath)).filter((file) =>
   file !== join(rootPath, verificationFile) && !file.startsWith(join(rootPath, "town") + "/")
 );
 const homeFiles = new Set(["index.html", "zh-Hant/index.html", "en/index.html", "ja/index.html", "ko/index.html"].map((path) => join(rootPath, path)));
-const expectedHTMLCount = 28 + guidePages.length * guideLocales.length;
+const expectedHTMLCount = 32 + guidePages.length * guideLocales.length;
 if (files.length !== expectedHTMLCount) throw new Error(`Expected ${expectedHTMLCount} HTML files, found ${files.length}`);
 for (const file of files) {
   const html = await readHTML(file);
@@ -215,7 +215,7 @@ for (const url of indexedURLs) {
   const path = new URL(url).pathname;
   const html = await readFile(new URL(`${path.slice(1)}index.html`, root), "utf8");
   assert.equal(html.match(/rel="canonical" href="([^"]+)"/)[1], url);
-  if (townPaths.includes(path) || path === "/templates/") continue; // Standalone interactive tools have no product guide or Markdown equivalent.
+  if (townPaths.includes(path) || path.endsWith("/templates/")) continue; // Standalone interactive tools have no product guide or Markdown equivalent.
   assert.ok(html.includes(`type="text/markdown" href="${url}index.md"`));
   const locale = html.match(/<html lang="([^"]+)">/)[1];
   const markdown = await readFile(new URL(`${path.slice(1)}index.md`, root), "utf8");

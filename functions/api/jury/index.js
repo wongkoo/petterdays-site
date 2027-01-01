@@ -1,5 +1,6 @@
 const fields = 'case_key, story, votes_a, votes_b, votes_c';
 const maxBytes = 64;
+const maxActiveCases = 500;
 
 function reply(status, data = {}, headers = {}) {
   return Response.json(data, {
@@ -72,6 +73,11 @@ export async function onRequest({ request, env }) {
 
   const db = env?.TOWN_JURY;
   if (!db) return reply(503, { error: 'TOWN_JURY_NOT_BOUND' });
+  if (post && typeof env?.TOWN_JURY_RATE_LIMIT?.limit === 'function') {
+    const rateKey = request.headers.get('CF-Connecting-IP') || 'anonymous';
+    const decision = await env.TOWN_JURY_RATE_LIMIT.limit({ key: rateKey });
+    if (decision && decision.success === false) return reply(429, { error: 'RATE_LIMITED' });
+  }
   try {
     // One transaction purges expired cases and reads or changes the current case.
     // An atomic increment returns its own tally without a read/modify/write race.
@@ -84,18 +90,23 @@ export async function onRequest({ request, env }) {
       result = await action.all();
     } else {
       if (!key) {
+        const count = db.prepare('SELECT COUNT(*) AS count FROM town_jury_cases WHERE expires_at > unixepoch()');
+        const [, countResult] = await db.batch([cleanup, count]);
+        const active = Number(countResult?.results?.[0]?.count ?? 0);
+        if (active >= maxActiveCases) return reply(429, { error: 'JURY_FULL' });
         action = db.prepare(`
           INSERT INTO town_jury_cases (case_key, story, expires_at)
           VALUES (?, ?, unixepoch() + 86400)
           RETURNING ${fields}`).bind(newKey(), choice);
+        [, result] = await db.batch([cleanup, action]);
       } else {
         action = db.prepare(`
           UPDATE town_jury_cases
           SET votes_a = votes_a + ?, votes_b = votes_b + ?, votes_c = votes_c + ?
           WHERE case_key = ? AND expires_at > unixepoch()
           RETURNING ${fields}`).bind(+(choice === 0), +(choice === 1), +(choice === 2), key);
+        [, result] = await db.batch([cleanup, action]);
       }
-      [, result] = await db.batch([cleanup, action]);
     }
     const row = result.results[0];
     if (!row) return key ? reply(404) : reply(503, { error: 'TOWN_JURY_UNAVAILABLE' });
