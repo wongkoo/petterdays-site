@@ -93,6 +93,7 @@ const I18N = {
     copiedCode: "已复制模板口令",
     copiedJSON: "已复制原始配置",
     copiedPrompt: "已复制 AI 提示词",
+    emptyChoiceOptions: "请先为单选/多选字段填写至少一个选项",
     qrBtn: "扫码",
     downloadBtn: "下载",
     useDownloadHint: "请直接点击「下载文件」发给好友",
@@ -192,6 +193,7 @@ const I18N = {
     copiedCode: "已複製模板口令",
     copiedJSON: "已複製原始設定",
     copiedPrompt: "已複製 AI 提示詞",
+    emptyChoiceOptions: "請先為單選／多選欄位填寫至少一個選項",
     qrBtn: "掃碼",
     downloadBtn: "下載",
     useDownloadHint: "請直接點擊「下載檔案」傳給好友",
@@ -291,6 +293,7 @@ const I18N = {
     copiedCode: "Template code copied",
     copiedJSON: "Raw JSON copied",
     copiedPrompt: "AI prompt copied",
+    emptyChoiceOptions: "Add at least one option for choice fields first",
     qrBtn: "QR",
     downloadBtn: "Download",
     useDownloadHint: "Please use Download file to share",
@@ -390,6 +393,7 @@ const I18N = {
     copiedCode: "コードをコピーしました",
     copiedJSON: "JSON をコピーしました",
     copiedPrompt: "AI プロンプトをコピーしました",
+    emptyChoiceOptions: "選択フィールドには少なくとも1つの選択肢を入力してください",
     qrBtn: "QR",
     downloadBtn: "保存",
     useDownloadHint: "「ファイル保存」で共有してください",
@@ -489,6 +493,7 @@ const I18N = {
     copiedCode: "템플릿 코드를 복사했어요",
     copiedJSON: "원본 JSON을 복사했어요",
     copiedPrompt: "AI 프롬프트를 복사했어요",
+    emptyChoiceOptions: "선택 항목 필드에는 옵션을 1개 이상 입력해 주세요",
     qrBtn: "QR",
     downloadBtn: "다운로드",
     useDownloadHint: "‘파일 다운로드’로 공유해 주세요",
@@ -616,14 +621,18 @@ function canonicalStringify(value) {
 
 async function encodeShortCode(payload) {
   if (typeof CompressionStream === "undefined") return null;
-  const compact = canonicalStringify(payload);
-  const cs = new CompressionStream("deflate-raw");
-  const writer = cs.writable.getWriter();
-  writer.write(new TextEncoder().encode(compact));
-  writer.close();
-  const buf = await new Response(cs.readable).arrayBuffer();
-  const token = `PD1:${base64UrlEncode(new Uint8Array(buf))}`;
-  return token.length <= 2000 ? token : null;
+  try {
+    const compact = canonicalStringify(payload);
+    const cs = new CompressionStream("deflate-raw");
+    const writer = cs.writable.getWriter();
+    writer.write(new TextEncoder().encode(compact));
+    writer.close();
+    const buf = await new Response(cs.readable).arrayBuffer();
+    const token = `PD1:${base64UrlEncode(new Uint8Array(buf))}`;
+    return token.length <= 2000 ? token : null;
+  } catch {
+    return null;
+  }
 }
 
 function extractFirstEmoji(raw) {
@@ -662,6 +671,17 @@ function buildPayload() {
   };
   payload.icon = state.emoji ? `emoji:${state.emoji}` : `builtin:${state.builtinSlug}`;
   return payload;
+}
+
+function validateBuilderPayload(payload) {
+  const invalidChoice = payload.fields.some(
+    (f) => (f.type === "singleChoice" || f.type === "multipleChoice") && (!f.options || f.options.length === 0)
+  );
+  if (invalidChoice) {
+    showToast(T.emptyChoiceOptions);
+    return false;
+  }
+  return true;
 }
 
 function renderIconElement(container, payload) {
@@ -1058,14 +1078,21 @@ function wireEvents() {
 
   document.getElementById("tpl-import-app")?.addEventListener("click", async () => {
     const payload = buildPayload();
+    if (!validateBuilderPayload(payload)) return;
     if (hasNativeImportBridge()) postToNativeApp(payload);
     else await openInExternalApp(payload);
   });
 
-  document.getElementById("tpl-download-txt")?.addEventListener("click", () => downloadTemplateFile(buildPayload()));
+  document.getElementById("tpl-download-txt")?.addEventListener("click", () => {
+    const payload = buildPayload();
+    if (!validateBuilderPayload(payload)) return;
+    downloadTemplateFile(payload);
+  });
 
   document.getElementById("tpl-copy-code")?.addEventListener("click", async () => {
-    const code = await encodeShortCode(buildPayload());
+    const payload = buildPayload();
+    if (!validateBuilderPayload(payload)) return;
+    const code = await encodeShortCode(payload);
     if (!code) {
       showToast(T.useDownloadHint);
       return;
@@ -1075,6 +1102,7 @@ function wireEvents() {
 
   document.getElementById("tpl-show-qr")?.addEventListener("click", async () => {
     const payload = buildPayload();
+    if (!validateBuilderPayload(payload)) return;
     const code = await encodeShortCode(payload);
     if (!code) {
       showToast(T.useDownloadHint);
@@ -1084,7 +1112,9 @@ function wireEvents() {
   });
 
   document.getElementById("tpl-copy-json")?.addEventListener("click", async () => {
-    await copyTextSafely(JSON.stringify(buildPayload(), null, 2), T.copiedJSON);
+    const payload = buildPayload();
+    if (!validateBuilderPayload(payload)) return;
+    await copyTextSafely(JSON.stringify(payload, null, 2), T.copiedJSON);
   });
 
   document.getElementById("tpl-copy-ai-prompt")?.addEventListener("click", async () => {
